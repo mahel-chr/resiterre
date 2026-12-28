@@ -1226,9 +1226,9 @@ const SOURCES = [
       return { sis, basol, casias };
     } },
   { id: 'canal', lbl: 'Canalisations de transport de matières dangereuses', org: 'Ministère de la Transition écologique', prod: 'Géorisques', link: 'georisques', scale: 'Bâtiment', svc: 'gr', layer: 'C_GAZ',
-    about: 'Tracés des canalisations de gaz, d\'hydrocarbures et de produits chimiques déclarés par les transporteurs.',
-    says: 'Fluide transporté, transporteur et distance au bâtiment.',
-    limits: 'Le tracé est indicatif ; les servitudes d\'utilité publique qui l\'entourent se lisent dans le document d\'urbanisme.',
+    about: 'Emprises des canalisations de gaz, d\'hydrocarbures et de produits chimiques, établies à partir des données des transporteurs. Géorisques les publie sous forme de surfaces, plus larges que la conduite elle-même.',
+    says: 'Fluide transporté, transporteur et distance entre le bâtiment et l\'emprise publiée.',
+    limits: 'La position exacte de la conduite n\'est pas publiée : la distance est mesurée jusqu\'au bord de l\'emprise, pas jusqu\'à la conduite ; les servitudes d\'utilité publique qui l\'entourent se lisent dans le document d\'urbanisme.',
     run: async ({ bb, sig }) => {
       const big = padBox(bb, R_PT);
       const r = await Promise.all(['C_GAZ', 'C_HYDROCARBURES', 'C_PRODUITS_CHIM'].map((t) => grWFS(t, big, sig)));
@@ -1373,7 +1373,7 @@ const IND = [
   { id: 'sis', fam: 'Sols pollués', lbl: 'Dans un secteur d\'information sur les sols (SIS)', src: ['ssp'], test: (b) => b.sis.length },
   { id: 'basol', lbl: 'Dans l\'emprise d\'un site BASOL', src: ['ssp'], test: (b) => b.basol.length },
   { id: 'casias', sub: true, lbl: `Ancien site industriel (CASIAS) à moins de ${R_PT} m, pollution non établie`, src: ['ssp'], test: (b) => b.casias.length },
-  { id: 'canal', fam: 'Risques technologiques', lbl: `Canalisation de matières dangereuses à moins de ${R_PT} m`, src: ['canal'], test: (b) => b.canal.length },
+  { id: 'canal', fam: 'Risques technologiques', lbl: `Emprise d'une canalisation de matières dangereuses à moins de ${R_PT} m`, src: ['canal'], test: (b) => b.canal.length },
   { id: 'ppi', lbl: 'Dans le rayon du plan particulier d\'intervention d\'une installation nucléaire', src: ['inb'], test: (b) => b.ppi.length },
 ];
 const COUNTED = IND.filter((x) => !x.sub);
@@ -1514,9 +1514,9 @@ const LENSES = [
     classes: () => [{ k: 'c50', lbl: un.charAt(0).toUpperCase() + un.slice(1) + ' à moins de 50 m', col: c1 }, { k: 'c200', lbl: `Entre 50 et ${R_PT} m`, col: c2 }, { k: 0, lbl: `Rien de recensé à moins de ${R_PT} m`, col: GREY }],
     of: (b) => (!b[k][0] ? 0 : b[k][0].d <= 50 ? 'c50' : 'c200') })),
   { id: 'tech', lbl: 'Risques technologiques', src: ['pm3', 'canal', 'inb'], hz: true,
-    note: `Bâtiments situés dans un PPRT, dans le rayon PPI d'une installation nucléaire ou à moins de ${R_PT} m d'une canalisation de matières dangereuses. Une couleur à part signale ceux qui en cumulent plusieurs.`,
+    note: `Bâtiments situés dans un PPRT, dans le rayon PPI d'une installation nucléaire ou à moins de ${R_PT} m de l'emprise publiée d'une canalisation de matières dangereuses. Une couleur à part signale ceux qui en cumulent plusieurs.`,
     read: 'Le PPRT encadre l\'urbanisme de façon permanente ; le PPI organise l\'alerte et la mise à l\'abri en cas d\'accident. Les deux ne se remplacent pas. La fiche du bâtiment cite chacune des informations.',
-    classes: () => [{ k: 'm', lbl: 'Plusieurs de ces informations', col: '#1d2f6b' }, { k: 'pm3', lbl: 'Dans un PPRT (PM3)', col: '#7a3fa0' }, { k: 'ppi', lbl: 'Dans le rayon PPI d\'une installation nucléaire', col: '#b8860b' }, { k: 'canal', lbl: `Canalisation à moins de ${R_PT} m`, col: '#d9689f' }, { k: 0, lbl: 'Aucune de ces informations', col: GREY }],
+    classes: () => [{ k: 'm', lbl: 'Plusieurs de ces informations', col: '#1d2f6b' }, { k: 'pm3', lbl: 'Dans un PPRT (PM3)', col: '#7a3fa0' }, { k: 'ppi', lbl: 'Dans le rayon PPI d\'une installation nucléaire', col: '#b8860b' }, { k: 'canal', lbl: `Emprise de canalisation à moins de ${R_PT} m`, col: '#d9689f' }, { k: 0, lbl: 'Aucune de ces informations', col: GREY }],
     of: (b) => { const t = [inPlan(b, 'pm3') && 'pm3', b.ppi.length && 'ppi', b.canal.length && 'canal'].filter(Boolean); return t.length > 1 ? 'm' : t[0] || 0; } },
   { id: 'pol', lbl: 'Sols pollués : SIS, BASOL, CASIAS', src: ['ssp'], hz: true,
     note: `Bâtiments situés dans un secteur d'information sur les sols (SIS) ou un site BASOL, ou à moins de ${R_PT} m d'un ancien site CASIAS. Une couleur à part signale ceux qui en cumulent plusieurs.`,
@@ -2005,8 +2005,8 @@ const VL = {
   argile: gj({ interactive: false, style: (f) => ({ stroke: false, fillColor: ({ 1: '#f6e27a', 2: '#f39c3c', 3: '#d7301f' })[f.properties.id] || '#f6e27a', fillOpacity: 0.3 }) }),
   foret: gj({ interactive: false, style: () => ({ color: '#4f7b3a', weight: 0.4, fillColor: '#6f9a55', fillOpacity: 0.2 }) }),
   old: gj({ interactive: false, style: () => ({ color: '#b5502a', weight: 1, dashArray: '2 3', fillColor: '#f0a06a', fillOpacity: 0.12 }) }),
-  ssp: gj({ style: (f) => (f.properties._inv === 'BASOL' ? { color: '#a03320', weight: 1.5, dashArray: '4 3', fillColor: '#c2452d', fillOpacity: 0.25 } : { color: '#6a2c91', weight: 1, fillColor: '#8e3fa8', fillOpacity: 0.3 }), onEachFeature: (f, l) => l.bindPopup(() => sspPopup(f.properties)) }),
-  canal: gj({ style: () => ({ color: '#c44e8a', weight: 2.5, fillColor: '#c44e8a', fillOpacity: 0.5 }), onEachFeature: (f, l) => l.bindPopup(() => `<div class="fiche"><h5>Canalisation de ${esc((f.properties.cat_fluide || 'matières dangereuses').toLowerCase())}</h5><dl><dt>Transporteur</dt><dd>${esc(f.properties.transporteur || '–')}</dd><dt>Ouvrage</dt><dd>${esc(f.properties.desc_ouv || '–')}</dd><dt>Source</dt><dd>Géorisques</dd></dl></div>`) }),
+  ssp: gj({ style: (f) => (f.properties._inv === 'BASOL' ? { color: '#a03320', weight: 1.5, dashArray: '4 3', fillColor: '#c2452d', fillOpacity: 0.12 } : { color: '#6a2c91', weight: 1, fillColor: '#8e3fa8', fillOpacity: 0.15 }), onEachFeature: (f, l) => l.bindPopup(() => sspPopup(f.properties)) }),
+  canal: gj({ style: () => ({ color: '#c44e8a', weight: 1.2, fillColor: '#c44e8a', fillOpacity: 0.08 }), onEachFeature: (f, l) => l.bindPopup(() => `<div class="fiche"><h5>Emprise d'une canalisation : ${esc((f.properties.cat_fluide || 'matières dangereuses').toLowerCase())}</h5><dl><dt>Transporteur</dt><dd>${esc(f.properties.transporteur || '–')}</dd><dt>Ouvrage</dt><dd>${esc(f.properties.desc_ouv || '–')}</dd><dt>Source</dt><dd>Géorisques</dd></dl></div>`) }),
   ouv: gj({ style: () => ({ color: '#0b3d5c', weight: 3 }), onEachFeature: (f, l) => l.bindPopup(() => `<div class="fiche"><h5>Ouvrage de protection</h5><dl><dt>Nom</dt><dd>${esc(f.properties.nom || '–')}</dd><dt>Inondation</dt><dd>${esc(TRI_TYP[f.properties.typ_inond] || '–')}</dd><dt>Source</dt><dd>TRI ${esc(f.properties.id_tri || '')}, Géorisques</dd></dl></div>`) }),
   eau: gj({ style: (f) => (/Polygon/.test(f.geometry.type) ? { color: '#2b7bb9', weight: 0.5, fillColor: '#6fb1e0', fillOpacity: 0.35 } : { color: '#2b7bb9', weight: f.properties.persistance === 'Intermittent' ? 1 : 2, dashArray: f.properties.persistance === 'Intermittent' ? '4 3' : null }), onEachFeature: (f, l) => l.bindPopup(() => eauPopup(f.properties)) }),
   plu: gj({ style: (f) => { const c = (LENS.plu.classes().find((x) => x.k === pluKey(f.properties)) || {}).col || '#b9b2d6'; return { color: c, weight: 1, fillColor: c, fillOpacity: 0.18 }; }, onEachFeature: (f, l) => l.bindPopup(() => pluPopup(f.properties)) }),
@@ -2037,14 +2037,14 @@ const VEC = [
   { id: 'inb', lbl: 'Installations nucléaires et rayon PPI', on: true, leg: () => '<div class="row"><i class="pt" style="background:#b8860b;border:2px solid #fff"></i>Installation nucléaire</div><div class="row"><i class="line" style="color:#b8860b"></i>Rayon du plan particulier d\'intervention</div>' },
   { id: 'points', lbl: 'Cavités et mouvements de terrain', on: true, leg: () => '<div class="row"><i class="pt" style="background:#f2e3c9;border:2px solid #5a3d1c"></i>Cavité souterraine</div><div class="row"><i class="pt" style="background:#a77b43;border:2px solid #694520"></i>Mouvement de terrain</div>' },
   { id: 'ssp', lbl: 'Secteurs d\'information sur les sols et sites BASOL', on: true, leg: () => '<div class="row"><i style="background:#8e3fa8;opacity:.6"></i>Secteur d\'information sur les sols (SIS)</div><div class="row"><i style="background:#c2452d;opacity:.6;border:1px dashed #a03320"></i>Site BASOL</div>' },
-  { id: 'canal', lbl: 'Canalisations de matières dangereuses', on: true, leg: () => '<div class="row"><i class="line" style="color:#c44e8a;border-top-style:solid;border-top-width:3px"></i>Canalisation</div>' },
+  { id: 'canal', lbl: 'Canalisations de matières dangereuses (emprises)', on: true, leg: () => '<div class="row"><i style="background:#f3dce8;border:1px solid #c44e8a"></i>Emprise publiée, plus large que la conduite</div>' },
   { id: 'icpe', lbl: 'Installations classées de la commune', on: false, leg: () => '<div class="row"><i class="pt" style="background:#fff;border:2px solid #7a3fa0"></i>Installation classée</div><div class="row"><i class="pt" style="background:#7a3fa0;border:2px solid #fff"></i>Seveso seuil haut</div><div class="row"><i class="pt" style="background:#cba6e0;border:2px solid #7a3fa0"></i>Seveso seuil bas</div>' },
   { id: 'net', lbl: 'Voies inondées ou sans itinéraire alternatif', on: false, leg: () => (S.lens === 'issue' ? '<div class="row"><i class="line" style="color:#b8322a;border-top-style:solid;border-top-width:4px"></i>Tronçon sans alternative</div><div class="row"><i class="line" style="color:#e8a33d;border-top-style:solid;border-top-width:3px"></i>Voie desservie par ce seul tronçon</div>' : '<div class="row"><i class="line" style="color:#d7263d;border-top-style:solid;border-top-width:4px"></i>Chaussée dans la surface inondée du scénario</div>') },
   { id: 'path', lbl: 'Trajet vers le point hors d\'eau le plus proche', on: true, leg: () => '<div class="row"><i class="line" style="color:#1b7f3b;border-top-width:3px"></i>Trajet par la route jusqu\'au point hors d\'eau</div>' },
   { id: 'zone', lbl: 'Emprise analysée', on: true },
 ];
 VEC.forEach((v) => { if (v.on) VL[v.id].addTo(map); });
-function reorder() { if (map.hasLayer(VL.bati)) VL.bati.bringToFront(); ['canal', 'ouv'].forEach((k) => map.hasLayer(VL[k]) && VL[k].bringToFront()); VL.points.eachLayer((l) => l.bringToFront && l.bringToFront()); }
+function reorder() { if (map.hasLayer(VL.bati)) VL.bati.bringToFront(); ['ouv'].forEach((k) => map.hasLayer(VL[k]) && VL[k].bringToFront()); VL.points.eachLayer((l) => l.bringToFront && l.bringToFront()); }
 
 function batiStyle(i) {
   const b = S.B[i], faded = S.focus && !S.focus.has(i), col = colorFor(b);
@@ -2314,12 +2314,12 @@ function ficheSections(b) {
   for (const x of b.ppi) t += `<li>À ${fmt(x.d / 1000, 1)} km de <b>${esc(x.p.nomInstallationNucleaire)}</b>, dans le rayon de ${fmt(x.p.rayon_ppi / 1000, 1)} km de son plan particulier d'intervention${x.p.risqueIode ? '. Géorisques y retient un risque iode : les habitants de ce rayon sont concernés par les distributions préventives de comprimés d\'iode' : ''}${srcTag('inb', 'Géorisques, INB')}</li>`;
   for (const p of b.sis) po += `<li>Dans le secteur d'information sur les sols ${esc(p.nom_etablissement || p.id_inventaire_classification || '')}${srcTag('ssp', 'SIS')}</li>`;
   for (const p of b.basol) po += `<li>Dans l'emprise du site BASOL ${esc(p.nom_etablissement || '')} (instruction ${esc((p.statut_instruction || '').toLowerCase() || 'non renseignée')})${srcTag('ssp', 'BASOL')}</li>`;
-  for (const c of b.canal.slice(0, 2)) t += `<li>Canalisation de ${esc((c.p.cat_fluide || 'matières dangereuses').toLowerCase())} (${esc(c.p.transporteur || 'transporteur non renseigné')}) ${dTxt(c.d)}${srcTag('canal', 'Géorisques')}</li>`;
+  for (const c of b.canal.slice(0, 2)) t += `<li>${c.d < 1 ? 'Dans l\'emprise publiée' : 'Emprise publiée'} d'une canalisation (${esc((c.p.cat_fluide || 'fluide non renseigné').toLowerCase())}, ${esc(c.p.transporteur || 'transporteur non renseigné')})${c.d < 1 ? '' : ' ' + dTxt(c.d)}${srcTag('canal', 'Géorisques')}</li>`;
   for (const c of b.casias.slice(0, 2)) po += `<li>Ancienne activité industrielle ou de service, ${c.p.fiche_risque ? link(c.p.fiche_risque, c.p.nom_etablissement || c.p.code_inventaire || 'fiche CASIAS') : esc(c.p.nom_etablissement || '')}, ${dTxt(c.d)}${srcTag('ssp', 'CASIAS')}</li>`;
   if (b.casias.length > 2) po += `<li class="no">Au total ${plural(b.casias.length, 'ancien site', 'anciens sites')} CASIAS à moins de ${R_PT} m</li>`;
-  if (b.canal.length > 2) t += `<li class="no">Au total ${plural(b.canal.length, 'tronçon')} de canalisation à moins de ${R_PT} m</li>`;
+  if (b.canal.length > 2) t += `<li class="no">Au total ${plural(b.canal.length, 'emprise')} de canalisation à moins de ${R_PT} m</li>`;
   if (!b.ppi.length) t += absent('inb', 'Hors du rayon PPI des installations nucléaires');
-  if (!b.canal.length) t += absent('canal', `Aucune canalisation de matières dangereuses à moins de ${R_PT} m`);
+  if (!b.canal.length) t += absent('canal', `Aucune emprise de canalisation de matières dangereuses à moins de ${R_PT} m`);
   if (!po) po = absent('ssp', `Ni SIS, ni site BASOL à cet endroit, ni ancien site CASIAS à moins de ${R_PT} m`);
   sec.push(['Risques technologiques', t, 'tech']);
   sec.push(['Sols pollués', po, 'pol']);
@@ -2914,7 +2914,7 @@ function synthBody() {
   };
   const notes = [];
   if (D.tri && !D.tri.tri.length) notes.push('La zone se trouve hors des territoires à risque important d\'inondation (TRI), seuls à disposer des cartes de scénarios. L\'aléa peut néanmoins exister : le plan de prévention et l\'atlas des zones inondables de la commune, dans l\'onglet Commune, en rendent compte.');
-  if (has('zich') && D.zich.length && !D.zich.some(isZin)) notes.push('Les cartes Vigicrues présentes ici ne contiennent que des zones signalées à part (incertitude, arrière de digue), sans hauteur d\'eau. Le TRI et le plan de prévention complètent la lecture.');
+  if (has('zich') && D.zich.length && !D.zich.some((f) => isZin(f.properties))) notes.push('Les cartes Vigicrues présentes ici ne contiennent que des zones signalées à part (incertitude, arrière de digue), sans hauteur d\'eau. Le TRI et le plan de prévention complètent la lecture.');
   if (has('zich') && !D.zich.length) notes.push('Aucune carte Vigicrues ne couvre la zone : ces cartes existent pour une partie seulement des tronçons surveillés.');
   if ((D.pm1 || []).length && !(D.zreg || []).length) notes.push('Le zonage détaillé des plans de prévention de la zone n\'est pas publié en données ouvertes ; seul leur périmètre est croisé. La carte de zonage se trouve dans le document officiel, accessible depuis la fiche des bâtiments et l\'onglet Commune.');
   const comFacts = g ? [
@@ -3115,7 +3115,7 @@ function zoneFacts(id) {
   if (id === 'sol') { for (const [k, l] of [['cav', 'd\'une cavité recensée'], ['mvt', 'd\'un mouvement de terrain recensé']]) { const c = n((b) => b[k].length); if (c) f.push(`${plural(c, 'bâtiment')} à moins de ${R_PT} m ${l}`); } }
   if (id === 'seisme' && g.sismique) f.push(`Commune en zone de sismicité ${sismLbl(g.sismique)}`);
   if (id === 'radon' && g.radon) f.push(`Commune en potentiel radon de catégorie ${g.radon.classe_potentiel}`);
-  if (id === 'tech') { const p = n((b) => inPlan(b, 'pm3')); if (p) f.push(`${plural(p, 'bâtiment')} dans un PPRT`); const c = n((b) => b.canal.length); if (c) f.push(`${plural(c, 'bâtiment')} à moins de ${R_PT} m d'une canalisation`); for (const [fn, l] of [[sevHaut, 'haut'], [(x) => !sevHaut(x) && sevBas(x), 'bas']]) { const sev = (D.icpe || []).filter(fn).length; if (sev) f.push(`${plural(sev, 'établissement')} Seveso seuil ${l} dans la commune`); } }
+  if (id === 'tech') { const p = n((b) => inPlan(b, 'pm3')); if (p) f.push(`${plural(p, 'bâtiment')} dans un PPRT`); const c = n((b) => b.canal.length); if (c) f.push(`${plural(c, 'bâtiment')} à moins de ${R_PT} m de l'emprise d'une canalisation`); for (const [fn, l] of [[sevHaut, 'haut'], [(x) => !sevHaut(x) && sevBas(x), 'bas']]) { const sev = (D.icpe || []).filter(fn).length; if (sev) f.push(`${plural(sev, 'établissement')} Seveso seuil ${l} dans la commune`); } }
   if (id === 'pol') { for (const [k, l] of [['sis', 'secteur d\'information sur les sols'], ['basol', 'site BASOL']]) { const s = n((b) => b[k].length); if (s) f.push(`${plural(s, 'bâtiment')} dans un ${l}`); } const c = n((b) => b.casias.length); if (c) f.push(`${plural(c, 'bâtiment')} à moins de ${R_PT} m d'une ancienne activité industrielle`); }
   if (id === 'nucl') { const p = n((b) => b.ppi.length); if (p) f.push(`${plural(p, 'bâtiment')} dans le rayon d'un plan particulier d'intervention`); }
   return f;
@@ -3268,7 +3268,7 @@ function tabMethode() {
       <li>Un plan de prévention peut ne couvrir qu'une partie de la zone analysée. Pour chaque périmètre publié, l'outil mesure la part de la zone qu'il recouvre, à l'aide d'une grille régulière de points, et compte les bâtiments dont le centroïde s'y trouve. La liste des procédures de la base GASPAR est, elle, établie commune par commune : un plan n'y est rattaché à un périmètre publié que si le numéro de sa procédure figure dans le document publié, pour le même département.</li>
       <li>Les couches locales de la Géoplateforme sont triées : celles qui portent un type de règlement, ou dont le nom annonce le zonage d'un plan de prévention, entrent dans la lecture réglementaire et sont rattachées à leur procédure GASPAR quand elles en portent l'identifiant ; les cartes d'aléa, les études et les autres réglementations locales sont affichées à part.</li>
       <li>Les cartes des territoires à risque important d'inondation sont établies au 1/25 000. Les lire bâtiment par bâtiment donne une approche : près d'une limite, la position exacte reste incertaine.</li>
-      <li>Pour les objets ponctuels ou linéaires (cavités, mouvements de terrain, canalisations, anciens sites industriels), la distance est mesurée depuis le centroïde du bâtiment, dans un rayon de recherche de ${R_PT} m ; pour les cours d'eau, dans un rayon de ${R_EAU} m. Ces rayons servent la lecture et ne correspondent à aucune zone réglementaire.</li>
+      <li>Pour les objets ponctuels ou linéaires (cavités, mouvements de terrain, canalisations, anciens sites industriels), la distance est mesurée depuis le centroïde du bâtiment, dans un rayon de recherche de ${R_PT} m ; pour les cours d'eau, dans un rayon de ${R_EAU} m. Pour une canalisation, elle s'arrête au bord de l'emprise publiée, plus large que la conduite. Ces rayons servent la lecture et ne correspondent à aucune zone réglementaire.</li>
       <li>La distance aux massifs soumis aux obligations légales de débroussaillement est comparée au seuil de ${R_OLD} m fixé par le code forestier ; la distance aux installations nucléaires, au rayon de leur plan particulier d'intervention publié par Géorisques.</li>
       <li>Les chiffres de population viennent des carreaux INSEE de 200 m : ils décrivent le carreau entier, jamais un bâtiment isolé.</li>
       <li>Aucune note ni aucun indice n'est calculé. Les lectures « Cumul des informations relevées » et « Cumul de facteurs d'exposition et de vulnérabilité » comptent des constats, sans les pondérer.</li>
@@ -3894,7 +3894,7 @@ const rowOf = (b) => ({
   eau_distance_m: b.eau ? Math.round(b.eau.d) : '', eau_nom: b.eau ? (b.eau.p.cpx_toponyme_de_cours_d_eau || b.eau.p.cpx_toponyme_de_plan_d_eau || b.eau.p.nature || '') : '', altitude_sol_m: b.alt ?? '',
   zone_plu: b.plu ? (b.plu.libelle || b.plu.typezone || '') : '', type_zone_plu: b.plu ? (b.plu.typezone || '') : '',
   ppi_installation: b.ppi.map((x) => x.p.nomInstallationNucleaire).join(' | '), habitants_carreau_insee: b.car ? Math.round(+b.car.ind || 0) : '', id_carreau_insee: b.car ? b.car.id_inspire || '' : '',
-  cavites_200m: b.cav.length, mouvements_200m: b.mvt.length, sis: b.sis.length, basol: b.basol.length, casias_200m: b.casias.length, canalisation_distance_m: b.canal.length ? Math.round(b.canal[0].d) : '',
+  cavites_200m: b.cav.length, mouvements_200m: b.mvt.length, sis: b.sis.length, basol: b.basol.length, casias_200m: b.casias.length, canalisation_emprise_distance_m: b.canal.length ? Math.round(b.canal[0].d) : '',
   cumul_informations: b.n, lon: b.c ? +b.c[0].toFixed(6) : '', lat: b.c ? +b.c[1].toFixed(6) : '',
 });
 function exportCSV() {
