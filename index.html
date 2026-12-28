@@ -2890,26 +2890,35 @@ async function analyse() {
     skipBtn.hidden = !few;
     render();
   };
-  progress(0, total); status('Recherche de la commune…'); render();
+  progress(0, total); status('Interrogation des sources…'); render();
   try {
     const cen = [(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2];
-    const q = (p) => getJSON(`https://geo.api.gouv.fr/communes?lat=${p[1]}&lon=${p[0]}&fields=nom,code,population,codesPostaux,departement,region,centre&format=json`, sig).catch((e) => { if (e instanceof Cancelled) throw e; return []; });
+    const q = (p) => getJSON(`https://geo.api.gouv.fr/communes?lat=${p[1]}&lon=${p[0]}&fields=nom,code,population,codesPostaux,departement,region,centre&format=json`, sig, 9000).catch((e) => { if (e instanceof Cancelled) throw e; return []; });
     const pts = [cen, [bb[0], bb[1]], [bb[2], bb[1]], [bb[0], bb[3]], [bb[2], bb[3]]];
-    const res = await Promise.all(pts.map(q));
-    const seen = new Map(); res.flat().forEach((c) => c && !seen.has(c.code) && seen.set(c.code, c));
-    S.comms = [...seen.values()];
-    const c0 = (res[0] || [])[0] || S.comms[0];
-    S.com = c0 ? { ...c0, lon: c0.centre ? c0.centre.coordinates[0] : cen[0], lat: c0.centre ? c0.centre.coordinates[1] : cen[1] } : null;
-    tick();
-    const ctx = { bb, sig, com: S.com, comms: S.comms };
+    // La commune s'identifie en parallèle : seules les sources qui en dépendent l'attendent
+    const comReady = (async () => {
+      const res = await Promise.all(pts.map(q));
+      const seen = new Map(); res.flat().forEach((c) => c && !seen.has(c.code) && seen.set(c.code, c));
+      if (!seen.size) { // service de découpage muet : l'adresse la plus proche donne la commune
+        const f = ((await getJSON(`https://data.geopf.fr/geocodage/reverse?lon=${cen[0]}&lat=${cen[1]}&limit=1`, sig, 9000).catch((e) => { if (e instanceof Cancelled) throw e; return null; })) || {}).features || [];
+        const p = f[0] && f[0].properties; if (p && p.citycode) seen.set(p.citycode, { nom: p.city || p.name, code: p.citycode, codesPostaux: p.postcode ? [p.postcode] : [] });
+      }
+      if (sig.aborted) throw new Cancelled();
+      S.comms = [...seen.values()];
+      const c0 = (res[0] || [])[0] || S.comms[0];
+      S.com = c0 ? { ...c0, lon: c0.centre ? c0.centre.coordinates[0] : cen[0], lat: c0.centre ? c0.centre.coordinates[1] : cen[1] } : null;
+      tick();
+    })();
+    comReady.catch(() => {}); // l'arrêt est traité plus bas
     const clipBox = padBox(bb, CLIP_PAD);
     // garde-fou global : passé ce délai, les sources secondaires encore en attente sont abandonnées
     const guard = setTimeout(() => { for (const [k, sc] of pending) if (k !== 'bati') { sc.global = true; sc.abort(); } }, ALL_DEADLINE);
     sig.addEventListener('abort', () => clearTimeout(guard));
     // les sources les plus lentes partent en premier
-    const order = SOURCES.slice().sort((a, b) => (b.slow ? 1 : 0) - (a.slow ? 1 : 0));
+    const rank = (x) => (x.needCom ? 2 : x.slow ? 0 : 1), order = SOURCES.slice().sort((a, b) => rank(a) - rank(b));
     try {
       await pool(order, 8, async (s) => {
+        if (s.needCom) await comReady;
         const t0 = performance.now();
         if (s.needCom && !S.com) S.err[s.id] = 'commune non identifiée';
         else {
@@ -2918,13 +2927,14 @@ async function analyse() {
           const kill = () => sc.abort(); sig.addEventListener('abort', kill);
           const timer = setTimeout(() => { sc.late = true; sc.abort(); }, lim);
           pending.set(s.id, sc);
-          try { S.data[s.id] = clipData(await s.run({ ...ctx, sig: sc.signal }), clipBox); }
+          try { S.data[s.id] = clipData(await s.run({ bb, com: S.com, comms: S.comms, sig: sc.signal }), clipBox); }
           catch (e) { if (sig.aborted) throw new Cancelled(); S.err[s.id] = sc.skipped ? 'analyse terminée sans attendre ce service' : sc.global ? `abandonnée au bout de ${ALL_DEADLINE / 1000} s pour ne pas bloquer l'analyse` : sc.late ? `pas de réponse en ${Math.round(lim / 1000)} s, service trop lent pour cette zone` : e.message || String(e); }
           finally { clearTimeout(timer); sig.removeEventListener('abort', kill); pending.delete(s.id); }
         }
         S.ms[s.id] = performance.now() - t0;
         tick();
       });
+      await comReady;
     } finally { clearTimeout(guard); }
     // croisement par lots, pour garder la page réactive et l'arrêt possible
     skipBtn.hidden = true;
