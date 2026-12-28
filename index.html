@@ -328,7 +328,7 @@ body.idle .maptools { justify-content: flex-end; }
 .lnav .mark { font-family: var(--serif); font-size: 27px; margin-right: auto; }
 .lnav button { font: inherit; font-size: 15px; font-weight: 600; color: var(--eau); background: #fff; border: 0; padding: 11px 18px; cursor: pointer; }
 .hero { position: relative; min-height: max(600px, 100svh); display: flex; flex-direction: column; justify-content: flex-end; padding: 120px clamp(20px, 5vw, 76px) 58px; background: var(--eau) center / cover no-repeat; color: #fff; }
-.hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,28,25,.86) 0%, rgba(8,28,25,.6) 42%, rgba(8,28,25,.05) 78%), linear-gradient(0deg, rgba(8,28,25,.55), rgba(8,28,25,0) 45%, rgba(8,28,25,.4)); }
+.hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,28,25,.74) 0%, rgba(8,28,25,.42) 45%, rgba(8,28,25,0) 80%), linear-gradient(0deg, rgba(8,28,25,.55), rgba(8,28,25,0) 45%, rgba(8,28,25,.4)); }
 .hero > * { position: relative; }
 .hero h1 { font-size: clamp(42px, 6.3vw, 94px); line-height: 1.02; max-width: 11.5em; }
 .hero > p { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.5; max-width: 35em; margin: 22px 0 30px; color: #f1ede3; }
@@ -392,7 +392,7 @@ header.top { padding: 18px 24px 14px; gap: 11px; border-bottom: 0; }
 .rkn { font-size: 13px !important; color: var(--ink-3); margin: 3px 0 !important; } .rkn.ko { color: var(--warn-ink); }
 .legend .rkh { display: none; }
 /* Carte */
-.plan-clair { filter: grayscale(.92) contrast(.82) brightness(1.1); }
+.plan-clair { filter: grayscale(.55) contrast(.84) brightness(1.1); }
 .lens { padding: 6px 7px 6px 14px; font-size: 13px; box-shadow: 0 3px 14px rgba(16,48,43,.16); border-color: transparent; } .lens select { font-size: 15px; padding: 8px 10px; max-width: 360px; border-radius: 2px; background: var(--line-2); cursor: pointer; }
 .seg { border-color: transparent; box-shadow: 0 3px 14px rgba(16,48,43,.16); } .seg button { font-size: 13.5px; padding: 11px 14px; } .seg button.on { background: var(--eau); color: #fff; } .optrow .seg, .chips.seg { border-color: var(--line); } .optrow .seg button { padding: 7px 10px; font-size: 12.5px; }
 .mapopts { top: 64px; }
@@ -519,6 +519,7 @@ const plural = (n, s, p) => `${fmt(n)} ${n > 1 ? (p || s + 's') : s}`;
 const link = (url, txt) => (url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(txt)}</a>` : esc(txt));
 // Typographie française : pas de ponctuation double ni d'unité isolée en début de ligne
 const nb = (h) => String(h).replace(/ ([;:!?»%])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (m|km|km²|ha|°C)(?![\wÀ-ÿ])/g, '$1\u00a0$2');
+const lc1 = (t) => t.charAt(0).toLowerCase() + t.slice(1);
 const today = () => new Date().toLocaleDateString('fr-FR');
 const isoToFr = (d) => { const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[3]}/${m[2]}/${m[1]}` : (d || ''); };
 const frToNum = (d) => { const m = String(d || '').match(/^(\d{2})\/(\d{2})\/(\d{4})/); return m ? +(m[3] + m[2] + m[1]) : 0; };
@@ -1280,11 +1281,11 @@ const SOURCES = [
       const ouv = await grWFS('OUV_PROTECTION_FXX', padBox(bb, 300), sig).catch((e) => { if (e instanceof Cancelled) throw e; return []; });
       return { tri: lim.map((f) => f.properties), layers, ouv, miss };
     } },
-  { id: 'zich', lbl: 'Zones d\'inondation cartographiées par Vigicrues', org: 'Réseau Vigicrues', prod: 'Zones inondées par classes de hauteurs d\'eau (ZICH), Géoplateforme', link: 'vigicrues', scale: 'Bâtiment', svc: 'geopf', layer: 'VIGINOND-DIFFUSION:zich', deadline: 20000, slow: true,
+  { id: 'zich', lbl: 'Zones d\'inondation cartographiées par Vigicrues', org: 'Réseau Vigicrues', prod: 'Zones inondées par classes de hauteurs d\'eau (ZICH), Géoplateforme', link: 'vigicrues', scale: 'Bâtiment', svc: 'geopf', layer: 'VIGINOND-DIFFUSION:zich', deadline: 40000, slow: true,
     about: 'Cartes établies par les services de prévision des crues : pour chaque hauteur d\'eau à une station de référence, l\'emprise inondée correspondante.',
     says: 'La hauteur à la station à partir de laquelle le bâtiment est atteint, et la classe de hauteur d\'eau dans la zone.',
     limits: 'Seuls certains tronçons surveillés sont cartographiés ; les zones signalées à part ne portent pas de hauteur.',
-    run: async ({ bb, sig }) => ((await getJSON(GEOPF('VIGINOND-DIFFUSION:zich', bb, '&COUNT=3000'), sig, 20000)) || {}).features || [] },
+    run: async ({ bb, sig }) => ((await getJSON(GEOPF('VIGINOND-DIFFUSION:zich', bb, '&COUNT=3000'), sig, 40000)) || {}).features || [] },
   { id: 'argile', lbl: 'Exposition au retrait-gonflement des argiles', org: 'BRGM', prod: 'Carte d\'exposition 2026 (Géorisques)', link: 'georisques', scale: 'Bâtiment', svc: 'gr', deadline: 60000, slow: true, layer: 'ALEARG_REALISE',
     about: 'Carte nationale qui combine la susceptibilité géologique des sols argileux et la sinistralité observée. La version en vigueur, fixée par l\'arrêté du 9 janvier 2026, s\'applique depuis le 1er juillet 2026 au titre de la loi ELAN ; elle remplace celle de 2020.',
     says: 'Exposition faible, moyenne ou forte du terrain.',
@@ -2167,7 +2168,7 @@ function drawNet() { VL.net.clearLayers().addData(netFeatures()); if (map.hasLay
    aérienne ou le plan s'y posent.
    L'eau d'un scénario est dessinée à la hauteur publiée par sa source. */
 let map3d = null;
-const BASE_PAINT = () => (baseKey === 'clair' ? { 'raster-saturation': -0.9, 'raster-contrast': -0.15, 'raster-brightness-min': 0.12 } : {});
+const BASE_PAINT = () => (baseKey === 'clair' ? { 'raster-saturation': -0.55, 'raster-contrast': -0.15, 'raster-brightness-min': 0.12 } : {});
 const TWIN = { relief: 'sol', bati: 'couleur', eau: true, exag: 1 };
 const DEM_LAYER = { mnt: 'ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES' };
 maplibregl.addProtocol('ignalt', async (params, ac) => {
@@ -2323,7 +2324,7 @@ function legendHTML() {
     for (const b of S.B) { const k = String(l.of(b)); counts.set(k, (counts.get(k) || 0) + 1); }
     h += [...(CLS || lensClasses()).values()].filter((c) => counts.get(String(c.k))).map((c) => `<div class="row"><i style="background:${c.col}"></i><span>${esc(c.lbl)} <span class="muted">(${fmt(counts.get(String(c.k)) || 0)})</span></span></div>`).join('');
     const ko = [...new Set(l.src)].filter((k) => S.err[k]);
-    if (ko.length) h += `<p style="margin-top:6px"><b>Lecture incomplète.</b> Sans réponse pendant l'analyse : ${ko.map((k) => esc(SRC[k].lbl.toLowerCase())).join(', ')}.</p>`;
+    if (ko.length) h += `<p style="margin-top:6px"><b>Lecture incomplète.</b> Sans réponse pendant l'analyse : ${ko.map((k) => esc(lc1(SRC[k].lbl))).join(', ')}.</p>`;
     const e = l.empty && l.empty();
     if (e) h += `<p style="margin-top:6px">${esc(e)}</p>`;
   }
@@ -2607,7 +2608,7 @@ async function drawMap2d(ctx, W, H) {
     if (!ims[i]) { miss++; return; }
     const [x, y, w, h] = pos(t);
     if (x > W || y > H || x + w < 0 || y + h < 0) return;
-    ctx.globalAlpha = opacityOf(t, $('#map')); if (t.closest('.plan-clair')) ctx.filter = 'grayscale(.92) contrast(.82) brightness(1.1)';
+    ctx.globalAlpha = opacityOf(t, $('#map')); if (t.closest('.plan-clair')) ctx.filter = 'grayscale(.55) contrast(.84) brightness(1.1)';
     ctx.drawImage(ims[i], x, y, w, h); ctx.filter = 'none';
   });
   ctx.globalAlpha = 1;
@@ -2810,7 +2811,7 @@ async function analyse() {
   S.pending = pending;
   const tick = () => {
     done++; progress(done, total);
-    const left = [...pending.keys()].map((k) => SRC[k].lbl.toLowerCase());
+    const left = [...pending.keys()].map((k) => lc1(SRC[k].lbl));
     const few = left.length && left.length <= 3 && done >= total - 3;
     status(`Sources interrogées : ${done} sur ${total}${few ? `. En attente : ${left.join(', ')}` : ''}…`);
     skipBtn.hidden = !few;
@@ -3074,7 +3075,7 @@ function synthBody() {
   const popZone = withPop ? Math.round(D.insee.filter((f) => { const c = centroid(f.geometry); return c && inBox(c, S.bb); }).reduce((s, f) => s + (+f.properties.ind || 0), 0)) : null;
   return `<h2>${S.com ? esc(S.com.nom) : 'Zone analysée'}${S.comms.length > 1 ? ` <span class="muted">et ${S.comms.filter((c) => c.code !== (S.com || {}).code).map((c) => esc(c.nom)).join(', ')}</span>` : ''}</h2>
     <p class="muted">${fmt(km2Of(S.bb), 1)} km² · analyse du ${S.when.toLocaleDateString('fr-FR')} à ${S.when.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</p>
-    <div class="kpis"><div class="kpi"><b>${fmt(B.length)}</b><span>bâtiments croisés</span></div><div class="kpi"><b>${fmt(B.reduce((s, b) => s + b.log, 0))}</b><span>logements (BD TOPO)</span></div>${popZone != null ? `<div class="kpi"><b>${fmt(popZone)}</b><span>habitants (carreaux INSEE de la zone)</span></div>` : ''}<div class="kpi"><b>${fmt(anyInfo.length)}</b><span>bâtiments concernés par au moins une information</span></div></div>
+    <div class="kpis"><div class="kpi"><b>${fmt(B.length)}</b><span>bâtiments croisés</span></div><div class="kpi"><b>${fmt(B.reduce((s, b) => s + b.log, 0))}</b><span>logements (BD TOPO)</span></div>${popZone != null ? `<div class="kpi"><b>${fmt(popZone)}</b><span>habitants (carreaux INSEE)</span></div>` : ''}<div class="kpi"><b>${fmt(anyInfo.length)}</b><span>bâtiments avec au moins une information</span></div></div>
     ${essentials(B)}
     <details class="full"><summary>Tableau complet<small>types d'inondation, logements, habitants, établissements</small></summary>    <div class="tblwrap"><table><tr><th>Information</th><th class="n">Bâtiments</th><th class="n">Logements</th>${withPop ? '<th class="n" title="Habitants des carreaux INSEE de 200 m contenant au moins un de ces bâtiments">Hab.*</th>' : ''}<th class="n">Établ.</th></tr>${IND.filter((x) => !x.hide || !x.hide()).map((x) => (x.fam ? `<tr class="fam"><th colspan="${withPop ? 5 : 4}">${esc(x.fam)}</th></tr>` : '') + row(x)).join('')}</table></div>
     <p class="muted" style="margin-top:6px">Un clic sur une ligne met ses bâtiments en évidence sur la carte. Établ. désigne les établissements d'enseignement et de santé, les campings et les services de gestion de crise (secours, police, gendarmerie, mairie, préfecture).${withPop ? ' * Habitants des carreaux INSEE de 200 m qui contiennent au moins un bâtiment concerné, chaque carreau étant compté une fois : un ordre de grandeur, voisins compris.' : ''}</p></details>
