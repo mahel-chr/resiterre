@@ -2876,7 +2876,7 @@ function crossings() {
   if (has('tri') || has('zich')) {
     const fl = B.filter(flood);
     const pp = fl.filter((b) => b.et === 1 && b.log > 0);
-    if (fl.length) out.push(`<b>${plural(pp.length, 'bâtiment')} de plain-pied avec logements</b> (${plural(pp.reduce((s, b) => s + b.log, 0), 'logement')}) ${pp.length > 1 ? 'se trouvent' : 'se trouve'} dans une surface inondable des scénarios fréquent ou moyen, ou dans une zone inondée Vigicrues : sans étage, leurs occupants n'ont pas de refuge en hauteur.`);
+    if (pp.length) out.push(`<b>${plural(pp.length, 'bâtiment')} de plain-pied avec logements</b> (${plural(pp.reduce((s, b) => s + b.log, 0), 'logement')}) ${pp.length > 1 ? 'se trouvent' : 'se trouve'} dans une surface inondable des scénarios fréquent ou moyen, ou dans une zone inondée Vigicrues : sans étage, leurs occupants n'ont pas de refuge en hauteur.`);
     const es = S.E.filter((e) => e.bids.some((i) => flood(S.B[i])));
     if (es.length) out.push(`<b>${plural(es.length, 'établissement')} sensible${es.length > 1 ? 's' : ''}</b> (enseignement, santé, gestion de crise, camping) ${es.length > 1 ? 'ont' : 'a'} au moins un bâtiment dans ces mêmes zones : ${es.slice(0, 6).map((e) => esc(e.nom)).join(', ')}${es.length > 6 ? '…' : ''}.`);
     if (has('insee') && fl.length) out.push(`Les carreaux INSEE qui contiennent ces bâtiments inondables comptent environ <b>${fmt(carSum(fl))} habitants</b>, dont ${fmt(carSum(fl, 'ind_80p'))} de 80 ans et plus. Le chiffre porte sur les carreaux entiers, voisins compris : il situe l'ordre de grandeur de la population concernée.`);
@@ -2916,7 +2916,8 @@ function synthBody() {
   if (D.tri && !D.tri.tri.length) notes.push('La zone se trouve hors des territoires à risque important d\'inondation (TRI), seuls à disposer des cartes de scénarios. L\'aléa peut néanmoins exister : le plan de prévention et l\'atlas des zones inondables de la commune, dans l\'onglet Commune, en rendent compte.');
   if (has('zich') && D.zich.length && !D.zich.some((f) => isZin(f.properties))) notes.push('Les cartes Vigicrues présentes ici ne contiennent que des zones signalées à part (incertitude, arrière de digue), sans hauteur d\'eau. Le TRI et le plan de prévention complètent la lecture.');
   if (has('zich') && !D.zich.length) notes.push('Aucune carte Vigicrues ne couvre la zone : ces cartes existent pour une partie seulement des tronçons surveillés.');
-  if ((D.pm1 || []).length && !(D.zreg || []).length) notes.push('Le zonage détaillé des plans de prévention de la zone n\'est pas publié en données ouvertes ; seul leur périmètre est croisé. La carte de zonage se trouve dans le document officiel, accessible depuis la fiche des bâtiments et l\'onglet Commune.');
+  if ((D.pm1 || []).length && S.err.zreg) notes.push('La source des zonages détaillés n\'a pas répondu : on ne sait pas s\'ils sont publiés ici. Seul le périmètre des plans est croisé ; relancer l\'analyse peut suffire.');
+  if ((D.pm1 || []).length && has('zreg') && !D.zreg.length) notes.push('Le zonage détaillé des plans de prévention de la zone n\'est pas publié en données ouvertes ; seul leur périmètre est croisé. La carte de zonage se trouve dans le document officiel, accessible depuis la fiche des bâtiments et l\'onglet Commune.');
   const comFacts = g ? [
     g.sismique ? `Zone de sismicité <b>${esc(sismLbl(g.sismique))}</b>` : '',
     g.radon ? `Potentiel radon de catégorie <b>${esc(g.radon.classe_potentiel)}</b>` : '',
@@ -3791,7 +3792,7 @@ function zoneReport() {
   const D = S.data;
   const notes = [];
   if (D.tri && !D.tri.tri.length) notes.push('La zone se trouve hors des territoires à risque important d\'inondation, seuls cartographiés selon les scénarios de la directive. L\'aléa peut y exister sans figurer sur ces cartes.');
-  if ((D.pm1 || []).length && !(D.zreg || []).length) notes.push('Le zonage détaillé des plans de prévention n\'est pas publié en données ouvertes ici ; seul leur périmètre est croisé, et la carte de zonage se lit dans le document officiel.');
+  if ((D.pm1 || []).length && has('zreg') && !D.zreg.length) notes.push('Le zonage détaillé des plans de prévention n\'est pas publié en données ouvertes ici ; seul leur périmètre est croisé, et la carte de zonage se lit dans le document officiel.');
   const cx = crossings();
   const body = `<h1>${esc(title)}</h1>
     <p class="muted">Zone de ${fmt(km2Of(S.bb), 1)} km² centrée sur ${((S.bb[1] + S.bb[3]) / 2).toFixed(5)} N, ${((S.bb[0] + S.bb[2]) / 2).toFixed(5)} E · analyse du ${S.when.toLocaleDateString('fr-FR')} à ${S.when.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}${S.comms.length > 1 ? ` · communes couvertes : ${S.comms.map((c) => esc(c.nom)).join(', ')}` : ''}</p>
