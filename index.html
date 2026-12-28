@@ -433,6 +433,8 @@ header.top { padding: 18px 24px 14px; gap: 11px; border-bottom: 0; }
 .sumfoot { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; color: var(--ink-3); } .sumfoot b { color: var(--ink); }
 .hint { font-size: 13.5px !important; color: var(--ink-3); margin: 0 0 10px; }
 .note.ko { background: var(--warn-bg); color: var(--warn-ink); border-color: #f3dca6; margin: 0 0 14px; }
+.wait { list-style: none; margin: 16px 0; padding: 6px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; } .wait li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; font-size: 14px; line-height: 1.35; color: var(--ink-3); } .wait li + li { border-top: 1px solid var(--line-2); }
+.wait i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); } .wait em { font-style: normal; font-size: 12.5px; } .wait .ok { color: var(--ink); } .wait .ok i { border: 0; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.500 8.200 7 10.700 11.500 5.700' fill='none' stroke='%23fff' stroke-width='1.800' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } .wait .ok em { color: var(--ink-3); } .wait .ko, .wait .ko em { color: var(--warn-ink); } .wait .ko i { border-color: #e0a52e; background: #ffe2a3; }
 .fam { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 10px; margin: 0 0 12px; } .fam h3 { margin: 0 0 4px !important; }
 .rk { border-radius: 10px; } .rk .l { font-size: 14.5px; font-weight: 500; } .rk .v { font-size: 20px; font-weight: 700; letter-spacing: -.01em; } .rk .bar { height: 8px; border-radius: 4px; overflow: hidden; } .rk .bar i { border-radius: 4px; }
 .fam.none { background: none; padding: 14px 18px; } .fam.none h3 { font-size: 14.5px; color: var(--ink-2); } .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0 0; } .tags span { font-size: 13px; background: var(--panel); border: 1px solid var(--line); color: var(--ink-2); border-radius: 8px; padding: 4px 9px; }
@@ -3099,7 +3101,8 @@ function tabSynthese() {
   return synthBody();
 }
 function runningView() {
-  return `<h2>Analyse en cours</h2><p class="lead">${S.com ? esc(S.com.nom) + ' · ' : ''}Les sources répondent l'une après l'autre. <b>Arrêter</b> interrompt l'analyse ; <b>Analyser cette zone</b> la relance sur la vue affichée.</p><ul class="srclist">${SOURCES.map((s) => `<li class="${srcState(s.id)}"><span class="state">${stateTxt(s.id)}</span> ${esc(s.lbl)}</li>`).join('')}</ul>`;
+  const ok = SOURCES.filter((x) => has(x.id) || S.err[x.id]).length;
+  return `<h2>${S.com ? esc(S.com.nom) : 'Analyse en cours'}</h2><p class="lead">${S.com ? 'Analyse en cours : ' : ''}${fmt(ok)} sources sur ${fmt(SOURCES.length)} ont répondu. Comptez de quelques secondes à une minute selon les services.</p><ul class="wait">${SOURCES.map((x) => `<li class="${srcState(x.id)}"><i aria-hidden="true"></i><span>${esc(x.lbl)}</span><em>${stateTxt(x.id)}</em></li>`).join('')}</ul>`;
 }
 // Une ligne par information : le nombre de bâtiments, et sa part dans la zone. Un clic la montre sur la carte.
 const IND_LENS = { pm1: 'reg', zreg1: 'reg', pm3: 'reg3', zreg3: 'reg3', zregx: 'plans', tri: 'tri', trimoy: 'tri', tri01: 'trityp', tri02: 'trityp', tri03: 'trityp', zich: 'zich', zichx: 'zich', arg: 'arg', cav: 'cav', mvt: 'mvt', old: 'feu', veg: 'veg', sis: 'pol', basol: 'pol', casias: 'pol', canal: 'tech', ppi: 'tech' };
@@ -4133,10 +4136,15 @@ function exportGeo() { save(`resiterre_${slug()}.geojson`, JSON.stringify({ type
 
 /* ---------- Recherche de lieu ---------- */
 let st, sugg = [], suggQ = '', sel = -1;
-function pickPlace(f) {
-  const [lo, la] = f.geometry.coordinates, z = f.properties.type === 'municipality' ? 15 : 17;
+async function pickPlace(f) {
+  let [lo, la] = f.geometry.coordinates;
+  const z = f.properties.type === 'municipality' ? 15 : 17;
   $('#suggest').hidden = true; $('#q').value = f.properties.label;
   clearTimeout(st); sugg = []; suggQ = '';
+  // le centre géographique d'une commune étendue peut tomber en pleine campagne : on se place sur la mairie
+  if (f.properties.type === 'municipality' && f.properties.citycode) {
+    try { const c = await getJSON(`https://geo.api.gouv.fr/communes/${encodeURIComponent(f.properties.citycode)}?fields=mairie`, null, 2500, true); if (c && c.mairie) [lo, la] = c.mairie.coordinates; } catch (e) { /* à défaut, le centre donné par la recherche */ }
+  }
   closeLanding(); closeLearn();
   setDim('2d'); map.setView([la, lo], z, { animate: false }); setSheet('peek'); $('#q').blur();
   setTimeout(analyse, 50);
