@@ -450,7 +450,7 @@ header.top { padding: 18px 24px 14px; gap: 11px; border-bottom: 0; }
   .toolbar { grid-area: 1 / 3 / 2 / 4; align-items: center; background: var(--panel); border-bottom: 1px solid var(--line); padding: 0 20px 0 0; gap: 4px; z-index: 5; }
   .toolbar button, .toolbar button.on { border: 0; border-radius: 10px; color: var(--ink-2); padding: 10px 13px; font-size: 14.5px; font-weight: 600; white-space: nowrap; } .toolbar button:hover { color: var(--ink); background: var(--line-2); } .toolbar button.on { background: var(--accent-soft); color: var(--accent); }
   .sbar { grid-area: 2 / 1; padding: 11px 20px 9px; background: var(--panel); font-size: 13px; } .sbar .status { margin: 0; } .sbar #zonehint { font-size: 13px; }
-  .tabs { grid-area: 3 / 1; border-bottom: 1px solid var(--line); padding: 0 12px; } .tabs button { padding: 11px 7px 12px; font-size: 13.5px; }
+  .tabs { grid-area: 3 / 1; border-bottom: 1px solid var(--line); padding: 0 12px; } .tabs button { padding: 11px 6px 12px; font-size: 13px; }
   #content { grid-area: 4 / 1; min-height: 0; overflow-y: auto; padding: 22px 20px 36px; } .credit { grid-area: 5 / 1; background: var(--panel); }
   .sbar, .tabs, #content, .credit { border-right: 1px solid var(--line); }
   #mapwrap { grid-area: 2 / 2 / 6 / 4; }
@@ -949,7 +949,7 @@ const RISK_PAGE = (slug) => `${L_GR}/minformer-sur-un-risque/${slug}`;
 const lk = (k) => link(LINKS[k].u, LINKS[k].t);
 function grCommuneReport(c) {
   if (!c) return null;
-  const q = new URLSearchParams({ 'form-commune': '', codeInsee: c.code, city: c.nom, lon: c.lon, lat: c.lat, typeForm: 'commune', postCode: (c.codesPostaux || [''])[0], go_back: '/', type: 'municipality', propertiesType: '', commune: c.nom });
+  const q = new URLSearchParams({ 'form-commune': '', codeInsee: c.code, city: c.nom, lon: c.lon, lat: c.lat, typeForm: 'commune', postCode: (c.codesPostaux || [])[0] || '', go_back: '/', type: 'municipality', propertiesType: '', commune: c.nom });
   return `${L_GR}/mes-risques/connaitre-les-risques-pres-de-chez-moi/rapport2?${q}`;
 }
 function grAddressReport(lon, lat, label, insee, city) {
@@ -3091,7 +3091,7 @@ function crossings() {
     const pp = fl.filter((b) => b.et === 1 && b.log > 0);
     if (pp.length) out.push(`<b>${plural(pp.length, 'bâtiment')} de plain-pied avec logements</b> (${plural(pp.reduce((s, b) => s + b.log, 0), 'logement')}) ${pp.length > 1 ? 'se trouvent' : 'se trouve'} dans une surface inondable des scénarios fréquent ou moyen, ou dans une zone inondée Vigicrues : sans étage, leurs occupants n'ont pas de refuge en hauteur.`);
     const es = S.E.filter((e) => e.bids.some((i) => flood(S.B[i])));
-    if (es.length) out.push(`<b>${plural(es.length, 'établissement')} sensible${es.length > 1 ? 's' : ''}</b> (enseignement, santé, gestion de crise, camping) ${es.length > 1 ? 'ont' : 'a'} au moins un bâtiment dans ces mêmes zones : ${es.slice(0, 6).map((e) => esc(e.nom)).join(', ')}${es.length > 6 ? '…' : ''}.`);
+    if (es.length) out.push(`<b>${plural(es.length, 'établissement')} sensible${es.length > 1 ? 's' : ''}</b> (enseignement, santé, gestion de crise, camping) ${es.length > 1 ? 'ont' : 'a'} au moins un bâtiment dans ces mêmes zones : ${es.slice(0, 6).map((e) => esc(e.nom)).join(', ')}${es.length > 6 ? '…' : '.'}`);
     if (has('insee') && fl.length) out.push(`Les carreaux INSEE qui contiennent ces bâtiments inondables comptent environ <b>${fmt(carSum(fl))} habitants</b>, dont ${fmt(carSum(fl, 'ind_80p'))} de 80 ans et plus. Le chiffre porte sur les carreaux entiers, voisins compris : il situe l'ordre de grandeur de la population concernée.`);
   }
   if (has('plu')) {
@@ -3131,7 +3131,7 @@ function essentials(B) {
   }).join('');
   const tags = (l) => `<div class="tags">${l.map((x) => `<span>${esc(SHORT[x.id].charAt(0).toUpperCase() + SHORT[x.id].slice(1))}</span>`).join('')}</div>`;
   return `${ko.length ? `<div class="note ko"><b>Source sans réponse</b> : ces informations manquent, relancez l'analyse.${tags(ko)}</div>` : ''}<p class="hint">Cliquez sur une ligne pour voir ses bâtiments sur la carte.</p>${cards}
-    ${zero.length ? `<section class="fam none"><h3>Vérifié, rien de relevé ici</h3>${tags(zero)}</section>` : ''}${na.length ? `<section class="fam none"><h3>Pas de carte publiée ici</h3><p class="rkn">L'aléa peut exister sans être cartographié par cette source.</p>${tags(na)}</section>` : ''}`;
+    ${zero.length ? `<section class="fam none"><h3>Vérifié, rien de relevé ici</h3>${tags(zero)}</section>` : ''}${na.length ? `<section class="fam none"><h3>Pas d'information cartographiée ici</h3><p class="rkn">L'aléa peut exister sans être cartographié par cette source.</p>${tags(na)}</section>` : ''}`;
 }
 function synthBody() {
   const B = S.B, D = S.data, g = D.gaspar;
