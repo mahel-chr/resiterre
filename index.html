@@ -2287,7 +2287,13 @@ function setDim(d) {
   $('#twin').hidden = d !== '3d';
   $('#map').style.visibility = d === '3d' ? 'hidden' : 'visible';
   if (d === '3d') {
-    if (!map3d) init3d();
+    if (!map3d) {
+      try { init3d(); } catch (e) {
+        map3d = null; $('#map3d').innerHTML = ''; setDim('2d');
+        status('La maquette 3D demande WebGL, que ce navigateur ne propose pas ou a désactivé. La carte reste en 2D ; essayez un autre navigateur ou activez l\'accélération matérielle.');
+        return;
+      }
+    }
     else { const c = map.getCenter(); map3d.jumpTo({ center: [c.lng, c.lat], zoom: map.getZoom() - 0.5 }); map3d.resize(); }
   } else if (map3d) { const c = map3d.getCenter(); map.setView([c.lat, c.lng], Math.round(map3d.getZoom() + 0.5)); }
   legend();
@@ -2311,7 +2317,7 @@ function setLens(id) { S.lens = id; $('#lens').value = id; applyLayers(); restyl
 $('#lens').addEventListener('change', (e) => setLens(e.target.value));
 
 /* ---------- Légende : lecture des bâtiments + couches visibles ---------- */
-let legendSmall = false, popupOpen = false, legendRead = false, legendLayers = false;
+let legendSmall = window.innerWidth <= 820, popupOpen = false, legendRead = false, legendLayers = false;
 map.on('popupopen', () => { popupOpen = true; $('#legend').classList.add('small'); });
 map.on('popupclose', () => { popupOpen = false; $('#legend').classList.toggle('small', legendSmall); });
 function legendHTML() {
@@ -3492,7 +3498,11 @@ function setFocus(list, lbl) {
   const pts = list.map((b) => b.c).filter(Boolean);
   if (pts.length) {
     if (S.dim === '3d' && map3d) { const lo = pts.map((p) => p[0]), la = pts.map((p) => p[1]); map3d.fitBounds([[Math.min(...lo), Math.min(...la)], [Math.max(...lo), Math.max(...la)]], { padding: 60, maxZoom: 17 }); }
-    else map.fitBounds(L.latLngBounds(pts.map((c) => [c[1], c[0]])).pad(0.2), { maxZoom: 17 });
+    else {
+      // la vue ne bouge que si elle cache des bâtiments concernés ou si l'on peut s'en rapprocher
+      const bb = L.latLngBounds(pts.map((c) => [c[1], c[0]])), z = Math.min(17, map.getBoundsZoom(bb.pad(0.2)));
+      if (z > map.getZoom() || !map.getBounds().contains(bb)) map.fitBounds(bb.pad(0.2), { maxZoom: 17 });
+    }
   }
 }
 $('#focusx').addEventListener('click', () => { document.querySelectorAll('.rk.on').forEach((b) => b.classList.remove('on')); S.focus = null; $('#focusbar').hidden = true; restyle(); });
