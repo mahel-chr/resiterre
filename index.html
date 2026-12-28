@@ -477,7 +477,7 @@ header.top { padding: 18px 24px 14px; gap: 11px; border-bottom: 0; }
 .gather { background: #fff; } .infos { list-style: none; margin: 46px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px clamp(28px, 4vw, 64px); }
 .infos svg { color: var(--accent); } #landing .infos h3 { font-size: 22px; font-weight: 650; letter-spacing: -.01em; line-height: 1.25; color: var(--eau); margin: 12px 0 7px; } .infos p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink-2); } .infos small { display: block; margin-top: 9px; font-size: 15px; color: #5f6b5d; }
 .terr { background: var(--accent-soft); } .place span { font-size: 17.5px; } .place b { font-size: clamp(25px, 2.2vw, 34px); font-weight: 650; } .place { transition: none; }
-.ltool em { font-size: 19px; } .ltool span { font-size: 17px; } .ltool svg { color: var(--brume); }
+.ltools { align-items: start; } .ltool em { font-size: 19px; } .ltool span { font-size: 17px; } .ltool svg { color: var(--brume); }
 .lsplit p { font-size: 19px; } .lfoot { align-items: center; justify-content: flex-start; font-size: 16.5px; } .lfoot .who { flex: 1; min-width: 240px; } .lfoot b { font-size: 24px; }
 #landing :focus-visible { outline-color: var(--brume); } #learn > header svg { flex: none; }
 @media (min-width: 901px) { #app { grid-template-columns: 480px minmax(0, 1fr) auto; } }
@@ -520,17 +520,17 @@ header.top { padding: 18px 24px 14px; gap: 11px; border-bottom: 0; }
 <div id="landing" hidden>
   <nav class="lnav" aria-label="Accueil"><a class="mark" href="#" data-close-landing><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path class="lg-h" d="M16 2 29.500 12.800V15.500C25 12.500 20.500 12.500 16 15.500S7 18.500 2.500 15.500V12.800Z"/><path class="lg-e" d="M2.500 18.700C7 21.700 11.500 21.700 16 18.700S25 15.700 29.500 18.700V22C25 19 20.500 19 16 22S7 25 2.500 22Z"/><path class="lg-t" d="M2.500 25.200C7 28.200 11.500 28.200 16 25.200S25 22.200 29.500 25.200V27.500A2.500 2.500 0 0 1 27 30H5A2.500 2.500 0 0 1 2.500 27.500Z"/></svg>RésiTerre</a><a href="#" data-learn="comprendre">Comprendre les risques</a><a href="#" data-learn="anticipation">Anticiper une crise</a><a href="#" data-learn="methode">Méthode</a><button data-close-landing id="lopen">Ouvrir la carte</button></nav>
   <header class="hero" id="hero"><div class="ph" id="herophoto"></div>
-    <h1>À quels risques votre quartier est-il exposé ?</h1>
-    <p>Entrez une adresse ou une commune pour voir les risques bâtiment par bâtiment, à partir de 24 sources publiques.</p>
-    <div class="ask" role="radiogroup" aria-label="Ce que vous voulez regarder"><span>Je veux regarder</span><button role="radio" aria-checked="true" data-want="diag">Tous les risques</button><button role="radio" aria-checked="false" data-want="inond">L'inondation</button><button role="radio" aria-checked="false" data-want="feu">Le feu de forêt</button></div>
+    <h1>Exposition aux risques majeurs</h1>
+    <p>Diagnostic territorial à l'échelle du bâtiment : inondation, mouvements de terrain, feu de forêt, risques industriels.</p>
+    <div class="ask" role="radiogroup" aria-label="Type d'analyse"><span>Analyse</span><button role="radio" aria-checked="true" data-want="diag">Multirisque</button><button role="radio" aria-checked="false" data-want="inond">Inondation</button><button role="radio" aria-checked="false" data-want="feu">Feu de forêt</button></div>
     <div class="lform"><svg class="mag" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><div id="lsearch"></div><button id="lgo">Analyser</button></div>
-    <div class="lhelp"><button id="lgeo"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Utiliser ma position</button><span>Gratuit et sans compte.</span></div>
+    <div class="lhelp"><button id="lgeo"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Utiliser ma position</button></div>
     <p id="lmsg" aria-live="polite"></p>
     <p class="cap">Dune du Pilat, banc d'Arguin et forêt de La Teste-de-Buch. Photographie aérienne : IGN</p>
   </header>
-  <section class="lsec gather"><h2>Les informations disponibles</h2><p>Toutes viennent de services publics. Le lien vers la source est toujours indiqué.</p><ul class="infos"><li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6Z"/><path d="M9 11h7M9 15h7"/></svg><h3>Plans de prévention</h3><p>Plans de prévention naturels et miniers (PM1), plans technologiques (PM3), zonage du PLU, arrêtés de catastrophe naturelle.</p><small>Géoportail de l'urbanisme, base GASPAR</small></li><li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11V8l7-5 7 5v3"/><path d="M2 16c2-2 4-2 6 0s4 2 6 0 4-2 8 0M2 21c2-2 4-2 6 0s4 2 6 0 4-2 8 0"/></svg><h3>Inondation</h3><p>Surfaces inondables et hauteurs d'eau des TRI, cartes Vigicrues, débordement, ruissellement, submersion.</p><small>DREAL, réseau Vigicrues, IGN</small></li><li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 8l4-4h10l4 4M3 13c3-2 6 2 9 0s6 2 9 0M3 18c3-2 6 2 9 0s6 2 9 0"/></svg><h3>Sols et sous-sol</h3><p>Retrait-gonflement des argiles, cavités souterraines, mouvements de terrain recensés, sismicité, radon.</p><small>BRGM, Géorisques</small></li><li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 6 11h3l-4 6h14l-4-6h3Z"/><path d="M12 17v4"/></svg><h3>Feu de forêt</h3><p>Massifs soumis au débroussaillement, forêts et landes, secteurs desservis par une seule voie.</p><small>IGN, services de l'État</small></li><li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l6 4v-4l6 4V4h5v17Z"/></svg><h3>Industrie et pollution</h3><p>Installations classées et Seveso, sols pollués, canalisations de matières dangereuses, installations nucléaires.</p><small>Géorisques, ASNR</small></li><li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.700 3.500 2.700 3.500 5.500"/></svg><h3>Population et bâtiments</h3><p>Bâtiments, logements, habitants, écoles, établissements de santé, services de secours, campings.</p><small>IGN, INSEE</small></li></ul></section>
-  <section class="lsec terr"><h2>Exemples</h2><p>Cliquez sur un territoire pour lancer l'analyse.</p><div class="places" id="places"></div></section>
-  <section class="lsec tools"><h2>Trois outils</h2><p>Une même analyse alimente les trois.</p><div class="ltools" id="ltools"></div></section>
+  <section class="lsec gather"><h2>Données mobilisées</h2><ul class="infos"><li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6Z"/><path d="M9 11h7M9 15h7"/></svg><h3>Réglementation</h3><p>PPR naturels et miniers (PM1), PPR technologiques (PM3), PLU, arrêtés de catastrophe naturelle.</p><small>Géoportail de l'urbanisme, base GASPAR</small></li><li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11V8l7-5 7 5v3"/><path d="M2 16c2-2 4-2 6 0s4 2 6 0 4-2 8 0M2 21c2-2 4-2 6 0s4 2 6 0 4-2 8 0"/></svg><h3>Inondation</h3><p>Surfaces inondables et hauteurs d'eau des TRI, zones inondées Vigicrues, réseau hydrographique.</p><small>DREAL, réseau Vigicrues, IGN</small></li><li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18M3 8l4-4h10l4 4M3 13c3-2 6 2 9 0s6 2 9 0M3 18c3-2 6 2 9 0s6 2 9 0"/></svg><h3>Géologie</h3><p>Retrait-gonflement des argiles, cavités souterraines, mouvements de terrain, sismicité, radon.</p><small>BRGM, Géorisques</small></li><li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 6 11h3l-4 6h14l-4-6h3Z"/><path d="M12 17v4"/></svg><h3>Feu de forêt</h3><p>Obligations légales de débroussaillement, forêts et landes, desserte routière.</p><small>IGN, services de l'État</small></li><li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l6 4v-4l6 4V4h5v17Z"/></svg><h3>Risques technologiques</h3><p>ICPE et sites Seveso, sites et sols pollués, canalisations de matières dangereuses, installations nucléaires.</p><small>Géorisques, ASNR</small></li><li><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.700 3.500 2.700 3.500 5.500"/></svg><h3>Enjeux</h3><p>Bâti, logements, population, établissements d'enseignement et de santé, services de secours, campings.</p><small>IGN, INSEE</small></li></ul></section>
+  <section class="lsec terr"><h2>Territoires d'exemple</h2><div class="places" id="places"></div></section>
+  <section class="lsec tools"><h2>Outils d'analyse</h2><div class="ltools" id="ltools"></div></section>
   <footer class="lfoot"><svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true"><path class="lg-h" d="M16 2 29.500 12.800V15.500C25 12.500 20.500 12.500 16 15.500S7 18.500 2.500 15.500V12.800Z"/><path class="lg-e" d="M2.500 18.700C7 21.700 11.500 21.700 16 18.700S25 15.700 29.500 18.700V22C25 19 20.500 19 16 22S7 25 2.500 22Z"/><path class="lg-t" d="M2.500 25.200C7 28.200 11.500 28.200 16 25.200S25 22.200 29.500 25.200V27.500A2.500 2.500 0 0 1 27 30H5A2.500 2.500 0 0 1 2.500 27.500Z"/></svg><div class="who"><b>Mahel Chéour</b>Géographe des risques et SIG. Conception et développement de RésiTerre.</div><div><span class="mail">mahelchr@gmail.com</span></div></footer>
 </div>
 <script>
@@ -569,7 +569,7 @@ if (!/^#\d/.test(location.hash)) PHOTO(document.getElementById('herophoto'), -13
     </header>
     <div class="sbar" id="sbar"><div class="progress" id="progress" hidden><i></i></div><div class="status" id="status" aria-live="polite"></div><span class="muted" id="zonehint"></span></div>
     <nav class="toolbar" id="toolbar" hidden aria-label="Outils">
-      <button data-tool="diag">Tous les risques</button><button data-tool="inond">Inondation</button><button data-tool="feu">Feu de forêt</button>
+      <button data-tool="diag">Multirisque</button><button data-tool="inond">Inondation</button><button data-tool="feu">Feu de forêt</button>
     </nav>
     <nav class="tabs" id="tabs" role="tablist" hidden></nav>
     <div id="content" class="prose"></div>
@@ -1178,8 +1178,8 @@ const READING = [
   'Une carte d\'aléa décrit un phénomène possible, avec son intensité et sa probabilité ; une carte réglementaire, comme le zonage d\'un PPR, en tire des règles d\'urbanisme. ',
   'Une période de retour exprime une probabilité annuelle : une crue centennale a une chance sur cent d\'être atteinte ou dépassée chaque année, et peut revenir deux années de suite.',
   'Chaque carte a une échelle de validité. Une limite tracée au 1/25 000 représente une bande de plusieurs mètres sur le terrain : un bâtiment proche d\'une limite mérite la lecture du document source.',
-  'Un blanc sur une carte signifie souvent que le territoire n\'a pas été étudié. Vérifiez que la source couvre la commune.',
-  'Regarder aussi qui est concerné : nombre de logements, habitants, établissements accueillant des publics vulnérables, bâtiments sans étage refuge.',
+  'Un blanc sur une carte signifie souvent que le territoire n\'a pas été étudié. Vérifier l\'emprise couverte par la source.',
+  'Analyser aussi les enjeux : nombre de logements, habitants, établissements accueillant des publics vulnérables, bâtiments sans étage refuge.',
 ];
 const CONFUS = [
   ['PM1 et PM3', 'PM1 : plans naturels et miniers. PM3 : plans technologiques (PPRT). Un bâtiment peut relever des deux.'],
@@ -1445,7 +1445,7 @@ const SOURCES = [
   { id: 'eau', lbl: 'Cours d\'eau, canaux et plans d\'eau', org: 'IGN', prod: 'BD TOPO, tronçons et surfaces hydrographiques', link: 'bdtopo', scale: 'Bâtiment', svc: 'geopf', layer: 'BDTOPO_V3:troncon_hydrographique',
     about: 'Réseau hydrographique de la BD TOPO, cohérent avec le référentiel national des cours d\'eau.',
     says: `Nom, nature (cours d'eau, canal, plan d'eau) et caractère permanent ou intermittent de l'eau la plus proche, dans un rayon de ${R_EAU} m.`,
-    limits: 'Être près de l\'eau ne veut pas dire être en zone inondable.',
+    limits: 'La proximité d\'un cours d\'eau ne préjuge pas de l\'inondabilité.',
     run: async ({ bb, sig }) => {
       const big = padBox(bb, R_EAU + 20);
       const [t, s] = await Promise.all([
@@ -1670,12 +1670,12 @@ function altBreaks() {
 const LENSES = [
   { id: 'count', lbl: 'Cumul des informations relevées', src: COUNTED.flatMap((x) => x.src),
     note: `Combien des ${COUNTED.length} informations croisées concernent chaque bâtiment : plans de prévention naturels ou miniers (PM1), plans technologiques (PM3), surface inondable d'un TRI, zone inondée Vigicrues, argiles, cavités, mouvements de terrain, débroussaillement, SIS, sites BASOL, canalisation, installation nucléaire.`,
-    read: 'Plus la couleur est foncée, plus le bâtiment cumule d\'informations. Une seule peut suffire à compter, par exemple une zone inconstructible. Cliquez sur un bâtiment pour voir sa fiche.',
+    read: 'Le cumul ne traduit pas une gravité : une seule information, comme une zone d\'interdiction d\'un PPR, peut être déterminante.',
     classes: () => [0, 1, 2, 3, 4, 5].map((k, j) => ({ k, lbl: k === 0 ? 'Aucune information' : k === 5 ? 'Cinq ou plus' : k === 1 ? 'Une information' : `${['', '', 'Deux', 'Trois', 'Quatre'][k]} informations`, col: ['#d3d9e4', '#fcd980', '#f9a65a', '#ea6469', '#b1337f', '#5a1b73'][j] })),
     of: (b) => Math.min(5, b.n) },
   { id: 'acces', lbl: 'Accès en cas d\'inondation (scénario choisi)', src: ['route'],
     note: 'Situation de chaque bâtiment pour le scénario choisi dans l\'outil Inondation : dans l\'eau, hors d\'eau mais desservi par une voie inondée, ou hors d\'eau dans un secteur isolé, dont toutes les routes vers l\'extérieur sont inondées.',
-    read: 'Les bâtiments à l\'accès coupé restent au sec, mais les secours ne peuvent plus les atteindre par la route. Il faut parfois les évacuer avant la montée de l\'eau.',
+    read: 'Les bâtiments à l\'accès coupé sont hors d\'eau mais inaccessibles par la route. Leur évacuation préventive peut être nécessaire.',
     classes: () => ['eau', 'isole', 'rue', 'ok', 'na'].map((k) => ({ k, lbl: ST_LBL[k], col: ST_COL[k] })),
     of: (b) => { const r = impact(S.scen); return r ? r.st.get(b.i) : 'na'; },
     empty: () => (!NET ? 'Réseau routier indisponible pour cette zone.' : !S.scen ? 'Aucun scénario d\'inondation cartographié ici : ni TRI ni carte Vigicrues.' : '') },
@@ -1687,7 +1687,7 @@ const LENSES = [
     empty: () => (!NET ? 'Réseau routier indisponible pour cette zone.' : '') },
   { id: 'vuln', lbl: 'Cumul de facteurs d\'exposition et de vulnérabilité', src: ['route', 'insee'],
     note: 'Nombre de facteurs relevés pour le bâtiment parmi huit, tous tirés des sources. Trois décrivent l\'exposition et l\'accès, cinq la vulnérabilité du bâti et des habitants : au moins une information de risque, plain-pied inondable, établissement sensible, accès coupé, voie unique près d\'un massif, part de personnes de 80 ans et plus, d\'enfants ou de ménages pauvres du carreau INSEE.',
-    read: 'Exemple : un quartier isolé avec beaucoup de personnes âgées, ou une école de plain-pied en zone inondable. L\'onglet Priorités classe les carreaux de 200 m selon ce nombre.',
+    read: 'Le classement par carreau de 200 m figure dans l\'onglet Priorités.',
     classes: () => [0, 1, 2, 3, 4].map((k, j) => ({ k, lbl: k === 0 ? 'Aucun facteur' : k === 4 ? 'Quatre facteurs ou plus' : `${['', 'Un', 'Deux', 'Trois'][k]} facteur${k > 1 ? 's' : ''}`, col: ['#e3e7e5', '#fde0c5', '#f6a96b', '#e0592a', '#8f1d0f'][j] })),
     of: (b) => Math.min(4, (b.v || []).length) },
   { id: 'plans', lbl: 'Plans de prévention, PM1 et PM3', src: ['pm1', 'pm3', 'zreg'], hz: true,
@@ -1723,12 +1723,12 @@ const LENSES = [
     of: (b) => { const v = htMoy(b); return v ? v.join('|') : 0; }, empty: () => S.data.tri && !S.data.tri.tri.length ? 'Hauteurs d\'eau publiées seulement dans les territoires à risque important d\'inondation.' : '' },
   { id: 'zich', lbl: 'Inondation, zones Vigicrues', src: ['zich'],
     note: 'Zones inondées cartographiées par Vigicrues, chacune liée à une hauteur d\'eau à une station de référence. Les zones signalées à part (incertitude, arrière de digue) ne portent pas de hauteur.',
-    read: 'Quand Vigicrues prévoit une hauteur à la station, ces cartes montrent les rues qui pourraient être inondées. Plus la hauteur est basse, plus le bâtiment est touché tôt.',
+    read: 'Hauteur à la station de référence à partir de laquelle le bâtiment est atteint. À rapprocher des prévisions Vigicrues.',
     classes: () => [{ k: 1, lbl: 'Dans une zone inondée cartographiée', col: '#2f78bf' }, { k: 2, lbl: 'Dans une zone signalée à part seulement', col: '#9fb0c8' }, { k: 0, lbl: 'Hors des zones cartographiées', col: GREY }],
     of: (b) => (b.zich.some(isZin) ? 1 : b.zich.length ? 2 : 0), empty: () => (S.data.zich && !S.data.zich.length ? 'Aucune carte Vigicrues ici : seuls certains tronçons surveillés en disposent.' : '') },
   { id: 'eau', lbl: 'Distance aux cours d\'eau et plans d\'eau', src: ['eau'],
     note: `Distance au cours d'eau, canal ou plan d'eau le plus proche selon la BD TOPO, dans un rayon de ${R_EAU} m.`,
-    read: 'Être près de l\'eau ne veut pas dire être en zone inondable. Pour le savoir, regardez les cartes d\'inondation et les PPR.',
+    read: 'La proximité d\'un cours d\'eau ne préjuge pas de l\'inondabilité : se référer aux cartes d\'aléa et aux PPR.',
     classes: () => [{ k: 'e25', lbl: 'Moins de 25 m', col: '#1b5e8a' }, { k: 'e100', lbl: 'De 25 à 100 m', col: '#4a90c2' }, { k: 'e250', lbl: 'De 100 à 250 m', col: '#94c2e3' }, { k: 'e500', lbl: `De 250 à ${R_EAU} m`, col: '#d3e7f4' }, { k: 0, lbl: `Aucune eau à moins de ${R_EAU} m`, col: GREY }],
     of: (b) => (!b.eau ? 0 : b.eau.d < 25 ? 'e25' : b.eau.d < 100 ? 'e100' : b.eau.d < 250 ? 'e250' : 'e500') },
   { id: 'arg', lbl: 'Retrait-gonflement des argiles', src: ['argile'],
@@ -1763,7 +1763,7 @@ const LENSES = [
     of: (b) => { const t = ['sis', 'basol', 'casias'].filter((k) => b[k].length); return t.length > 1 ? 'm' : t[0] || 0; } },
   { id: 'plu', lbl: 'Zonage du plan local d\'urbanisme', src: ['plu'],
     note: 'Type de zone du PLU ou du PLUi où se situe le centroïde du bâtiment.',
-    read: 'Le PLU dit où et comment construire. Le règlement du PPR passe avant celui du PLU.',
+    read: 'Le PLU dit où et comment construire. Le PPR vaut servitude d\'utilité publique et prévaut sur le PLU.',
     classes: () => [{ k: 'U', lbl: PLU_TYP.U, col: '#e05a47' }, { k: 'AUc', lbl: PLU_TYP.AUc, col: '#f2a541' }, { k: 'AUs', lbl: PLU_TYP.AUs, col: '#f7d37e' }, { k: 'A', lbl: PLU_TYP.A, col: '#c8d96f' }, { k: 'N', lbl: PLU_TYP.N, col: '#5e9e5b' }, { k: 'x', lbl: 'Autre type de zone', col: '#b9b2d6' }, { k: 0, lbl: 'Pas de zonage PLU publié', col: GREY }],
     of: (b) => pluKey(b.plu) },
   { id: 'pop', lbl: 'Habitants du carreau INSEE de 200 m', src: ['insee'],
@@ -2465,7 +2465,7 @@ function legendHTML() {
     const e = l.empty && l.empty();
     if (e) h += `<p style="margin-top:6px">${esc(e)}</p>`;
   }
-  if (l.read) h += `<details class="howto"${legendRead ? ' open' : ''}><summary>Comment lire cette carte</summary><p>${esc(l.note)}</p><p>${esc(l.read)}</p><p class="muted">Sources : ${[...new Set(l.src)].map((k) => `<a href="#" data-srcref="${k}">${esc(SRC[k].prod)}</a>`).join(', ')}</p></details>`;
+  if (l.read) h += `<details class="howto"${legendRead ? ' open' : ''}><summary>Notice de lecture</summary><p>${esc(l.note)}</p><p>${esc(l.read)}</p><p class="muted">Sources : ${[...new Set(l.src)].map((k) => `<a href="#" data-srcref="${k}">${esc(SRC[k].prod)}</a>`).join(', ')}</p></details>`;
   if (S.dim === '2d') {
     const vis = VEC.filter((v) => v.leg && map.hasLayer(VL[v.id]) && v.id !== 'bati' && VL[v.id].getLayers && VL[v.id].getLayers().length);
     if (vis.length) h += `<details class="howto"${legendLayers ? ' open' : ''} id="leglayers"><summary>Autres couches affichées (${vis.length})</summary>` + vis.map((v) => `<div style="margin-bottom:4px"><b style="font-weight:600">${esc(v.lbl)}</b>${v.leg()}</div>`).join('') + '</details>';
@@ -3059,15 +3059,15 @@ $('#run').addEventListener('click', () => { if (MOBILE.matches && SHEET === 'ful
    montre que la part utile à sa question, avec sa propre page « Comprendre »
    nourrie par les résultats de la zone. */
 const TOOLS = {
-  diag: { lbl: 'Tous les risques', short: 'Synthèse, secteurs prioritaires, fiche de chaque bâtiment.', q: 'Tous les risques recensés dans le quartier.',
+  diag: { lbl: 'Diagnostic multirisque', short: 'Hiérarchisation des secteurs, fiches par bâtiment, export des données.', q: 'Synthèse des aléas, des servitudes et des enjeux.',
     d: 'Plans de prévention, inondation, argiles, cavités, pollution, industrie, urbanisme et population, bâtiment par bâtiment.',
     tabs: [['synthese', 'Résultats'], ['priorites', 'Priorités'], ['bati', 'Bâtiments'], ['commune', 'Commune'], ['comprendre', 'Comprendre'], ['plus', 'Données']],
     lens: 'count', lenses: null, ex: 3 },
-  inond: { lbl: 'Inondation', short: 'Un scénario à la fois, avec une fiche par école, hôpital ou camping.', q: 'Bâtiments inondés, routes coupées, secteurs isolés.',
+  inond: { lbl: 'Inondation', short: 'Comparaison des scénarios et fiches par établissement sensible.', q: 'Bâti inondé, voirie submergée, secteurs isolés.',
     d: 'Scénarios, routes inondées, secteurs isolés, point hors d\'eau le plus proche et fiches par établissement.',
     tabs: [['anticiper', 'Scénarios'], ['etab', 'Établissements'], ['comp-inond', 'Comprendre']],
     lens: 'acces', lenses: ['acces', 'tri', 'trityp', 'triht', 'zich', 'reg', 'niv', 'alt', 'eau'], ex: 1 },
-  feu: { lbl: 'Feu de forêt', short: 'Débroussaillement obligatoire et secteurs à voie unique.', q: 'Bâtiments proches de la forêt et voies de sortie.',
+  feu: { lbl: 'Feu de forêt', short: 'Obligations de débroussaillement et secteurs à accès unique.', q: 'Interface habitat-forêt et desserte.',
     d: 'Distance aux massifs, débroussaillement et secteurs desservis par une seule voie.',
     tabs: [['feu', 'Voies et massifs'], ['comp-feu', 'Comprendre']],
     lens: 'issue', lenses: ['issue', 'feu', 'veg', 'vuln', 'pop'], ex: 5 },
@@ -3171,12 +3171,11 @@ $('#lgeo').addEventListener('click', () => {
 document.querySelectorAll('[data-close-landing]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); closeLanding(); }));
 function home() {
   const done = S.B.length > 0;
-  return `<h2>À quels risques ce quartier est-il exposé ?</h2>
-  <p class="lead">${done ? `La zone de ${S.com ? esc(S.com.nom) : 'la carte'} est déjà analysée : chaque outil s'ouvre sur ses résultats.` : 'Cherchez une adresse, ou placez la carte sur un quartier et lancez l\'analyse.'}</p>
-  ${done ? '' : `<ol class="flow"><li><b>Chercher</b><span>une commune, une adresse, ou déplacer la carte</span></li><li><b>Analyser</b><span>la zone affichée, ${MAX_KM2} km² au plus</span></li><li><b>Lire</b><span>les résultats, ou cliquer sur un bâtiment</span></li></ol>
-  <h3>Essayer avec un exemple</h3>
+  return `<h2>Diagnostic d'exposition</h2>
+  <p class="lead">${done ? `La zone de ${S.com ? esc(S.com.nom) : 'la carte'} est déjà analysée : chaque outil s'ouvre sur ses résultats.` : 'Recherchez une adresse ou cadrez la zone d\'étude sur la carte, puis lancez l\'analyse.'}</p>
+  ${done ? '' : `  <h3>Territoires d'exemple</h3>
   <div class="examples">${EXAMPLES.map((e, i) => `<button class="ex" data-ex="${i}"><b>${esc(e.n)}</b><span>${esc(e.d)}</span></button>`).join('')}</div>`}
-  <h3>Les trois outils</h3>
+  <h3>Outils d'analyse</h3>
   <div class="toolcards">${Object.entries(TOOLS).map(([k, t]) => `<button class="toolcard" data-tool="${k}"><i class="ti">${TOOL_ICO[k]}</i><span class="tx"><b>${t.lbl}</b><span class="ask">${esc(t.q)}</span><span>${esc(t.short)}</span></span></button>`).join('')}</div>
   <p class="muted">Pour une vente ou une location, l'état des risques officiel se fait sur ${lk('errial')}.</p>
   <div class="links"><a href="#" data-learn="comprendre">Comprendre les risques</a><a href="#" data-learn="anticipation">Anticiper une crise</a><a href="#" data-learn="methode">Méthode et limites</a></div>`;
@@ -3198,10 +3197,10 @@ function crossings() {
   if (has('tri') || has('zich')) {
     const fl = B.filter(flood);
     const pp = fl.filter((b) => b.et === 1 && b.log > 0);
-    if (pp.length) out.push(`<b>${plural(pp.length, 'bâtiment')} de plain-pied avec logements</b> (${plural(pp.reduce((s, b) => s + b.log, 0), 'logement')}) ${pp.length > 1 ? 'se trouvent' : 'se trouve'} dans une surface inondable des scénarios fréquent ou moyen, ou dans une zone inondée Vigicrues : il n'y a pas d'étage où se réfugier.`);
+    if (pp.length) out.push(`<b>${plural(pp.length, 'bâtiment')} de plain-pied avec logements</b> (${plural(pp.reduce((s, b) => s + b.log, 0), 'logement')}) ${pp.length > 1 ? 'se trouvent' : 'se trouve'} dans une surface inondable des scénarios fréquent ou moyen, ou dans une zone inondée Vigicrues : absence d'étage refuge.`);
     const es = S.E.filter((e) => e.bids.some((i) => flood(S.B[i])));
     if (es.length) out.push(`<b>${plural(es.length, 'établissement')} sensible${es.length > 1 ? 's' : ''}</b> (enseignement, santé, gestion de crise, camping) ${es.length > 1 ? 'ont' : 'a'} au moins un bâtiment dans ces mêmes zones : ${es.slice(0, 6).map((e) => esc(e.nom)).join(', ')}${es.length > 6 ? '…' : '.'}`);
-    if (has('insee') && fl.length) out.push(`Les carreaux INSEE qui contiennent ces bâtiments inondables comptent environ <b>${fmt(carSum(fl))} habitants</b>, dont ${fmt(carSum(fl, 'ind_80p'))} de 80 ans et plus. C'est une estimation : les carreaux sont comptés en entier.`);
+    if (has('insee') && fl.length) out.push(`Les carreaux INSEE qui contiennent ces bâtiments inondables comptent environ <b>${fmt(carSum(fl))} habitants</b>, dont ${fmt(carSum(fl, 'ind_80p'))} de 80 ans et plus. Estimation sur carreaux entiers.`);
   }
   if (has('plu')) {
     const au = B.filter((b) => /^AU/.test(pluKey(b.plu)) && (b.triFirst || b.pm1.length || b.pm3.length || b.zreg.length || b.zich.some(isZin)));
@@ -3229,19 +3228,19 @@ const IND_COL = { pm1: '#c98316', pm3: '#7a3fa0', tri: '#2171b5', zich: '#2f78bf
 // Une ligne par risque. L'ouvrir montre le détail et colore la carte.
 let OPENFAM = null;
 const FAM = {
-  'Plans de prévention des risques': { t: 'Plans de prévention', lens: 'plans', col: '#c98316', ic: '<path d="M6 3h9l4 4v14H6Z"/><path d="M9 11h7M9 15h7"/>' },
+  'Plans de prévention des risques': { t: 'Plans de prévention (PPR)', lens: 'plans', col: '#c98316', ic: '<path d="M6 3h9l4 4v14H6Z"/><path d="M9 11h7M9 15h7"/>' },
   'Inondation': { t: 'Inondation', lens: 'tri', col: '#3a86c0', ic: '<path d="M5 11V8l7-5 7 5v3"/><path d="M2 16c2-2 4-2 6 0s4 2 6 0 4-2 8 0M2 21c2-2 4-2 6 0s4 2 6 0 4-2 8 0"/>' },
-  'Sols et sous-sol': { t: 'Sols et sous-sol', lens: 'arg', col: '#b5713a', ic: '<path d="M3 8h18M3 8l4-4h10l4 4M3 13c3-2 6 2 9 0s6 2 9 0M3 18c3-2 6 2 9 0s6 2 9 0"/>' },
+  'Sols et sous-sol': { t: 'Géologie', lens: 'arg', col: '#b5713a', ic: '<path d="M3 8h18M3 8l4-4h10l4 4M3 13c3-2 6 2 9 0s6 2 9 0M3 18c3-2 6 2 9 0s6 2 9 0"/>' },
   'Feu de forêt': { t: 'Feu de forêt', lens: 'feu', col: '#cf5a3c', ic: '<path d="M12 3C13 7 18 9 18 14.500A6 6 0 0 1 6 14.500C6 12 7.500 10.500 8.500 9 9 11 10 11.500 10.800 11.500 11.500 9 10.500 6 12 3Z"/>' },
   'Sols pollués': { t: 'Sols pollués', lens: 'pol', col: '#8e5aa8', ic: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.500 15h9"/>' },
-  'Risques technologiques': { t: 'Industrie et nucléaire', lens: 'tech', col: '#b84f82', ic: '<path d="M3 21V10l6 4v-4l6 4V4h5v17Z"/>' },
+  'Risques technologiques': { t: 'Risques technologiques', lens: 'tech', col: '#b84f82', ic: '<path d="M3 21V10l6 4v-4l6 4V4h5v17Z"/>' },
 };
 const waiting = (k) => S.prov && S.prov.has(k);
 function essentials(B) {
   const fams = []; for (const x of IND) { if (x.fam) fams.push({ t: x.fam, xs: [] }); if (!x.sub) fams[fams.length - 1].xs.push(x); }
   const names = (l) => l.map((x) => esc(SHORT[x.id])).join(', ');
   const ko = SOURCES.filter((x) => S.err[x.id] && !waiting(x.id)).length;
-  return `<p class="hint">Cliquez sur un risque pour le détail et la carte.</p><div class="risks">${fams.map((f) => {
+  return `<p class="hint">Part du bâti concerné, par type de risque</p><div class="risks">${fams.map((f) => {
     const m = FAM[f.t], pos = [], zero = [], na = [], miss = [], wait = [], any = new Set();
     for (const x of f.xs) {
       if (x.src.some(waiting)) { wait.push(x); continue; }
@@ -3253,7 +3252,7 @@ function essentials(B) {
     const sub = pos.length ? `${plural(any.size, 'bâtiment')} ${any.size > 1 ? 'concernés' : 'concerné'}${miss.length || wait.length ? ', résultat incomplet' : ''}` : wait.length ? 'En attente de la source' : miss.length ? 'La source n\'a pas répondu' : na.length && !zero.length ? 'Pas de carte ici' : 'Rien de recensé';
     return `<section class="risk${open ? ' open' : ''}${pos.length ? '' : ' none'}${miss.length ? ' ko' : ''}" style="--c:${m.col}"><button class="rh" data-fam="${esc(f.t)}" aria-expanded="${open}"><i class="ri"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${m.ic}</svg></i><span class="rt"><b>${esc(m.t)}</b><small>${sub}</small></span><span class="rp">${pos.length ? pc : ''}</span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>${pos.length ? `<span class="rb"><i style="width:${Math.max(p, 0.8).toFixed(1)}%"></i></span>` : ''}</button>
       <div class="rd"${open ? '' : ' hidden'}>${pos.map(([x, bs]) => { const q = bs.length / B.length * 100, et = S.E.filter((e) => e.bids.some((i) => x.test(S.B[i]))).length; return `<button class="rk" data-ind="${x.id}"><span class="l">${esc(x.lbl)}</span><span class="v">${fmt(bs.length)}</span><span class="d">${q < 1 ? 'Moins de 1' : fmt(q)} % des bâtiments, ${plural(bs.reduce((s, b) => s + b.log, 0), 'logement')}${et ? ', ' + plural(et, 'établissement') : ''}</span></button>`; }).join('')}
-        ${zero.length ? `<p class="rkn">Rien de recensé : ${names(zero)}.</p>` : ''}${na.length ? `<p class="rkn">Pas de carte ici : ${names(na)}. Le risque peut exister sans être cartographié.</p>` : ''}${wait.length ? `<p class="rkn">En attente : ${names(wait)}.</p>` : ''}${miss.length ? `<p class="rkn ko">Pas de réponse : ${names(miss)}.</p>` : ''}</div></section>`;
+        ${zero.length ? `<p class="rkn">Rien de recensé : ${names(zero)}.</p>` : ''}${na.length ? `<p class="rkn">Pas de carte ici : ${names(na)}. L'aléa n'est pas exclu.</p>` : ''}${wait.length ? `<p class="rkn">En attente : ${names(wait)}.</p>` : ''}${miss.length ? `<p class="rkn ko">Pas de réponse : ${names(miss)}.</p>` : ''}</div></section>`;
   }).join('')}</div>${ko && !S.prov ? `<div class="note ko"><b>${ko > 1 ? `${ko} sources n'ont` : 'Une source n\'a'} pas répondu.</b> <button class="btn sm" data-retry>Réessayer</button></div>` : ''}`;
 }
 function synthBody() {
@@ -3284,14 +3283,14 @@ function synthBody() {
   const popZone = withPop ? Math.round(D.insee.filter((f) => { const c = centroid(f.geometry); return c && inBox(c, S.bb); }).reduce((s, f) => s + (+f.properties.ind || 0), 0)) : null;
   return `<h2>${S.com ? esc(S.com.nom) : 'Zone analysée'}${S.comms.length > 1 ? ` <span class="muted">et ${S.comms.filter((c) => c.code !== (S.com || {}).code).map((c) => esc(c.nom)).join(', ')}</span>` : ''}</h2>
     <p class="facts"><span><b>${fmt(B.length)}</b> bâtiments</span><span><b>${fmt(B.reduce((s, b) => s + b.log, 0))}</b> logements</span>${popZone != null ? `<span title="Carreaux INSEE de 200 m de la zone"><b>${fmt(popZone)}</b> habitants</span>` : ''}</p>
-    ${S.prov ? `<div class="note wait1"><i></i><span><b>Premiers résultats.</b> ${S.prov.size ? `Encore en attente : ${[...S.prov].map((k) => esc(lc1(SRC[k].lbl))).join(', ')}.` : 'Dernier calcul en cours.'}</span></div>` : ''}
+    ${S.prov ? `<div class="note wait1"><i></i><span><b>Résultats provisoires.</b> ${S.prov.size ? `Encore en attente : ${[...S.prov].map((k) => esc(lc1(SRC[k].lbl))).join(', ')}.` : 'Dernier calcul en cours.'}</span></div>` : ''}
     ${essentials(B)}
     <details class="full"><summary>Tableau complet<small>types d'inondation, logements, habitants, établissements</small></summary>    <div class="tblwrap"><table><tr><th>Information</th><th class="n">Bâtiments</th><th class="n">Logements</th>${withPop ? '<th class="n" title="Habitants des carreaux INSEE de 200 m contenant au moins un de ces bâtiments">Hab.*</th>' : ''}<th class="n">Établ.</th></tr>${IND.filter((x) => !x.hide || !x.hide()).map((x) => (x.fam ? `<tr class="fam"><th colspan="${withPop ? 5 : 4}">${esc(x.fam)}</th></tr>` : '') + row(x)).join('')}</table></div>
     <p class="muted" style="margin-top:6px">Un clic sur une ligne met ses bâtiments en évidence sur la carte. Établ. désigne les établissements d'enseignement et de santé, les campings et les services de gestion de crise (secours, police, gendarmerie, mairie, préfecture).${withPop ? ' * Habitants des carreaux INSEE de 200 m qui contiennent au moins un bâtiment concerné, chaque carreau étant compté une fois.' : ''}</p></details>
     ${notes.map((n) => `<div class="note">${n}</div>`).join('')}
-    ${cx.length ? `<h3>À noter</h3><ul class="cross">${cx.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}
+    ${cx.length ? `<h3>Points de vigilance</h3><ul class="cross">${cx.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}
     ${comFacts.length ? `<h3>À l'échelle de la commune</h3><ul>${comFacts.map((x) => `<li>${x}</li>`).join('')}</ul><p><button class="btn sm" data-goto="commune">Détail de la commune</button></p>` : ''}
-    <h3>Aller plus loin</h3><div class="links">${S.com ? link(grCommuneReport(S.com), 'Rapport Géorisques de la commune') : ''}${lk('errial')}${lk('climadiag')}${lk('vigicrues')}</div>
+    <h3>Liens utiles</h3><div class="links">${S.com ? link(grCommuneReport(S.com), 'Rapport Géorisques de la commune') : ''}${lk('errial')}${lk('climadiag')}${lk('vigicrues')}</div>
     <div class="note info"><b>Créer le rapport</b> : version à imprimer ou à enregistrer en PDF.</div>`;
 }
 function tabBati() {
@@ -3299,7 +3298,7 @@ function tabBati() {
   const E = S.E.slice().sort((a, b) => b.ind.length - a.ind.length);
   const top = S.B.filter((b) => b.n >= 1).sort((a, b) => b.n - a.n || b.log - a.log).slice(0, 40);
   const chips = (ids) => ids.map((k) => `<span class="pill">${esc(SHORT[k])}</span>`).join('');
-  return `<h2>Bâtiments et établissements</h2><p class="lead">Les établissements sensibles, puis les bâtiments les plus concernés.</p>
+  return `<h2>Bâtiments et établissements</h2><p class="lead">Établissements sensibles et bâtiments au cumul le plus élevé.</p>
     <h3>Établissements (${fmt(E.length)})</h3>
     ${E.length ? `<div class="tblwrap"><table><tr><th>Établissement</th><th>Informations relevées</th></tr>${E.map((e) => `<tr class="go" data-ll="${e.c[1]},${e.c[0]}"><td><b>${esc(e.nom)}</b><br><span class="muted">${esc(e.nature)}</span></td><td>${e.ind.length ? chips(e.ind) : '<span class="muted">aucune</span>'}</td></tr>`).join('')}</table></div>` : '<p class="muted">Aucun établissement de ce type dans la zone.</p>'}
     <h3>Bâtiments au cumul le plus élevé</h3>
@@ -3479,11 +3478,11 @@ function zoneFacts(id) {
 }
 const riskCard = (r, open) => {
   const facts = S.B.length ? zoneFacts(r.id) : [];
-  return `<details id="risk-${r.id}"${open ? ' open' : ''}><summary>${esc(r.t)}${facts.length ? ' <span class="pill ok">dans votre zone</span>' : ''}</summary>
+  return `<details id="risk-${r.id}"${open ? ' open' : ''}><summary>${esc(r.t)}${facts.length ? ' <span class="pill ok">présent dans la zone</span>' : ''}</summary>
     ${facts.length ? `<div class="here"><b>Ici</b><ul>${facts.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
     <p>${esc(r.def)}</p><p class="muted">Données croisées : ${esc(r.data)}</p>
     <h4>Réglementation</h4><ul>${r.regl.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-    <h4>Les bons réflexes</h4><ol class="reflex">${r.reflexes.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+    <h4>Conduite à tenir</h4><ol class="reflex">${r.reflexes.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
     <div class="links">${link(r.pageUrl || RISK_PAGE(r.page), r.pageLbl || 'Géorisques, ' + lc1(r.t))}${r.page2 ? link(RISK_PAGE(r.page2[0]), 'Géorisques, ' + lc1(r.page2[1])) : ''}${r.links.map(lk).join('')}</div></details>`;
 };
 // Hauteur d'eau la plus forte publiée dans la zone (TRI, scénario moyen), pour situer le curseur
@@ -3510,18 +3509,18 @@ function buildQuiz(terms) {
   });
 }
 let QUIZ = null;
-const labReturn = () => `<div class="tool"><h4>Une crue « centennale », c'est rare ?</h4>
+const labReturn = () => `<div class="tool"><h4>Période de retour et probabilité</h4>
         <p class="muted">Une crue de période de retour T a une chance sur T d'être atteinte ou dépassée chaque année. Sur n années, la probabilité de la connaître au moins une fois vaut 1 − (1 − 1/T)<sup>n</sup>, en supposant les années indépendantes.</p>
         <div class="seg chips" id="rp-T" role="group" aria-label="Période de retour">${[10, 30, 100, 300, 1000].map((t) => `<button data-t="${t}" class="${t === 100 ? 'on' : ''}">${t} ans</button>`).join('')}</div>
         <label class="rng">Sur <b id="rp-Nv">30</b> ans <input type="range" id="rp-N" min="1" max="100" value="30" aria-label="Nombre d'années"></label>
         <div class="big" id="rp-out" aria-live="polite"></div>
         <p class="muted">30 ans, c'est la durée d'un emprunt immobilier courant.</p></div>`;
-const labWater = (maxH, h0) => `<div class="tool"><h4>Que veut dire une hauteur d'eau ?</h4>
-        <p class="muted">${maxH ? `Dans votre zone, la carte du scénario moyen publie jusqu'à ${fmt(maxH, 1)} m d'eau. ` : ''}Déplacez le curseur.</p>
+const labWater = (maxH, h0) => `<div class="tool"><h4>Repères de hauteur d'eau</h4>
+        <p class="muted">${maxH ? `Hauteur maximale publiée dans la zone, scénario moyen : ${fmt(maxH, 1)} m.` : ''}</p>
         <div class="wat"><svg viewBox="0 0 120 110" aria-hidden="true"><rect x="0" y="100" width="120" height="10" fill="#8a8f8c"/><rect x="62" y="40" width="50" height="60" fill="#e9e3d6" stroke="#6b6b6b"/><polygon points="58,40 87,18 116,40" fill="#b85c38"/><rect x="74" y="66" width="12" height="34" fill="#7a5a3a"/><rect x="92" y="52" width="12" height="12" fill="#bcd6e8" stroke="#6b6b6b"/><rect x="92" y="74" width="12" height="12" fill="#bcd6e8" stroke="#6b6b6b"/><circle cx="25" cy="58" r="5" fill="#33413c"/><rect x="21" y="63" width="8" height="21" rx="3" fill="#33413c"/><rect x="21" y="83" width="3" height="17" fill="#33413c"/><rect x="26" y="83" width="3" height="17" fill="#33413c"/><rect id="wat-r" x="0" y="100" width="120" height="0" fill="#2f78bf" opacity=".55"/></svg>
         <div><label class="rng"><b id="wat-v">${fmt(h0, 1)} m</b><input type="range" id="wat" min="0" max="2" step="0.05" value="${h0}" aria-label="Hauteur d'eau en mètres"></label><p id="wat-t" aria-live="polite"></p></div></div>
         <p class="muted">Repères diffusés par les services de prévention ; la silhouette mesure 1,75 m.</p></div>`;
-const labQuiz = (done) => `<div class="tool"><h4>Testez-vous${done ? ' sur les mots de votre zone' : ''}</h4><div id="quiz">${QUIZ.map((q, k) => `<div class="q${k === 0 ? ' cur' : ''}" data-q="${k}"><p class="muted">Question ${k + 1} sur ${QUIZ.length} : à quel mot correspond cette définition ?</p><p>${esc(q.d)}</p><div class="opts">${q.opts.map((o) => `<button data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`).join('')}</div><p class="muted" id="quiz-score"></p><button class="btn sm" id="quiz-new">Autres questions</button></div>`;
+const labQuiz = (done) => `<div class="tool"><h4>Quiz de vocabulaire</h4><div id="quiz">${QUIZ.map((q, k) => `<div class="q${k === 0 ? ' cur' : ''}" data-q="${k}"><p class="muted">Question ${k + 1} sur ${QUIZ.length} : à quel mot correspond cette définition ?</p><p>${esc(q.d)}</p><div class="opts">${q.opts.map((o) => `<button data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`).join('')}</div><p class="muted" id="quiz-score"></p><button class="btn sm" id="quiz-new">Autres questions</button></div>`;
 function tabComprendre() {
   const done = S.B.length > 0;
   const rel = done ? relevantRisks(S.B) : [];
@@ -3531,27 +3530,27 @@ function tabComprendre() {
   const maxH = done ? zoneMaxHt() : 0;
   const h0 = maxH ? Math.min(2, Math.round(maxH * 10) / 10) : 0.5;
   return `<h2>${done && S.com ? 'Comprendre les risques à ' + esc(S.com.nom) : 'Comprendre les risques'}</h2>
-    <p class="lead">Un <b>risque</b>, c'est un <b>aléa</b> (une crue, un feu) qui touche des <b>enjeux</b> <b>vulnérables</b> : habitants, maisons, activités. ${done ? 'Les risques de votre zone sont en premier.' : 'Lancez une analyse : cette page mettra alors en avant les risques et le vocabulaire de votre zone.'}</p>
+    <p class="lead">Le <b>risque</b> résulte du croisement d'un <b>aléa</b> et d'<b>enjeux</b> exposés et <b>vulnérables</b>. ${done ? 'Risques recensés dans la zone présentés en premier.' : 'Après analyse, le contenu s\'adapte à la zone étudiée.'}</p>
     <div class="trio"><div><b>Aléa</b><span>ce qui peut arriver</span></div><div class="x">×</div><div><b>Enjeux exposés</b><span>ce qui peut être touché</span></div><div class="x">×</div><div><b>Vulnérabilité</b><span>leur fragilité face à l'aléa</span></div><div class="x">=</div><div><b>Risque</b><span>ce qu'on cherche à réduire</span></div></div>
-    <p class="muted">Dans l'outil, la vulnérabilité est estimée avec quelques indicateurs : plain-pied, âge, pauvreté, établissements sensibles.</p>
-    ${done ? `<h3>Les risques de votre zone (${rel.length})</h3>${rel.length ? rel.map((r, k) => riskCard(r, k === 0)).join('') : '<p class="muted">Aucun des risques suivis n\'est relevé par les sources dans cette zone.</p>'}` : ''}
-    <h3>Expérimenter</h3>
+    <p class="muted">Indicateurs de vulnérabilité retenus : bâti de plain-pied, âge et pauvreté de la population, établissements sensibles.</p>
+    ${done ? `<h3>Risques recensés dans la zone (${rel.length})</h3>${rel.length ? rel.map((r, k) => riskCard(r, k === 0)).join('') : '<p class="muted">Aucun des risques suivis n\'est relevé par les sources dans cette zone.</p>'}` : ''}
+    <h3>Simulateurs</h3>
     <div class="lab">
       ${labReturn()}
       ${labWater(maxH, h0)}
       ${QUIZ.length >= 2 ? labQuiz(done) : ''}
     </div>
-    <h3>${done ? 'Le vocabulaire de votre zone' : 'Vocabulaire'} (${terms.length})</h3>
+    <h3>${done ? 'Vocabulaire associé à la zone' : 'Vocabulaire'} (${terms.length})</h3>
     <p class="muted">Touchez un mot pour afficher sa définition.</p>
     <div class="cards">${terms.map(([a, b]) => `<button class="card" aria-expanded="false"><b>${esc(a)}</b><span>${esc(b)}</span></button>`).join('')}</div>
     ${done && terms.length < GLOSSARY.length ? `<details><summary>Tout le vocabulaire (${GLOSSARY.length} termes)</summary>${GLOSSARY.map(([a, b]) => `<div class="term"><b>${esc(a)}</b>${esc(b)}</div>`).join('')}</details>` : ''}
     <div class="links">${lk('glossaire')}</div>
-    <h3>À ne pas confondre</h3>${CONFUS.map(([a, b]) => `<div class="term"><b>${esc(a)}</b>${esc(b)}</div>`).join('')}
+    <h3>Notions à distinguer</h3>${CONFUS.map(([a, b]) => `<div class="term"><b>${esc(a)}</b>${esc(b)}</div>`).join('')}
     <h3>Lire une carte de risque</h3><ul>${READING.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     <h3>${done ? 'Les autres risques en France' : 'Risque par risque'}</h3>${others.map((r) => riskCard(r, false)).join('')}
     <h3>Se préparer</h3><ul>${PREPARE.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     <div class="links">${lk('preparer')}${lk('urgence')}${lk('canicule')}${lk('vigilance')}${lk('vigicrues')}</div>
-    <h3>Qui fait quoi</h3>${ACTORS.map(([a, b]) => `<div class="term"><b>${esc(a)}</b>${esc(b)}</div>`).join('')}
+    <h3>Acteurs et compétences</h3>${ACTORS.map(([a, b]) => `<div class="term"><b>${esc(a)}</b>${esc(b)}</div>`).join('')}
     <div class="links">${lk('memento')}${lk('ial')}</div>`;
 }
 function bindComprendre() {
@@ -3607,7 +3606,7 @@ function tabSources() {
       <div class="links">${link(LINKS[s.link].u, LINKS[s.link].t)}${sv ? link(sv.u, sv.t) : ''}${raw && raw.n ? `<button class="btn sm" data-raw="${s.id}">Télécharger les données de la zone (${raw.name.endsWith('geojson') ? 'GeoJSON' : 'JSON'})</button>` : ''}</div>${s.layer ? `<p class="muted">Couche interrogée : <code>${esc(s.layer)}</code></p>` : ''}</details>`;
   };
   const by = (sc) => SOURCES.filter((s) => sc.includes(s.scale));
-  return `<h2>Sources</h2><p class="lead">Données publiques, interrogées au moment de l'analyse. Cliquez sur une source pour voir son contenu et ses limites.</p>
+  return `<h2>Sources</h2><p class="lead">Données publiques interrogées lors de l'analyse. Contenu et limites détaillés pour chaque source.</p>
     ${S.when ? `<p class="muted">Analyse du ${S.when.toLocaleDateString('fr-FR')} à ${S.when.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}. Les données de la zone se téléchargent source par source, au format GeoJSON lisible par QGIS.</p>` : ''}
     <h3>Croisées bâtiment par bâtiment</h3>${by(['Bâtiment', 'Parcelle', 'Carreau de 200 m']).map(card).join('')}
     <h3>Renseignées à l'échelle de la commune ou de la zone</h3>${by(['Commune', 'Zone']).map(card).join('')}
@@ -3634,7 +3633,7 @@ function tabMethode() {
       <li>Les tronçons de route de la BD TOPO sont chargés jusqu'à ${R_NET} m autour de la zone et reliés à leurs extrémités communes. Un carrefour situé à plus de ${R_EXIT} m de la zone compte comme une sortie vers le reste du territoire.</li>
       <li>Chaque tronçon est échantillonné tous les ${SAMPLE} m : il est coupé pour un scénario dès qu'un de ces points tombe dans la surface inondée (TRI) ou dans une zone inondée Vigicrues du niveau choisi. Les tronçons au-dessus du sol (ponts) ne sont jamais coupés.</li>
       <li>Un bâtiment est rattaché à la voie la plus proche, dans un rayon de ${R_ATT} m. Son accès est dit coupé si cette voie est inondée ; il est dit isolé si plus aucun itinéraire praticable ne relie sa voie à une sortie.</li>
-      <li>Le point hors d'eau est le carrefour hors de la surface inondée le plus proche par le réseau routier, pour un trajet effectué avant l'arrivée de l'eau. Attention : ce n'est pas un lieu d'évacuation officiel. Il peut se trouver dans un secteur isolé ou ne pas permettre d'accueillir du monde. Les lieux officiels figurent dans le plan communal de sauvegarde.</li>
+      <li>Le point hors d'eau est le carrefour hors de la surface inondée le plus proche par le réseau routier, pour un trajet effectué avant l'arrivée de l'eau. Attention : ce n'est pas un lieu d'évacuation officiel. Il peut se trouver dans un secteur isolé ou ne pas disposer de capacité d'accueil. Les lieux officiels figurent dans le plan communal de sauvegarde.</li>
       <li>Les secteurs à voie unique sont ceux que sépare du reste du réseau la coupure d'un seul tronçon (pont au sens de la théorie des graphes). Ils sont dits proches d'un massif boisé à moins de ${R_OLD} m d'un massif soumis aux obligations de débroussaillement, ou d'une forêt ou d'une lande de la BD TOPO ; les objets de nature « Bois », petites surfaces boisées souvent urbaines, ne sont pas retenus.</li>
       <li>Le niveau mesuré à la station vient de l'API Hub'eau, qui diffuse les données de Vigicrues ; il s'agit de données brutes, susceptibles d'être corrigées.</li></ul>
     <h3>Cumul de facteurs d'exposition et de vulnérabilité</h3><ul>
@@ -3645,7 +3644,7 @@ function tabMethode() {
       <li>L'eau d'un scénario prend pour épaisseur la borne basse de la classe de hauteur publiée par la source, à partir du sol ; une surface sans hauteur publiée est tracée en lame d'eau mince. L'étendue de l'eau est celle des cartes officielles ; aucun calcul hydraulique n'est fait.</li></ul>
     <h3>Limites</h3><ul>
       <li>Chaque donnée a sa date et son échelle : un zonage réalisé au 1/25 000 ne se lit pas à la parcelle. Le règlement d'un plan de prévention approuvé fait seul foi.</li>
-      <li>Une zone sans information n'est pas forcément sans risque : beaucoup de communes n'ont pas de carte TRI ou Vigicrues, et les inventaires de cavités et de mouvements de terrain sont incomplets.</li>
+      <li>L'absence de donnée ne vaut pas absence d'aléa : de nombreuses communes ne disposent ni de carte TRI ni de carte Vigicrues, et les inventaires de cavités et de mouvements de terrain sont incomplets.</li>
       <li>Les zonages détaillés des plans de prévention ne sont publiés en données ouvertes que dans une partie des départements ; ailleurs, seul le périmètre est croisé.</li>
       <li>Plusieurs risques ne sont pas croisés bâtiment par bâtiment : recul du trait de côte, rupture de barrage, avalanche, tempête, volcanisme, chaleur urbaine, transport routier et ferroviaire de matières dangereuses. Ils peuvent exister dans la zone.</li>
       <li>Les informations communales (sismicité, radon, catastrophes naturelles, installations classées) valent pour toute la commune du centre de la zone.</li>
@@ -3761,15 +3760,15 @@ function orderTable() {
 }
 function tabAnticiper() {
   if (!S.bb || !S.B.length) return welcome();
-  const intro = `<h2>Bâtiments inondés et accès coupés</h2>
-    <p class="lead">Choisissez un scénario. La carte montre les bâtiments inondés, les routes sous l'eau et les bâtiments dont l'accès est coupé.</p>`;
+  const intro = `<h2>Scénarios d'inondation</h2>
+    <p class="lead">Bâti et voirie en surface inondée, et bâti hors d'eau dont l'accès est coupé, pour chaque scénario cartographié.</p>`;
   if (!NET) return intro + `<div class="note warn">Le réseau routier n'a pas pu être chargé${S.err.route ? ' (' + esc(S.err.route) + ')' : ''} : relancez l'analyse dans un moment.</div>`;
   if (!NET.scen.length) return intro + `<div class="note">Aucune carte de scénario d'inondation ne couvre la zone : elle se trouve hors des territoires à risque important d'inondation et des tronçons cartographiés par Vigicrues. L'absence de carte ne signifie pas l'absence d'aléa : le plan de prévention et l'atlas des zones inondables de la commune restent la référence.</div><p><button class="btn sm" data-tool="feu">Voir l'outil Feu de forêt</button></p>`;
   const r = impact(S.scen), sc = S.scen;
   const logs = (l) => l.reduce((s, b) => s + b.log, 0);
   const touched = r.etab.filter((x) => x.s !== 'ok' && x.s !== 'na').sort((a, b) => ['eau', 'isole', 'rue'].indexOf(a.s) - ['eau', 'isole', 'rue'].indexOf(b.s));
   const types = ['01', '02', '03'].filter(hasType).map((t) => TRI_TYP[t].toLowerCase());
-  return intro + `<h3>Choisir le scénario</h3>${scenPicker()}
+  return intro + `<h3>Scénario</h3>${scenPicker()}
     ${sc.kind === 'tri' && types.length > 1 ? `<div class="note">Un scénario TRI réunit ici plusieurs types d'inondation (${types.join(', ')}), qui ne surviennent pas forcément en même temps : les totaux en donnent l'enveloppe. La lecture « type d'inondation » les sépare.</div>` : ''}
     <h3>${esc(sc.lbl)}</h3>
     <div class="kpis">
@@ -3782,7 +3781,7 @@ function tabAnticiper() {
     ${r.names.length ? `<details><summary>Voies coupées<small>${plural(r.names.length, 'voie nommée', 'voies nommées')}</small></summary><ul class="cols2">${r.names.slice(0, 12).map(([n, l]) => `<li>${esc(n)} <span class="muted">${mBest(l)}</span></li>`).join('')}</ul>${r.names.length > 12 ? `<p class="muted">et ${r.names.length - 12 > 1 ? `${fmt(r.names.length - 12)} autres voies nommées` : 'une autre voie nommée'}.</p>` : ''}</details>` : ''}
     <p><button class="btn sm" data-goto="etab">Établissements sensibles : ${plural(touched.length, 'inondé')} ou à l'accès coupé</button></p>
     <details open><summary>Progression par scénario<small>tous les scénarios</small></summary><p class="muted">Du scénario le plus fréquent au plus rare, ou de la plus basse à la plus haute hauteur à la station. Un clic sur une ligne l'affiche.</p>${orderTable()}</details>
-    <details><summary>Comment c'est calculé</summary><ul class="muted">
+    <details><summary>Méthode de calcul</summary><ul class="muted">
       <li>Une voie est comptée comme coupée dès que sa chaussée entre dans la surface inondée du scénario, quelle que soit la hauteur d'eau ; les ponts restent praticables.</li>
       <li>Les routes de la BD TOPO sont prises dans les deux sens, sans tenir compte de la circulation à sens unique ni des barrières.</li>
       <li>Un secteur est dit isolé quand aucune de ses routes ne rejoint, sans traverser la surface inondée, la limite du réseau chargé ${R_EXIT} m au-delà de la zone.</li>
@@ -3805,7 +3804,7 @@ function tabFeu() {
   if (!S.bb || !S.B.length) return welcome();
   const B = S.B, old = B.filter((b) => b.old != null), near = B.filter(nearMassif), u = B.filter((b) => b.oneway), u1 = u.filter(nearMassif);
   const logs = (l) => l.reduce((s, b) => s + b.log, 0);
-  let h = `<h2>Les quartiers au contact de la forêt</h2><p class="lead">Bâtiments proches d'un massif, soumis au débroussaillement ou desservis par une seule route.</p>
+  let h = `<h2>Interface habitat-forêt</h2><p class="lead">Distance aux massifs, obligations de débroussaillement et desserte routière.</p>
     <div class="kpis">
       <div class="kpi"><b>${fmt(near.length)}</b><span>bâtiments à moins de ${R_OLD} m d'un massif boisé</span></div>
       <div class="kpi"><b>${S.err.old ? '–' : fmt(old.length)}</b><span>à moins de ${R_OLD} m d'un massif classé, en principe soumis au débroussaillement${S.err.old ? ' (source sans réponse)' : ''}</span></div>
@@ -3816,7 +3815,7 @@ function tabFeu() {
   if (old.length && (old[0].oldP || {}).url) h += `<p>Arrêté préfectoral et carte des obligations : ${link(old[0].oldP.url, 'information de la préfecture')}${old[0].oldP.dat_ap_old ? ` (arrêté du ${esc(old[0].oldP.dat_ap_old)})` : ''}.</p>`;
   const sens = S.E.filter((e) => e.bids.some((i) => nearMassif(S.B[i])));
   if (sens.length) h += `<details open><summary>Établissements près d'un massif<small>${sens.length}</small></summary><ul>${sens.map((e) => `<li><a href="#" data-ll="${e.c[1]},${e.c[0]}">${esc(e.nom)}</a> <span class="muted">${esc(e.nature)}${e.bids.some((i) => S.B[i].oneway) ? ' · une seule voie d\'accès' : ''}</span></li>`).join('')}</ul><p><button class="btn sm" data-crise="1">Fiches de crise des établissements</button></p></details>`;
-  h += `<details><summary>Comment c'est calculé</summary><ul class="muted">
+  h += `<details><summary>Méthode de calcul</summary><ul class="muted">
     <li>Un bâtiment est dit desservi par une seule voie quand la coupure d'un seul tronçon de la BD TOPO le séparerait du reste du réseau. Un chemin forestier ou une piste de défense des forêts absente de la BD TOPO peut offrir une seconde issue : à vérifier sur le terrain.</li>
     <li>Un massif boisé désigne un massif soumis aux obligations de débroussaillement, ou une forêt ou une lande de la BD TOPO ; les petites surfaces boisées (nature « Bois ») ne sont pas retenues.</li>
     <li>L'intensité d'un feu n'est pas calculée.</li></ul></details>`;
@@ -3856,8 +3855,8 @@ function setScen(sc) {
 
 /* ---------- Onglet Priorités : où plusieurs vulnérabilités se cumulent ---------- */
 function tabPriorites() {
-  const intro = `<h2>Priorités : où les facteurs se cumulent</h2>
-    <p class="lead">Les secteurs de 200 m où se cumulent le plus de facteurs : inondation, accès coupé, habitants âgés, école, etc.</p>`;
+  const intro = `<h2>Hiérarchisation des secteurs</h2>
+    <p class="lead">Carreaux de 200 m classés selon le nombre de facteurs d'exposition et de vulnérabilité présents.</p>`;
   if (!S.bb || S.running || !S.B.length) return intro + '<div class="note">Lancez l\'analyse d\'une zone pour classer ses secteurs.</div>';
   const B = S.B, ref = refScenario();
   const facts = VULN.map((v) => ({ v, bs: B.filter((b) => (b.v || []).includes(v.id)) }));
@@ -3874,15 +3873,15 @@ function tabPriorites() {
   const pill = (id) => `<span class="pill">${esc(VULN.find((v) => v.id === id).lbl)}</span>`;
   return intro + `
     <p><button class="btn sm" data-lensgo="vuln">Colorer la carte selon le cumul</button></p>
-    <h3>Les huit facteurs relevés</h3>
+    <h3>Facteurs pris en compte</h3>
     <div class="tblwrap"><table><tr><th>Facteur</th><th class="n">Bâtiments</th><th class="n">Logements</th></tr>${facts.map(({ v, bs }) => `<tr class="${bs.length ? 'go' : ''}" data-vf="${v.id}"><td>${esc(v.lbl)}</td><td class="n">${fmt(bs.length)}</td><td class="n">${fmt(bs.reduce((s, b) => s + b.log, 0))}</td></tr>`).join('')}</table></div>
     <p class="muted">${ref ? `Les accès coupés se lisent au scénario « ${esc(ref.lbl)} ». ` : 'Aucun scénario d\'inondation ne couvre la zone : le facteur d\'accès coupé n\'est pas évalué. '}Les parts de population se comparent à celles de l'ensemble de la zone analysée${REF.age != null ? ` (${fmt(REF.age * 100, 1)} % de 80 ans et plus, ${fmt(REF.kid * 100, 1)} % de moins de 11 ans, ${fmt(REF.pauv * 100, 1)} % de ménages pauvres)` : ''}.</p>
-    <h3>Secteurs de 200 m à regarder en premier</h3>
+    <h3>Carreaux prioritaires</h3>
     ${top.length ? `<div class="tblwrap"><table><tr><th>Carreau</th><th class="n">Facteurs</th><th class="n">Habitants</th><th>Facteurs présents</th></tr>${top.map((c, j) => `<tr class="go" data-car="${j}"><td>${j + 1}. ${esc(c.car.nom_com || '')}<br><span class="muted">${plural(c.bs.length, 'bâtiment')} concerné${c.bs.length > 1 ? 's' : ''}</span></td><td class="n">${c.f.size}</td><td class="n">${fmt(Math.round(+c.car.ind || 0))}</td><td>${[...c.f].map(pill).join('')}</td></tr>`).join('')}</table></div>` : '<p class="muted">Aucun carreau INSEE ne réunit de facteurs dans cette zone.</p>'}
-    ${etabs.length ? `<h3>Établissements qui cumulent plusieurs facteurs</h3><ul>${etabs.slice(0, 10).map((x) => `<li><a href="#" data-ll="${x.e.c[1]},${x.e.c[0]}">${esc(x.e.nom)}</a> <span class="muted">${esc(x.e.nature)}</span><br>${x.f.map(pill).join('')}</li>`).join('')}</ul>` : ''}
-    <h3>À savoir</h3><ul class="muted">
-      <li>Le classement compte des facteurs. Il ne donne pas un niveau de risque.</li>
-      <li>Tous les facteurs ont le même poids. À égalité, le carreau le plus peuplé passe devant.</li>
+    ${etabs.length ? `<h3>Établissements cumulant plusieurs facteurs</h3><ul>${etabs.slice(0, 10).map((x) => `<li><a href="#" data-ll="${x.e.c[1]},${x.e.c[0]}">${esc(x.e.nom)}</a> <span class="muted">${esc(x.e.nature)}</span><br>${x.f.map(pill).join('')}</li>`).join('')}</ul>` : ''}
+    <h3>Limites</h3><ul class="muted">
+      <li>Le classement ne correspond pas à un niveau de risque.</li>
+      <li>Facteurs non pondérés ; à égalité, classement par population.</li>
       <li>La chaleur urbaine et le ruissellement hors TRI ne sont pas pris en compte, faute de données par bâtiment.</li></ul>`;
 }
 function bindPlan() {
@@ -3965,8 +3964,8 @@ document.querySelectorAll('#learnnav button').forEach((b) => b.addEventListener(
 $('#learnx').addEventListener('click', closeLearn);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#learn').hidden) closeLearn(); });
 function learnAnticipation() {
-  return `<h2>Anticiper une crise : les effets en cascade</h2>
-  <p class="lead">Une crue coupe aussi des routes. Un quartier resté au sec peut se retrouver isolé, et une maison de retraite devenir inaccessible aux secours.</p>
+  return `<h2>Effets en cascade d'une inondation</h2>
+  <p class="lead">La submersion du réseau routier peut isoler des secteurs hors d'eau et rendre des établissements sensibles inaccessibles aux secours.</p>
   <h3>Quatre notions</h3>
   <div class="cards">
     <button class="card"><b>Effets en cascade</b><span>Enchaînement de conséquences indirectes : la crue coupe une route, la route coupée isole un quartier, le quartier isolé ne reçoit plus ni secours ni soins à domicile.</span></button>
@@ -3974,7 +3973,7 @@ function learnAnticipation() {
     <button class="card"><b>Voie unique</b><span>Accès dont la coupure sépare un secteur du reste du réseau. En cas de feu de forêt, la même route sert à l'évacuation et à l'arrivée des secours.</span></button>
     <button class="card"><b>Cumul de facteurs</b><span>Superposition, au même endroit, d'une exposition et de vulnérabilités : personnes âgées, enfants, ménages pauvres, établissements sensibles, accès difficile. C'est là que les conséquences d'une même crise risquent d'être les plus lourdes.</span></button>
   </div>
-  <h3>Comment RésiTerre les calcule</h3>
+  <h3>Méthode de calcul</h3>
   <ol class="reflex">
     <li>Le réseau routier de la BD TOPO est transformé en graphe : chaque carrefour est un nœud, chaque tronçon une arête.</li>
     <li>Pour un scénario donné, les tronçons dont la chaussée entre dans la surface inondée (TRI ou Vigicrues) sont retirés ; les ponts sont conservés.</li>
@@ -3982,7 +3981,7 @@ function learnAnticipation() {
     <li>Pour chaque bâtiment exposé, le plus court trajet par la route vers un carrefour hors de la surface inondée donne le point hors d'eau le plus proche.</li>
     <li>Les tronçons sans autre itinéraire délimitent les secteurs à voie unique.</li>
   </ol>
-  <h3>Pour qui</h3>
+  <h3>Usages</h3>
   <ul><li><b>Les communes</b>, pour leur plan communal de sauvegarde : qui prévenir en premier, quelles rues fermer, quels établissements évacuer avant que l'accès ne soit coupé.</li>
     <li><b>Les gestionnaires de réseaux et les services de secours</b>, pour repérer les itinéraires critiques et les secteurs à voie unique.</li>
     <li><b>Les habitants</b>, pour connaître le point hors d'eau le plus proche et le scénario à partir duquel leur rue est inondée.</li></ul>
@@ -3999,7 +3998,7 @@ function tabLearnRisk(id) {
   const terms = GLOSSARY.filter(([t]) => LEARN_TERMS[id].includes(t));
   QUIZ = buildQuiz(terms);
   let h = `<h2>Comprendre ${id === 'inond' ? 'les inondations' : 'les feux de forêt'}${done && S.com ? ' à ' + esc(S.com.nom) : ''}</h2>
-    <p class="lead">${done ? 'Résultats de votre zone.' : 'Lancez une analyse pour voir les résultats de votre zone.'}</p>`;
+    <p class="lead">${done ? 'Résultats pour la zone étudiée.' : 'Les résultats de la zone s\'affichent ici après analyse.'}</p>`;
   // ce que l'outil a calculé ici, expliqué
   if (done && id === 'inond' && NET && S.scen) {
     const x = impact(S.scen);
@@ -4022,9 +4021,9 @@ function tabLearnRisk(id) {
   ]).map(([a, b]) => `<button class="card" aria-expanded="false"><b>${esc(a)}</b><span>${esc(b)}</span></button>`).join('')}</div>`;
   if (id === 'inond') {
     const maxH = done ? zoneMaxHt() : 0, h0 = maxH ? Math.min(2, Math.round(maxH * 10) / 10) : 0.5;
-    h += `<h3>Expérimenter</h3><div class="lab">${labReturn()}${labWater(maxH, h0)}</div>`;
+    h += `<h3>Simulateurs</h3><div class="lab">${labReturn()}${labWater(maxH, h0)}</div>`;
   }
-  if (QUIZ.length >= 2) h += `<h3>Testez-vous</h3><div class="lab">${labQuiz(done)}</div>`;
+  if (QUIZ.length >= 2) h += `<h3>Quiz de vocabulaire</h3><div class="lab">${labQuiz(done)}</div>`;
   h += `<h3>Vocabulaire</h3><div class="cards">${terms.map(([a, b]) => `<button class="card" aria-expanded="false"><b>${esc(a)}</b><span>${esc(b)}</span></button>`).join('')}</div>
     <p class="muted">Tous les risques, la méthode et les limites des calculs : <a href="#" data-learn="comprendre">espace Apprendre</a> · <a href="#" data-learn="methode">méthode</a>.</p>`;
   return h;
@@ -4119,7 +4118,7 @@ function relevantRisks(bs) {
 function risksSection(bs) {
   const rs = relevantRisks(bs);
   if (!rs.length) return '';
-  return `<h2>Comprendre et se préparer</h2>${rs.map((r) => `<h3>${esc(r.t)}</h3><p>${esc(r.def)}</p><p><b>Réglementation.</b> ${r.regl.map(esc).join(' ')}</p><p><b>Bons réflexes.</b></p><ul>${r.reflexes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p>${[link(r.pageUrl || RISK_PAGE(r.page), r.pageLbl || 'Géorisques, ' + lc1(r.t))].concat(r.links.map(lk)).join(' · ')}</p>`).join('')}
+  return `<h2>Comprendre et se préparer</h2>${rs.map((r) => `<h3>${esc(r.t)}</h3><p>${esc(r.def)}</p><p><b>Réglementation.</b> ${r.regl.map(esc).join(' ')}</p><p><b>Conduite à tenir.</b></p><ul>${r.reflexes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p>${[link(r.pageUrl || RISK_PAGE(r.page), r.pageLbl || 'Géorisques, ' + lc1(r.t))].concat(r.links.map(lk)).join(' · ')}</p>`).join('')}
     <h3>Lire une carte de risque</h3><ul>${READING.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><h3>Pour tous</h3><ul>${PREPARE.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p>${[lk('preparer'), lk('urgence'), lk('vigilance'), lk('vigicrues')].join(' · ')}</p>`;
 }
 function communeSection() {
@@ -4174,7 +4173,7 @@ function zoneReport() {
     ${communeSection()}
     ${risksSection(B)}
     <h2>Sources</h2>${sourcesTable()}
-    <h2>Méthode et limites</h2><ul><li>Un bâtiment est rattaché à une zone quand son centroïde s'y trouve ; les distances (cavités, canalisations, massifs forestiers) sont mesurées depuis ce point, dans un rayon de recherche de ${R_PT} m.</li><li>Les chiffres de population décrivent des carreaux INSEE de 200 m entiers, voisins compris.</li><li>Chaque donnée a sa date et son échelle ; le règlement d'un plan de prévention approuvé fait seul foi.</li><li>Une zone sans information n'est pas forcément sans risque : les cartes et les inventaires sont incomplets.</li></ul>
+    <h2>Méthode et limites</h2><ul><li>Un bâtiment est rattaché à une zone quand son centroïde s'y trouve ; les distances (cavités, canalisations, massifs forestiers) sont mesurées depuis ce point, dans un rayon de recherche de ${R_PT} m.</li><li>Les chiffres de population décrivent des carreaux INSEE de 200 m entiers, voisins compris.</li><li>Chaque donnée a sa date et son échelle ; le règlement d'un plan de prévention approuvé fait seul foi.</li><li>L'absence de donnée ne vaut pas absence d'aléa : cartographies et inventaires sont incomplets.</li></ul>
     <h2>Vocabulaire</h2><div class="cols">${GLOSSARY.filter(([t]) => /^(Aléa|Enjeux|Exposition|Vulnérabilité|Risque|PPRN|PPRT|PPI|TRI|Période de retour|Cote de référence|Zone refuge|Catastrophe naturelle|OLD|État des risques|DICRIM|PCS)/.test(t)).map(([a, b]) => `<p><b>${esc(a)}.</b> ${esc(b)}</p>`).join('')}</div>`;
   return { title, body };
 }
@@ -4335,7 +4334,7 @@ $('#about-link').addEventListener('click', (e) => { e.preventDefault(); openLear
   if (m) map.setView([+m[2], +m[3]], +m[1]);
   lensClasses(); render(); legend(); zoneHint();
   if (!m) openLanding();
-  status(m ? 'Vue partagée : lancez Analyser cette zone pour voir les résultats.' : 'Cherchez un lieu, cadrez un quartier, puis lancez Analyser cette zone.');
+  status(m ? 'Vue partagée : lancez Analyser cette zone pour voir les résultats.' : 'Aucune zone analysée.');
 })();
 </script>
 </body>

@@ -6,11 +6,11 @@ Ouvrir l'outil : https://mahel-chr.github.io/resiterre/
 
 Version précédente, conservée : https://mahel-chr.github.io/resiterre/version-precedente/
 
-Carte web des risques majeurs, bâtiment par bâtiment, à partir de 24 sources publiques interrogées en direct.
+Diagnostic territorial de l'exposition aux risques majeurs, à l'échelle du bâtiment. 24 sources publiques interrogées en direct.
 
 ## Outils
 
-- **Tous les risques** : plans de prévention, inondation, sols, feu de forêt, sols pollués, industrie. Une ligne par risque, avec la part de bâtiments concernés.
+- **Multirisque** : plans de prévention, inondation, sols, feu de forêt, sols pollués, industrie. Part du bâti concerné par type de risque.
 - **Inondation** : bâtiments inondés, routes coupées et secteurs isolés, scénario par scénario.
 - **Feu de forêt** : distance aux massifs, débroussaillement, secteurs desservis par une seule voie.
 
