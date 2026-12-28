@@ -60,7 +60,7 @@ header.top { padding: 14px 18px 10px; display: flex; flex-direction: column; gap
 .live .btn.sm { margin-left: 4px; }
 ul.cols2 { columns: 2; column-gap: 16px; } ul.cols2 li { break-inside: avoid; }
 tr.sel td { background: var(--accent-soft); font-weight: 600; }
-.chips.seg { display: inline-flex; box-shadow: none; }
+.chips.seg { display: inline-flex; box-shadow: none; margin-bottom: 18px; }
 .prose h4 { font-size: 13px; }
 .brand a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); }
 .searchrow { display: flex; gap: 8px; position: relative; }
@@ -2366,7 +2366,7 @@ function ficheSections(b) {
     for (const p of b[k]) { const u = pprDoc(p), n = k === 'pm1' ? pprNature(p) : ''; r += `<li>${pmTag(k)} ${PM[k].long}${n ? ' (' + esc(n) + ')' : ''} : <b>${u ? link(u, pprTitle(p)) : esc(pprTitle(p))}</b>${srcTag(k, 'Géoportail de l\'urbanisme')}</li>`; }
     if (!b[k].length) r += absent(k, `${pmTag(k)} Hors des périmètres de ${PM[k].plur.toLowerCase().replace('pprt', 'PPRT')} publiés`);
   }
-  for (const z of b.zreg) r += `<li>${esc(z._title)}, ${zoneKind(z) ? pmTag(zoneKind(z)) + ' ' : ''}zone ${esc(z._code || z._lib || 'sans code')}${TYPEREG[z._typereg] ? ` (<b>${TYPEREG[z._typereg].toLowerCase()}</b>)` : ''}${z._lib && z._code ? ', ' + esc(z._lib) : ''}${z.urlfic ? ' · ' + link(z.urlfic, 'règlement de la zone') : ''}${srcTag('zreg', 'couche ' + z._layer)}</li>`;
+  for (const z of b.zreg) r += `<li>${esc(z._title)}, ${zoneKind(z) ? pmTag(zoneKind(z)) + ' ' : ''}zone ${esc(z._code || z._lib || 'sans code')}${TYPEREG[z._typereg] ? ` (<b>${lc1(TYPEREG[z._typereg])}</b>)` : ''}${z._lib && z._code ? ', ' + esc(z._lib) : ''}${z.urlfic ? ' · ' + link(z.urlfic, 'règlement de la zone') : ''}${srcTag('zreg', 'couche ' + z._layer)}</li>`;
   const zl = [...new Set((b.zloc || []).map((z) => z._title))];
   if (zl.length) r += `<li>Dans ${zl.length > 1 ? 'des couches locales' : 'une couche locale'} liée${zl.length > 1 ? 's' : ''} aux risques, hors plan de prévention : ${zl.map(esc).join(', ')}${srcTag('zreg', 'Géoplateforme')}</li>`;
   if (r) r += '<li class="no">Bâtiment localisé par son centroïde : s\'il est à cheval sur une limite, la carte du règlement fait foi.</li>';
@@ -2377,7 +2377,7 @@ function ficheSections(b) {
     const typs = Object.keys(b.tri);
     for (const t of typs) {
       const sc = [...b.tri[t]].sort((a, c) => SC_ORDER.indexOf(a) - SC_ORDER.indexOf(c));
-      const hts = ['MOY', 'MCC'].map((x) => b.triht[t + x] ? `${x === 'MOY' ? 'scénario moyen' : 'scénario moyen avec changement climatique'}, ${htLbl(b.triht[t + x]).toLowerCase()}` : '').filter(Boolean);
+      const hts = ['MOY', 'MCC'].map((x) => b.triht[t + x] ? `${x === 'MOY' ? 'scénario moyen' : 'scénario moyen avec changement climatique'}, ${lc1(htLbl(b.triht[t + x]))}` : '').filter(Boolean);
       f += `<li><b>${TRI_TYP[t]}</b>, atteint dès le ${TRI_SCEN[SC_ORDER.indexOf(sc[0])].lbl.toLowerCase().replace('événement', 'scénario')}${sc.length > 1 ? ` (scénarios concernés : ${sc.map((x) => TRI_SCEN[SC_ORDER.indexOf(x)].lbl.replace('Événement ', '')).join(', ')})` : ''}${hts.length ? `<br>Hauteur d'eau : ${hts.join(' ; ')}` : ''}${srcTag('tri', 'TRI ' + D.tri.tri.map((x) => x.nom.replace(/_/g, ' ')).join(', '))}</li>`;
     }
     if (!typs.length) f += `<li class="no">Hors des surfaces inondables cartographiées par le TRI${srcTag('tri', 'Géorisques')}</li>`;
@@ -2498,7 +2498,7 @@ function openFiche(b, ll) {
 }
 function zonePopup(p) {
   const rows = Object.entries(p).filter(([k, v]) => !k.startsWith('_') && v != null && v !== '' && typeof v !== 'object' && !/^(gid|fid|id|ogc_fid)$/i.test(k)).slice(0, 8);
-  return `<div class="fiche"><h5>${esc(p._title)}</h5><div class="sub">${TYPEREG[p._typereg] ? 'Règlement : ' + TYPEREG[p._typereg].toLowerCase() : 'Type de règlement non renseigné'}</div><dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="muted" style="margin:6px 0 0">Géoplateforme, couche ${esc(p._layer)}</p></div>`;
+  return `<div class="fiche"><h5>${esc(p._title)}</h5><div class="sub">${TYPEREG[p._typereg] ? 'Règlement : ' + lc1(TYPEREG[p._typereg]) : 'Type de règlement non renseigné'}</div><dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="muted" style="margin:6px 0 0">Géoplateforme, couche ${esc(p._layer)}</p></div>`;
 }
 function pprPopup(p) {
   const u = pprDoc(p);
@@ -2946,7 +2946,7 @@ const EXAMPLES = [
   { p: [-127739, 5564805, 3000], n: 'La Teste-de-Buch', d: 'submersion, feu de forêt', c: [44.6386, -1.1475], z: 16 },
   { p: [514700, 5415800, 2400], n: 'Arles', d: 'crues du Rhône', c: [43.6766, 4.6278], z: 16 },
   { p: [-40431, 6306100, 2400], n: 'Caen', d: 'cavités, mouvements de terrain', c: [49.1846, -0.3632], z: 16 },
-  { p: [538300, 5734300, 3800], n: 'Lyon 7e', d: 'industrie, sols pollués', c: [45.7298, 4.8364], z: 16 },
+  { p: [538300, 5734300, 3800], n: 'Lyon, port Édouard-Herriot', d: 'industrie, plans PM1 et PM3', c: [45.7160, 4.8364], z: 15 },
   { p: [809500, 5418000, 2600], n: 'Nice', d: 'séisme, inondation', c: [43.7009, 7.2683], z: 16 },
   { p: [-129687, 5526307, 4200], n: 'Biscarrosse', d: 'forêt des Landes', c: [44.392, -1.165], z: 15 },
 ];
@@ -3098,7 +3098,7 @@ function tabBati() {
     <h3>Exporter</h3><div class="actions"><button class="btn sm" id="exp-csv">Tableau CSV</button><button class="btn sm" id="exp-geo">Couche GeoJSON (SIG)</button></div>
     <p class="muted" style="margin-top:6px">Une ligne par bâtiment, avec ses identifiants BD TOPO et RNB et les informations de chaque source. Les données brutes de chaque source se téléchargent dans l'onglet Données.</p>`;
 }
-const SHORT = { ppi: 'rayon PPI nucléaire', pm1: 'PM1, plan naturel ou minier', pm3: 'PM3, PPRT', tri: 'surface inondable TRI', zich: 'zone inondée Vigicrues', arg: 'argiles, exposition moyenne ou forte', old: 'massif OLD', cav: 'cavité', mvt: 'mouvement de terrain', sis: 'SIS', basol: 'site BASOL', canal: 'canalisation' };
+const SHORT = { ppi: 'rayon PPI nucléaire', pm1: 'PM1, plan naturel ou minier', pm3: 'PM3, plan technologique (PPRT)', tri: 'surface inondable TRI', zich: 'zone inondée Vigicrues', arg: 'argiles, exposition moyenne ou forte', old: 'massif OLD', cav: 'cavité', mvt: 'mouvement de terrain', sis: 'SIS', basol: 'site BASOL', canal: 'canalisation' };
 
 /* ---------- Plans de prévention : ce qui couvre vraiment la zone étudiée ----------
    Trois niveaux, du plus sûr au plus général : les périmètres publiés, croisés
@@ -3275,7 +3275,7 @@ const riskCard = (r, open) => {
     <p>${esc(r.def)}</p><p class="muted">Données croisées : ${esc(r.data)}</p>
     <h4>Ce que prévoit la réglementation</h4><ul>${r.regl.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     <h4>Les bons réflexes</h4><ol class="reflex">${r.reflexes.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
-    <div class="links">${link(r.pageUrl || RISK_PAGE(r.page), r.pageLbl || 'Géorisques, ' + r.t.toLowerCase())}${r.page2 ? link(RISK_PAGE(r.page2[0]), 'Géorisques, ' + r.page2[1].toLowerCase()) : ''}${r.links.map(lk).join('')}</div></details>`;
+    <div class="links">${link(r.pageUrl || RISK_PAGE(r.page), r.pageLbl || 'Géorisques, ' + lc1(r.t))}${r.page2 ? link(RISK_PAGE(r.page2[0]), 'Géorisques, ' + lc1(r.page2[1])) : ''}${r.links.map(lk).join('')}</div></details>`;
 };
 // Hauteur d'eau la plus forte publiée dans la zone (TRI, scénario moyen), pour situer le curseur
 function zoneMaxHt() { let m = 0; for (const b of S.B) { const v = htMoy(b); if (v) m = Math.max(m, v[1] && v[1] < 99 ? v[1] : v[0]); } return m; }
@@ -3402,7 +3402,7 @@ function tabSources() {
     ${S.when ? `<p class="muted">Analyse du ${S.when.toLocaleDateString('fr-FR')} à ${S.when.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}. Les données de la zone se téléchargent source par source, au format GeoJSON lisible par QGIS.</p>` : ''}
     <h3>Croisées bâtiment par bâtiment</h3>${by(['Bâtiment', 'Parcelle', 'Carreau de 200 m']).map(card).join('')}
     <h3>Renseignées à l'échelle de la commune ou de la zone</h3>${by(['Commune', 'Zone']).map(card).join('')}
-    <h3>Cartes officielles affichables</h3><p>Services cartographiques de Géorisques, depuis l'onglet Données du diagnostic : ${WMS.map((w) => esc(w.lbl.toLowerCase())).join(', ')}.</p>
+    <h3>Cartes officielles affichables</h3><p>Services cartographiques de Géorisques, depuis l'onglet Données du diagnostic : ${WMS.map((w) => esc(lc1(w.lbl))).join(', ')}.</p>
     <h3>Pour approfondir</h3><div class="links">${Object.keys(LINKS).map(lk).join('')}</div>`;
 }
 function tabMethode() {
@@ -3711,7 +3711,7 @@ function accessSection(b) {
   const first = (NET.scen || []).find((x) => { const s = impact(x).st.get(b.i); return s === 'eau' || s === 'rue' || s === 'isole'; });
   if (first && (!sc || first.id !== sc.id)) h += `<li>Premier scénario qui l'inonde ou coupe son accès : ${esc(first.lbl)} (${esc(stLbl(impact(first).st.get(b.i)).toLowerCase())})</li>`;
   if (b.oneway != null) h += b.oneway ? `<li>Desservi par <b>une seule voie</b>${nearMassif(b) ? ', à moins de ' + R_OLD + ' m d\'un massif boisé' : ''}${srcTag('route', 'BD TOPO')}</li>` : '<li class="no">Au moins deux itinéraires vers l\'extérieur</li>';
-  if ((b.v || []).length) h += `<li>Facteurs d'exposition et de vulnérabilité relevés : ${b.v.map((id) => esc(VULN.find((v) => v.id === id).lbl.toLowerCase())).join(' ; ')}</li>`;
+  if ((b.v || []).length) h += `<li>Facteurs d'exposition et de vulnérabilité relevés : ${b.v.map((id) => esc(lc1(VULN.find((v) => v.id === id).lbl))).join(' ; ')}</li>`;
   return ['Accès, mise à l\'abri et facteurs relevés', h, null];
 }
 function showDry(i) {
@@ -3898,7 +3898,7 @@ function relevantRisks(bs) {
 function risksSection(bs) {
   const rs = relevantRisks(bs);
   if (!rs.length) return '';
-  return `<h2>Comprendre et se préparer</h2>${rs.map((r) => `<h3>${esc(r.t)}</h3><p>${esc(r.def)}</p><p><b>Réglementation.</b> ${r.regl.map(esc).join(' ')}</p><p><b>Bons réflexes.</b></p><ul>${r.reflexes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p>${[link(r.pageUrl || RISK_PAGE(r.page), r.pageLbl || 'Géorisques, ' + r.t.toLowerCase())].concat(r.links.map(lk)).join(' · ')}</p>`).join('')}
+  return `<h2>Comprendre et se préparer</h2>${rs.map((r) => `<h3>${esc(r.t)}</h3><p>${esc(r.def)}</p><p><b>Réglementation.</b> ${r.regl.map(esc).join(' ')}</p><p><b>Bons réflexes.</b></p><ul>${r.reflexes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p>${[link(r.pageUrl || RISK_PAGE(r.page), r.pageLbl || 'Géorisques, ' + lc1(r.t))].concat(r.links.map(lk)).join(' · ')}</p>`).join('')}
     <h3>Lire une carte de risque</h3><ul>${READING.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><h3>Pour tous</h3><ul>${PREPARE.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p>${[lk('preparer'), lk('urgence'), lk('vigilance'), lk('vigicrues')].join(' · ')}</p>`;
 }
 function communeSection() {
@@ -3913,7 +3913,7 @@ function communeSection() {
     <h3>Plans de prévention et zone étudiée</h3>
     ${(() => { const cov = planCoverage(); const tot = S.B.length;
       let h = cov.plans.length ? `<table><tr><th>Périmètre publié (Géoportail de l'urbanisme)</th><th>Part de la zone étudiée</th><th>Bâtiments</th></tr>${cov.plans.map((e) => `<tr><td>${e.doc ? link(e.doc, e.title) : esc(e.title)}<br><span class="muted">${PM[e.kind].code}, ${PM[e.kind].long.toLowerCase()}</span></td><td>${esc(e.lbl)}</td><td>${fmt(e.nb)} sur ${fmt(tot)}</td></tr>`).join('')}</table>` : '<p class="muted">Aucun périmètre de plan publié sur le Géoportail de l\'urbanisme ne touche la zone.</p>';
-      if (cov.zlay.length) h += `<p><b>Zonages réglementaires détaillés :</b> ${cov.zlay.map((z) => `${esc(z.title)} (${esc(z.lbl.toLowerCase())}${z.procs.length ? ', procédure ' + z.procs.map((pr) => esc(pr.id)).join(', ') : ', sans identifiant GASPAR'})`).join(' ; ')}.</p>`;
+      if (cov.zlay.length) h += `<p><b>Zonages réglementaires détaillés :</b> ${cov.zlay.map((z) => `${esc(z.title)} (${esc(lc1(z.lbl))}${z.procs.length ? ', procédure ' + z.procs.map((pr) => esc(pr.id)).join(', ') : ', sans identifiant GASPAR'})`).join(' ; ')}.</p>`;
       return h; })()}
     <p><b>Procédures recensées dans la base GASPAR</b>${S.comms.length > 1 ? ` pour ${S.comms.map((c) => esc(c.nom)).join(', ')}` : ''}, commune par commune : un plan listé peut ne couvrir qu'une partie de la commune.</p>
     ${(g.proc || []).length ? `<table><tr><th>Plan</th><th>Aléas et statut</th><th>Dans la zone étudiée</th></tr>${g.proc.map((p) => { const cv = planCoverage(), lk = cv.link.get(p.id) || [], lz = cv.zlink.get(p.id) || []; return `<tr><td>${p.lien ? link(p.lien, p.nom) : esc(p.nom)}<br><span class="muted">${esc(p.modele || '')} · ${esc(p.id)}${S.comms.length > 1 ? ' · ' + p.coms.map(esc).join(', ') : ''}</span></td><td>${p.aleas.map((a) => `${esc(a.lib)} : ${esc(a.etat.toLowerCase())}${a.etat === 'Approuvé' && a.appro ? ' le ' + esc(a.appro) : a.etat === 'Prescrit' && a.presc ? ' le ' + esc(a.presc) : ''}`).join('<br>') || '–'}</td><td>${lk.length ? lk.map((e) => esc(e.lbl)).join(' ; ') : lz.length ? lz.map((z) => esc(z.lbl)).join(' ; ') + ' (d\'après le zonage publié)' : 'Non déterminé automatiquement'}</td></tr>`; }).join('')}</table>` : '<p class="muted">Aucune procédure dans la base GASPAR.</p>'}

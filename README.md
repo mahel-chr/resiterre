@@ -18,6 +18,8 @@ Chaque outil a son onglet « Comprendre », qui part des résultats de la zone a
 
 ## Ce que l'on peut faire
 
+- Partir de l'accueil : chercher une commune ou une adresse, ou choisir l'un des six territoires d'exemple, photographiés depuis les airs par l'IGN.
+- Lire la synthèse en barres : un clic sur une information colore les bâtiments concernés et n'affiche que les couches qui l'expliquent.
 - **Anticiper** : faire monter l'eau scénario par scénario (cartes des TRI, niveaux des cartes Vigicrues), voir les voies inondées, les bâtiments hors d'eau à l'accès coupé, les établissements sensibles concernés, la progression d'un scénario à l'autre, et le comparer au niveau mesuré en direct à la station (Hub'eau).
 - **Se mettre à l'abri** : pour chaque bâtiment exposé, le trajet par la route jusqu'au point hors de la surface inondée le plus proche.
 - **Feu de forêt** : repérer les secteurs desservis par une seule voie, en lisière des massifs boisés.
