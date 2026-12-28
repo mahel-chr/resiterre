@@ -489,8 +489,8 @@ header.top { padding: 18px 24px 14px; gap: 11px; border-bottom: 0; }
 }
 @media (min-width: 620px) and (max-width: 900px) { .infos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* ===== Page carte : tons clairs, lecture par risque ===== */
-#app { --ink: #28414d; --ink-2: #49616c; --ink-3: #5c717a; --accent: #35728f; --accent-soft: #e5f0f1; --eau: #35728f; --line: #dfe9ea; --line-2: #f0f6f6; --bg: #f7fafa; color: var(--ink); }
-#app .lg-h { fill: #2a628f; } #app .btn.primary, #app .seg button.on, .here-btn { background: #80adb3; border-color: #80adb3; color: #12303c; } #app .btn.primary:hover, .here-btn:hover { background: #6b9ca3; }
+#app, #learn { --ink: #28414d; --ink-2: #49616c; --ink-3: #5c717a; --accent: #35728f; --accent-soft: #e5f0f1; --eau: #35728f; --line: #dfe9ea; --line-2: #f0f6f6; --bg: #f7fafa; color: var(--ink); }
+#app .lg-h, #learn .lg-h { fill: #2a628f; } #app .btn.primary, #app .seg button.on, #learn .seg button.on, #learn .btn.primary, .here-btn { background: #80adb3; border-color: #80adb3; color: #12303c; } #app .btn.primary:hover, .here-btn:hover { background: #6b9ca3; }
 .toolbar button, .toolbar button.on { flex: 1; }
 .facts { display: flex; flex-wrap: wrap; gap: 3px 18px; margin: 4px 0 16px !important; font-size: 15.5px !important; color: var(--ink-3); } .facts b { color: var(--ink); font-weight: 700; }
 #content .hint { margin: 0 0 10px !important; font-size: 15px !important; }
@@ -514,6 +514,9 @@ header.top { padding: 18px 24px 14px; gap: 11px; border-bottom: 0; }
 @media (min-width: 901px) and (max-width: 1240px) { #app { grid-template-columns: 410px minmax(0, 1fr); } }
 @media (max-width: 1400px) { .here-btn { top: 128px; } }
 @media (max-width: 900px) { .toolbar button.on { background: #80adb3; color: #12303c; } .here-btn { top: 104px; } .toolbar button, .toolbar button.on { font-size: 14.5px; } }
+.notions { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin: 12px 0 8px; } .notions > div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 15px 17px; } .notions b { display: block; font-size: 16.5px; margin-bottom: 4px; } .notions span { font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+button.card { position: relative; padding-right: 34px; } button.card::after { content: '+'; position: absolute; right: 13px; top: 8px; font-size: 19px; line-height: 1.3; color: var(--accent); } button.card.open::after { content: '\2212'; } button.card:hover { border-color: #80adb3; background: var(--line-2); }
+#learnnav button { font-size: 16px; padding: 10px 15px; } #learnnav button:hover { background: var(--line-2); color: var(--ink); }
 </style>
 </head>
 <body>
@@ -553,6 +556,10 @@ window.PHOTO = function (el, cx, cy, w, h, px) {
 if (!/^#\d/.test(location.hash)) document.getElementById('landing').hidden = false;
 if (!/^#\d/.test(location.hash)) PHOTO(document.getElementById('herophoto'), -136400, 5554675, 12000, 6750, innerWidth > 900 ? 1700 : 1000);
 </script>
+<section id="learn" hidden aria-label="Espace Apprendre">
+  <header><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path class="lg-h" d="M16 2 29.500 12.800V15.500C25 12.500 20.500 12.500 16 15.500S7 18.500 2.500 15.500V12.800Z"/><path class="lg-e" d="M2.500 18.700C7 21.700 11.500 21.700 16 18.700S25 15.700 29.500 18.700V22C25 19 20.500 19 16 22S7 25 2.500 22Z"/><path class="lg-t" d="M2.500 25.200C7 28.200 11.500 28.200 16 25.200S25 22.200 29.500 25.200V27.500A2.500 2.500 0 0 1 27 30H5A2.500 2.500 0 0 1 2.500 27.500Z"/></svg><b>Apprendre</b><nav id="learnnav"><button data-l="comprendre">Comprendre les risques</button><button data-l="anticipation">Anticiper une crise</button><button data-l="methode">Méthode et limites</button></nav><button class="btn sm" id="learnx">Fermer</button></header>
+  <div id="learnbody" class="prose"></div>
+</section>
 <div id="app">
   <aside id="side">
     <button class="sheetbar" id="sheetbar" aria-label="Agrandir ou réduire le panneau"><i></i></button>
@@ -575,10 +582,6 @@ if (!/^#\d/.test(location.hash)) PHOTO(document.getElementById('herophoto'), -13
     <div id="content" class="prose"></div>
     <footer class="credit">Conçu et développé par <a href="#" id="about-link">Mahel Chéour</a>, géographe des risques et SIG · <span class="mail">mahelchr@gmail.com</span></footer>
   </aside>
-  <section id="learn" hidden aria-label="Espace Apprendre">
-    <header><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path class="lg-h" d="M16 2 29.500 12.800V15.500C25 12.500 20.500 12.500 16 15.500S7 18.500 2.500 15.500V12.800Z"/><path class="lg-e" d="M2.500 18.700C7 21.700 11.500 21.700 16 18.700S25 15.700 29.500 18.700V22C25 19 20.500 19 16 22S7 25 2.500 22Z"/><path class="lg-t" d="M2.500 25.200C7 28.200 11.500 28.200 16 25.200S25 22.200 29.500 25.200V27.500A2.500 2.500 0 0 1 27 30H5A2.500 2.500 0 0 1 2.500 27.500Z"/></svg><b>Apprendre</b><nav id="learnnav"><button data-l="comprendre">Comprendre les risques</button><button data-l="anticipation">Anticiper une crise</button><button data-l="methode">Méthode et limites</button></nav><button class="btn sm" id="learnx">Revenir à l'outil</button></header>
-    <div id="learnbody" class="prose"></div>
-  </section>
   <main id="mapwrap">
     <div id="map"></div>
     <div id="map3d" hidden></div>
@@ -3490,7 +3493,7 @@ function zoneMaxHt() { let m = 0; for (const b of S.B) { const v = htMoy(b); if 
 const WATER = [
   [0.15, 'Les trottoirs et les bouches d\'égout disparaissent : on ne voit plus où l\'on marche.'],
   [0.3, 'Une voiture peut flotter et être emportée. Ne jamais traverser une route inondée.'],
-  [0.5, 'Un adulte peut être renversé par le courant ; un enfant l\'est bien avant.'],
+  [0.5, 'Un adulte peut être renversé par le courant ; un enfant, à une hauteur bien moindre.'],
   [1, 'L\'eau a dépassé les prises et approche du tableau électrique : le courant doit avoir été coupé avant. Rester à l\'étage, ne toucher à aucune installation électrique.'],
   [2, 'Le rez-de-chaussée est submergé : seul un étage ou une zone refuge protège ; on attend les secours sans sortir.'],
 ];
@@ -3514,7 +3517,7 @@ const labReturn = () => `<div class="tool"><h4>Période de retour et probabilit�
         <div class="seg chips" id="rp-T" role="group" aria-label="Période de retour">${[10, 30, 100, 300, 1000].map((t) => `<button data-t="${t}" class="${t === 100 ? 'on' : ''}">${t} ans</button>`).join('')}</div>
         <label class="rng">Sur <b id="rp-Nv">30</b> ans <input type="range" id="rp-N" min="1" max="100" value="30" aria-label="Nombre d'années"></label>
         <div class="big" id="rp-out" aria-live="polite"></div>
-        <p class="muted">30 ans, c'est la durée d'un emprunt immobilier courant.</p></div>`;
+        <p class="muted"></p></div>`;
 const labWater = (maxH, h0) => `<div class="tool"><h4>Repères de hauteur d'eau</h4>
         <p class="muted">${maxH ? `Hauteur maximale publiée dans la zone, scénario moyen : ${fmt(maxH, 1)} m.` : ''}</p>
         <div class="wat"><svg viewBox="0 0 120 110" aria-hidden="true"><rect x="0" y="100" width="120" height="10" fill="#8a8f8c"/><rect x="62" y="40" width="50" height="60" fill="#e9e3d6" stroke="#6b6b6b"/><polygon points="58,40 87,18 116,40" fill="#b85c38"/><rect x="74" y="66" width="12" height="34" fill="#7a5a3a"/><rect x="92" y="52" width="12" height="12" fill="#bcd6e8" stroke="#6b6b6b"/><rect x="92" y="74" width="12" height="12" fill="#bcd6e8" stroke="#6b6b6b"/><circle cx="25" cy="58" r="5" fill="#33413c"/><rect x="21" y="63" width="8" height="21" rx="3" fill="#33413c"/><rect x="21" y="83" width="3" height="17" fill="#33413c"/><rect x="26" y="83" width="3" height="17" fill="#33413c"/><rect id="wat-r" x="0" y="100" width="120" height="0" fill="#2f78bf" opacity=".55"/></svg>
@@ -3531,7 +3534,7 @@ function tabComprendre() {
   const h0 = maxH ? Math.min(2, Math.round(maxH * 10) / 10) : 0.5;
   return `<h2>${done && S.com ? 'Comprendre les risques à ' + esc(S.com.nom) : 'Comprendre les risques'}</h2>
     <p class="lead">Le <b>risque</b> résulte du croisement d'un <b>aléa</b> et d'<b>enjeux</b> exposés et <b>vulnérables</b>. ${done ? 'Risques recensés dans la zone présentés en premier.' : 'Après analyse, le contenu s\'adapte à la zone étudiée.'}</p>
-    <div class="trio"><div><b>Aléa</b><span>ce qui peut arriver</span></div><div class="x">×</div><div><b>Enjeux exposés</b><span>ce qui peut être touché</span></div><div class="x">×</div><div><b>Vulnérabilité</b><span>leur fragilité face à l'aléa</span></div><div class="x">=</div><div><b>Risque</b><span>ce qu'on cherche à réduire</span></div></div>
+    <div class="trio"><div><b>Aléa</b><span>phénomène, intensité, probabilité</span></div><div class="x">×</div><div><b>Enjeux exposés</b><span>population, bâti, activités</span></div><div class="x">×</div><div><b>Vulnérabilité</b><span>sensibilité et capacité à faire face</span></div><div class="x">=</div><div><b>Risque</b><span>dommages potentiels</span></div></div>
     <p class="muted">Indicateurs de vulnérabilité retenus : bâti de plain-pied, âge et pauvreté de la population, établissements sensibles.</p>
     ${done ? `<h3>Risques recensés dans la zone (${rel.length})</h3>${rel.length ? rel.map((r, k) => riskCard(r, k === 0)).join('') : '<p class="muted">Aucun des risques suivis n\'est relevé par les sources dans cette zone.</p>'}` : ''}
     <h3>Simulateurs</h3>
@@ -3553,6 +3556,7 @@ function tabComprendre() {
     <h3>Acteurs et compétences</h3>${ACTORS.map(([a, b]) => `<div class="term"><b>${esc(a)}</b>${esc(b)}</div>`).join('')}
     <div class="links">${lk('memento')}${lk('ial')}</div>`;
 }
+document.addEventListener('click', (e) => { const c = e.target.closest('button.card'); if (c) c.setAttribute('aria-expanded', c.classList.toggle('open')); });
 function bindComprendre() {
   const out = document.getElementById('rp-out'); if (!out) return;
   let T = 100;
@@ -3575,7 +3579,6 @@ function bindComprendre() {
     }));
   });
   const qn = document.getElementById('quiz-new'); if (qn) qn.addEventListener('click', () => { const box = qn.closest('#learnbody') ? null : $('#content'); if (!box) { openLearn(); return; } const y = box.scrollTop; render(); box.scrollTop = y; });
-  document.querySelectorAll('.cards .card').forEach((c) => c.addEventListener('click', () => { const o = c.classList.toggle('open'); c.setAttribute('aria-expanded', o); }));
 }
 function srcCount(k) {
   const d = S.data[k];
@@ -3661,13 +3664,13 @@ function gotoTab(t) {
   setTool(tool, t);
 }
 function showSource(k) {
-  if (!$('#learn').hidden) closeLearn();
+  closeLearn(); closeLanding();
   gotoTab('sources');
   const el = document.getElementById('src-' + k);
   if (el) { el.open = true; el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 }
 function showRisk(id) {
-  closeLearn();
+  closeLearn(); closeLanding();
   if (id === 'inond' || id === 'feu') { setTool(id, 'comp-' + id); return; }
   gotoTab('comprendre');
   const el = document.getElementById('risk-' + id);
@@ -3946,9 +3949,10 @@ function showDry(i) {
 }
 
 /* ---------- Espace Apprendre, séparé de l'outil ---------- */
-let LEARN = 'comprendre';
+let LEARN = 'comprendre', learnY = 0;
 function openLearn(part, anchor) {
   if (part) LEARN = part;
+  if ($('#learn').hidden) { learnY = $('#content').scrollTop; $('#content').innerHTML = ''; }
   $('#learn').hidden = false; document.body.classList.add('learning');
   document.querySelectorAll('#learnnav button').forEach((x) => x.classList.toggle('on', x.dataset.l === LEARN));
   const T = { comprendre: tabComprendre, anticipation: learnAnticipation, sources: tabSources, methode: tabMethode };
@@ -3959,19 +3963,23 @@ function openLearn(part, anchor) {
   if (el) { el.open = true; el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1600); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   else $('#learnbody').scrollTop = 0;
 }
-function closeLearn() { $('#learn').hidden = true; document.body.classList.remove('learning'); }
+function closeLearn() {
+  if ($('#learn').hidden) return;
+  $('#learn').hidden = true; $('#learnbody').innerHTML = ''; document.body.classList.remove('learning');
+  render(); $('#content').scrollTop = learnY;
+}
 document.querySelectorAll('#learnnav button').forEach((b) => b.addEventListener('click', () => openLearn(b.dataset.l)));
 $('#learnx').addEventListener('click', closeLearn);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#learn').hidden) closeLearn(); });
 function learnAnticipation() {
   return `<h2>Effets en cascade d'une inondation</h2>
   <p class="lead">La submersion du réseau routier peut isoler des secteurs hors d'eau et rendre des établissements sensibles inaccessibles aux secours.</p>
-  <h3>Quatre notions</h3>
-  <div class="cards">
-    <button class="card"><b>Effets en cascade</b><span>Enchaînement de conséquences indirectes : la crue coupe une route, la route coupée isole un quartier, le quartier isolé ne reçoit plus ni secours ni soins à domicile.</span></button>
-    <button class="card"><b>Secteur isolé</b><span>Ensemble de rues hors d'eau dont tous les accès routiers sont inondés. Ses habitants ne sont pas inondés, mais les secours ne peuvent plus les rejoindre par la route ; les cartes d'aléa ne les signalent pas.</span></button>
-    <button class="card"><b>Voie unique</b><span>Accès dont la coupure sépare un secteur du reste du réseau. En cas de feu de forêt, la même route sert à l'évacuation et à l'arrivée des secours.</span></button>
-    <button class="card"><b>Cumul de facteurs</b><span>Superposition, au même endroit, d'une exposition et de vulnérabilités : personnes âgées, enfants, ménages pauvres, établissements sensibles, accès difficile. C'est là que les conséquences d'une même crise risquent d'être les plus lourdes.</span></button>
+  <h3>Notions clés</h3>
+  <div class="notions">
+    <div><b>Effets en cascade</b><span>Enchaînement de conséquences indirectes : la crue coupe une route, la route coupée isole un quartier, le quartier isolé ne reçoit plus ni secours ni soins à domicile.</span></div>
+    <div><b>Secteur isolé</b><span>Ensemble de rues hors d'eau dont tous les accès routiers sont inondés. Ses habitants ne sont pas inondés, mais les secours ne peuvent plus les rejoindre par la route ; les cartes d'aléa ne les signalent pas.</span></div>
+    <div><b>Voie unique</b><span>Accès dont la coupure sépare un secteur du reste du réseau. En cas de feu de forêt, la même route sert à l'évacuation et à l'arrivée des secours.</span></div>
+    <div><b>Cumul de facteurs</b><span>Superposition, au même endroit, d'une exposition et de vulnérabilités : personnes âgées, enfants, ménages pauvres, établissements sensibles, accès difficile. </span></div>
   </div>
   <h3>Méthode de calcul</h3>
   <ol class="reflex">
