@@ -3942,7 +3942,7 @@ function zoneReport() {
   const ind = IND.filter((x) => !x.hide || !x.hide()).map((x) => {
     if (x.src.every((k) => S.err[k])) return `<tr><td>${esc(x.lbl)}</td><td class="n" colspan="2">source indisponible</td></tr>`;
     const bs = B.filter(x.test);
-    return `<tr><td${x.sub ? ' style="padding-left:16px"' : ''}>${esc(x.lbl)}</td><td class="n">${x.na && x.na() ? esc(x.na()) : fmt(bs.length)}</td><td class="n">${fmt(bs.reduce((s, b) => s + b.log, 0))}</td></tr>`;
+    return `<tr><td${x.sub ? ' style="padding-left:16px"' : ''}>${esc(x.lbl)}</td>${x.na && x.na() ? `<td class="n" colspan="2">${esc(x.na())}</td>` : `<td class="n">${fmt(bs.length)}</td><td class="n">${fmt(bs.reduce((s, b) => s + b.log, 0))}</td>`}</tr>`;
   }).join('');
   const E = S.E.filter((e) => e.ind.length);
   const top = B.filter((b) => b.n >= 2).sort((a, b) => b.n - a.n || b.log - a.log).slice(0, 30);
