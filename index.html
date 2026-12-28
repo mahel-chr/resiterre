@@ -517,6 +517,8 @@ header.top { padding: 18px 24px 14px; gap: 11px; border-bottom: 0; }
 .notions { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; margin: 12px 0 8px; } .notions > div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 15px 17px; } .notions b { display: block; font-size: 16.5px; margin-bottom: 4px; } .notions span { font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
 button.card { position: relative; padding-right: 34px; } button.card::after { content: '+'; position: absolute; right: 13px; top: 8px; font-size: 19px; line-height: 1.3; color: var(--accent); } button.card.open::after { content: '\2212'; } button.card:hover { border-color: #80adb3; background: var(--line-2); }
 #learnnav button { font-size: 16px; padding: 10px 15px; } #learnnav button:hover { background: var(--line-2); color: var(--ink); }
+.rub { border: 1px solid var(--line); background: var(--panel); padding: 0 18px; margin: 10px 0; } .rub > summary { cursor: pointer; font-size: 18px; font-weight: 650; padding: 15px 0; list-style: none; display: flex; justify-content: space-between; gap: 12px; } .rub > summary::-webkit-details-marker { display: none; } .rub > summary::after { content: '+'; font-size: 22px; line-height: 1.1; color: var(--accent); } .rub[open] > summary::after { content: '\2212'; } .rub > summary:hover { color: var(--accent); } .rub > ul, .rub > ol { margin-top: 0; padding-bottom: 14px; }
+.go { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 6px !important; }
 </style>
 </head>
 <body>
@@ -3619,7 +3621,7 @@ function tabSources() {
 function tabMethode() {
   return `<h2>Méthode et limites</h2>
     <p class="lead">RésiTerre interroge les sources publiques en direct et les superpose aux bâtiments de la BD TOPO. Les classes affichées sont celles des sources.</p>
-    <h3>Croisement</h3><ul>
+    <details class="rub"><summary>Croisement</summary><ul>
       <li>Un bâtiment est rattaché à une zone (plan de prévention, surface inondable, classe d'exposition aux argiles, zone de PLU, carreau INSEE) quand son centroïde (centre géométrique de son emprise) s'y trouve. Un grand bâtiment à cheval sur une limite peut donc n'être concerné qu'en partie.</li>
       <li>Les informations proches sont comptées à part : SIS et BASOL, cavités et mouvements de terrain, obligations de débroussaillement et simple présence de végétation, types d'inondation, Seveso seuil haut et seuil bas. Quand une couleur de carte ne peut en montrer qu'une, une classe « plusieurs » le signale.</li>
       <li>Un bâtiment situé dans une zone réglementaire publiée est compté dans son plan, même si le périmètre de ce plan n'est pas versé au Géoportail. La zone et son plan ne comptent qu'une fois dans le cumul.</li>
@@ -3631,27 +3633,27 @@ function tabMethode() {
       <li>La distance aux massifs soumis aux obligations légales de débroussaillement est comparée au seuil de ${R_OLD} m fixé par le code forestier ; la distance aux installations nucléaires, au rayon de leur plan particulier d'intervention publié par Géorisques.</li>
       <li>Les chiffres de population viennent des carreaux INSEE de 200 m : ils décrivent le carreau entier, jamais un bâtiment isolé.</li>
       <li>Les lectures « Cumul des informations relevées » et « Cumul de facteurs d'exposition et de vulnérabilité » comptent des informations, toutes avec le même poids.</li>
-      <li>Les objets reçus sont découpés à l'emprise analysée élargie de ${CLIP_PAD} m, marge supérieure à tous les rayons de recherche : les mesures restent identiques et les calculs beaucoup plus rapides.</li></ul>
-    <h3>Réseau routier et accès</h3><ul>
+      <li>Les objets reçus sont découpés à l'emprise analysée élargie de ${CLIP_PAD} m, marge supérieure à tous les rayons de recherche : les mesures restent identiques et les calculs beaucoup plus rapides.</li></ul></details>
+    <details class="rub"><summary>Réseau routier et accès</summary><ul>
       <li>Les tronçons de route de la BD TOPO sont chargés jusqu'à ${R_NET} m autour de la zone et reliés à leurs extrémités communes. Un carrefour situé à plus de ${R_EXIT} m de la zone compte comme une sortie vers le reste du territoire.</li>
       <li>Chaque tronçon est échantillonné tous les ${SAMPLE} m : il est coupé pour un scénario dès qu'un de ces points tombe dans la surface inondée (TRI) ou dans une zone inondée Vigicrues du niveau choisi. Les tronçons au-dessus du sol (ponts) ne sont jamais coupés.</li>
       <li>Un bâtiment est rattaché à la voie la plus proche, dans un rayon de ${R_ATT} m. Son accès est dit coupé si cette voie est inondée ; il est dit isolé si plus aucun itinéraire praticable ne relie sa voie à une sortie.</li>
       <li>Le point hors d'eau est le carrefour hors de la surface inondée le plus proche par le réseau routier, pour un trajet effectué avant l'arrivée de l'eau. Attention : ce n'est pas un lieu d'évacuation officiel. Il peut se trouver dans un secteur isolé ou ne pas disposer de capacité d'accueil. Les lieux officiels figurent dans le plan communal de sauvegarde.</li>
       <li>Les secteurs à voie unique sont ceux que sépare du reste du réseau la coupure d'un seul tronçon (pont au sens de la théorie des graphes). Ils sont dits proches d'un massif boisé à moins de ${R_OLD} m d'un massif soumis aux obligations de débroussaillement, ou d'une forêt ou d'une lande de la BD TOPO ; les objets de nature « Bois », petites surfaces boisées souvent urbaines, ne sont pas retenus.</li>
-      <li>Le niveau mesuré à la station vient de l'API Hub'eau, qui diffuse les données de Vigicrues ; il s'agit de données brutes, susceptibles d'être corrigées.</li></ul>
-    <h3>Cumul de facteurs d'exposition et de vulnérabilité</h3><ul>
+      <li>Le niveau mesuré à la station vient de l'API Hub'eau, qui diffuse les données de Vigicrues ; il s'agit de données brutes, susceptibles d'être corrigées.</li></ul></details>
+    <details class="rub"><summary>Cumul de facteurs d'exposition et de vulnérabilité</summary><ul>
       <li>Huit facteurs, tous tirés des sources : au moins une information de risque hors périmètre de PPR, plain-pied dans une surface inondable, établissement d'enseignement, de santé ou camping, accès coupé au scénario de référence (scénario moyen des TRI, à défaut premier niveau Vigicrues qui atteint un bâtiment), voie unique près d'un massif boisé, et trois parts de population du carreau INSEE supérieures à celles de l'ensemble de la zone analysée.</li>
-      <li>Le classement des carreaux compte les facteurs distincts présents, puis départage par le nombre d'habitants.</li></ul>
-    <h3>Maquette 3D</h3><ul>
+      <li>Le classement des carreaux compte les facteurs distincts présents, puis départage par le nombre d'habitants.</li></ul></details>
+    <details class="rub"><summary>Maquette 3D</summary><ul>
       <li>Le relief vient de l'altimétrie de l'IGN (RGE ALTI, le sol nu). Les bâtiments sont élevés à leur hauteur dans la BD TOPO.</li>
-      <li>L'eau d'un scénario prend pour épaisseur la borne basse de la classe de hauteur publiée par la source, à partir du sol ; une surface sans hauteur publiée est tracée en lame d'eau mince. L'étendue de l'eau est celle des cartes officielles ; aucun calcul hydraulique n'est fait.</li></ul>
-    <h3>Limites</h3><ul>
+      <li>L'eau d'un scénario prend pour épaisseur la borne basse de la classe de hauteur publiée par la source, à partir du sol ; une surface sans hauteur publiée est tracée en lame d'eau mince. L'étendue de l'eau est celle des cartes officielles ; aucun calcul hydraulique n'est fait.</li></ul></details>
+    <details class="rub"><summary>Limites</summary><ul>
       <li>Chaque donnée a sa date et son échelle : un zonage réalisé au 1/25 000 ne se lit pas à la parcelle. Le règlement d'un plan de prévention approuvé fait seul foi.</li>
       <li>L'absence de donnée ne vaut pas absence d'aléa : de nombreuses communes ne disposent ni de carte TRI ni de carte Vigicrues, et les inventaires de cavités et de mouvements de terrain sont incomplets.</li>
       <li>Les zonages détaillés des plans de prévention ne sont publiés en données ouvertes que dans une partie des départements ; ailleurs, seul le périmètre est croisé.</li>
       <li>Plusieurs risques ne sont pas croisés bâtiment par bâtiment : recul du trait de côte, rupture de barrage, avalanche, tempête, volcanisme, chaleur urbaine, transport routier et ferroviaire de matières dangereuses. Ils peuvent exister dans la zone.</li>
       <li>Les informations communales (sismicité, radon, catastrophes naturelles, installations classées) valent pour toute la commune du centre de la zone.</li>
-      <li>L'analyse porte sur ${MAX_KM2} km² et 15 000 bâtiments au plus. Une source secondaire qui n'a pas répondu après ${ALL_DEADLINE / 1000} s est abandonnée pour ne pas bloquer l'analyse ; elle est signalée dans l'onglet Données.</li></ul>
+      <li>L'analyse porte sur ${MAX_KM2} km² et 15 000 bâtiments au plus. Une source secondaire qui n'a pas répondu après ${ALL_DEADLINE / 1000} s est abandonnée pour ne pas bloquer l'analyse ; elle est signalée dans l'onglet Données.</li></ul></details>
     <h3 id="about">À propos</h3>
     <p>RésiTerre est conçu et développé par <b>Mahel Chéour</b>, géographe diplômée du Master 2 Dynamiques des Milieux et des Risques de l'Université Paris 1 Panthéon-Sorbonne, spécialisée en risques naturels, SIG et jumeaux numériques territoriaux.</p>
     <p>Contact : <span class="mail">mahelchr@gmail.com</span></p>`;
@@ -3970,10 +3972,12 @@ function closeLearn() {
 }
 document.querySelectorAll('#learnnav button').forEach((b) => b.addEventListener('click', () => openLearn(b.dataset.l)));
 $('#learnx').addEventListener('click', closeLearn);
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b) return; closeLearn(); closeLanding(); setTool(b.dataset.go); sheetAtLeast('half'); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#learn').hidden) closeLearn(); });
 function learnAnticipation() {
   return `<h2>Effets en cascade d'une inondation</h2>
   <p class="lead">La submersion du réseau routier peut isoler des secteurs hors d'eau et rendre des établissements sensibles inaccessibles aux secours.</p>
+  <p class="go"><button class="btn primary" data-go="inond">Ouvrir l'analyse Inondation</button><button class="btn" data-go="feu">Ouvrir l'analyse Feu de forêt</button></p>
   <h3>Notions clés</h3>
   <div class="notions">
     <div><b>Effets en cascade</b><span>Enchaînement de conséquences indirectes : la crue coupe une route, la route coupée isole un quartier, le quartier isolé ne reçoit plus ni secours ni soins à domicile.</span></div>
@@ -3981,18 +3985,16 @@ function learnAnticipation() {
     <div><b>Voie unique</b><span>Accès dont la coupure sépare un secteur du reste du réseau. En cas de feu de forêt, la même route sert à l'évacuation et à l'arrivée des secours.</span></div>
     <div><b>Cumul de facteurs</b><span>Superposition, au même endroit, d'une exposition et de vulnérabilités : personnes âgées, enfants, ménages pauvres, établissements sensibles, accès difficile. </span></div>
   </div>
-  <h3>Méthode de calcul</h3>
-  <ol class="reflex">
+  <details class="rub"><summary>Méthode de calcul</summary><ol class="reflex">
     <li>Le réseau routier de la BD TOPO est transformé en graphe : chaque carrefour est un nœud, chaque tronçon une arête.</li>
     <li>Pour un scénario donné, les tronçons dont la chaussée entre dans la surface inondée (TRI ou Vigicrues) sont retirés ; les ponts sont conservés.</li>
     <li>Les secteurs qui ne sont plus reliés à l'extérieur de la zone sont dits isolés.</li>
     <li>Pour chaque bâtiment exposé, le plus court trajet par la route vers un carrefour hors de la surface inondée donne le point hors d'eau le plus proche.</li>
     <li>Les tronçons sans autre itinéraire délimitent les secteurs à voie unique.</li>
-  </ol>
-  <h3>Usages</h3>
-  <ul><li><b>Les communes</b>, pour leur plan communal de sauvegarde : qui prévenir en premier, quelles rues fermer, quels établissements évacuer avant que l'accès ne soit coupé.</li>
+  </ol></details>
+  <details class="rub"><summary>Usages</summary><ul><li><b>Les communes</b>, pour leur plan communal de sauvegarde : qui prévenir en premier, quelles rues fermer, quels établissements évacuer avant que l'accès ne soit coupé.</li>
     <li><b>Les gestionnaires de réseaux et les services de secours</b>, pour repérer les itinéraires critiques et les secteurs à voie unique.</li>
-    <li><b>Les habitants</b>, pour connaître le point hors d'eau le plus proche et le scénario à partir duquel leur rue est inondée.</li></ul>
+    <li><b>Les habitants</b>, pour connaître le point hors d'eau le plus proche et le scénario à partir duquel leur rue est inondée.</li></ul></details>
   <div class="note info">Depuis la loi du 25 novembre 2021 (dite loi Matras), le plan communal de sauvegarde (PCS) est obligatoire dans un plus grand nombre de communes, notamment celles concernées par un PPR naturel ou minier prescrit ou approuvé, un PPI, un TRI, une forêt exposée au risque d'incendie, ou une zone de sismicité 3 à 5. ${lk('memento')}</div>`;
 }
 
@@ -4335,6 +4337,13 @@ async function goPlace() {
 }
 $('#lgo').addEventListener('click', goPlace);
 $('#about-link').addEventListener('click', (e) => { e.preventDefault(); openLearn('methode', 'about'); });
+
+/* ---------- Mise à jour : une page gardée en mémoire par le navigateur se recharge une fois ---------- */
+const VERSION = '2026-12-28-1';
+if (/^https/.test(location.protocol)) fetch('version.json?' + Date.now(), { cache: 'no-store' }).then((x) => (x.ok ? x.json() : null)).then((j) => {
+  if (!j || !j.v || j.v === VERSION || new URLSearchParams(location.search).get('v') === j.v || S.bb) return;
+  location.replace(location.pathname + '?v=' + encodeURIComponent(j.v) + location.hash);
+}).catch(() => {});
 
 /* ---------- Démarrage : rien n'est lancé tant que l'utilisateur ne le demande pas ---------- */
 (function init() {
