@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RésiTerre : diagnostic d'exposition aux risques majeurs</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f5b4f'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.500' stroke-linecap='round'%3E%3Cpath d='M6 14C10 7 17 6 26 10'/%3E%3Cpath d='M6 20C11 12 18 12 26 16'/%3E%3Cpath d='M6 26C12 18 19 18 26 22'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232446d8' d='M16 2.500 29 13V18.500C24.700 15.500 20.300 15.500 16 18.500S7.300 21.500 3 18.500V13Z'/%3E%3Cpath fill='%2358a6f5' d='M3 22.500C7.300 25.500 11.700 25.500 16 22.500S24.700 19.500 29 22.500V27A2.500 2.500 0 0 1 26.500 29.500H5.500A2.500 2.500 0 0 1 3 27Z'/%3E%3C/svg%3E">
 <meta name="author" content="Mahel Chéour">
 <meta name="description" content="RésiTerre, outil de diagnostic d'exposition aux risques majeurs conçu et développé par Mahel Chéour. Croise, bâtiment par bâtiment, les données publiques officielles sur les aléas et la réglementation.">
 <meta property="og:image" content="https://data.geopf.fr/wms-r/wms?SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetMap&amp;LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&amp;STYLES=&amp;CRS=EPSG:3857&amp;BBOX=-142400,5551300,-130400,5558050&amp;WIDTH=1200&amp;HEIGHT=675&amp;FORMAT=image/jpeg">
 <meta property="og:title" content="RésiTerre, par Mahel Chéour">
 <meta property="og:description" content="Croiser les données officielles sur les risques majeurs, bâtiment par bâtiment, sans rien extrapoler.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Spectral:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://data.geopf.fr">
+<link rel="preload" href="polices/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
 <style>
+@font-face { font-family: 'Figtree'; font-weight: 300 900; font-display: swap; src: url(polices/figtree-latin-wght-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Figtree'; font-weight: 300 900; font-display: swap; src: url(polices/figtree-latin-ext-wght-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+2C60-2C7F; }
 :root {
-  --eau: #10302b; --sable: #efe7d6; --terre: #8a4f34;
-  --bg: #fbfaf7; --panel: #ffffff; --ink: #17211e; --ink-2: #3d4a45; --ink-3: #5f6b66;
-  --line: #ddd9cf; --line-2: #f3f0e8; --accent: #0f5b4f; --accent-soft: #e3eeea; --on-accent: #ffffff;
-  --warn-bg: #fbf0dc; --warn-ink: #6d4810; --info-bg: #e9eff2; --info-ink: #24495f;
-  --sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --serif: 'Spectral', Georgia, 'Times New Roman', serif;
+  --eau: #0e1b33; --sable: #dfe7ff;
+  --bg: #f5f7fb; --panel: #ffffff; --ink: #121a2b; --ink-2: #3c4860; --ink-3: #5b667c;
+  --line: #e1e6ef; --line-2: #f0f3f9; --accent: #2446d8; --accent-soft: #e9eeff; --on-accent: #ffffff;
+  --warn-bg: #fff3d9; --warn-ink: #6b4500; --info-bg: #edf1ff; --info-ink: #24376f;
+  --sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: var(--sans);
   --mono: var(--sans);
   color-scheme: light;
 }
@@ -223,7 +224,7 @@ ol.reflex { padding-left: 20px; } ol.reflex li { margin: 4px 0; }
 .card b { display: block; font-size: 13.5px; } .card span { display: none; font-size: 12.5px; color: var(--ink-2); margin-top: 4px; line-height: 1.45; }
 .card.open { grid-column: 1 / -1; border-color: var(--accent); background: var(--accent-soft); } .card.open span { display: block; }
 @media (max-width: 420px) { .wat { grid-template-columns: 1fr; } }
-.fiche a.learn { font-size: 11px; color: #0f5b4f; white-space: nowrap; }
+.fiche a.learn { font-size: 11px; color: #2446d8; white-space: nowrap; }
 .fiche a.srcref { color: inherit; text-decoration: underline dotted; }
 
 .leaflet-popup-content, .maplibregl-popup-content { font-family: var(--sans); font-size: 12.5px; line-height: 1.45; }
@@ -243,7 +244,7 @@ ol.reflex { padding-left: 20px; } ol.reflex li { margin: 4px 0; }
 .fiche dd { margin: 0; }
 .fiche .scroll { max-height: 320px; overflow-y: auto; padding-right: 4px; }
 .fiche .bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; padding-top: 8px; border-top: 1px solid #e3e7e4; }
-.fiche .bar a, .fiche .bar button { font-size: 12px; border: 1px solid #d5dbd7; border-radius: 12px; padding: 2px 9px; background: #fff; color: #0f5b4f; text-decoration: none; cursor: pointer; }
+.fiche .bar a, .fiche .bar button { font-size: 12px; border: 1px solid #d5dbd7; border-radius: 12px; padding: 2px 9px; background: #fff; color: #2446d8; text-decoration: none; cursor: pointer; }
 
 /* Identité et hiérarchie */
 .brand { align-items: center; }
@@ -320,24 +321,24 @@ body.idle .maptools { justify-content: flex-end; }
   #learnnav button { white-space: nowrap; }
 }
 
-/* ===== Direction artistique : eau profonde, sable, forêt ===== */
+/* ===== Direction artistique : nuit, outremer, blanc ===== */
 #landing { position: fixed; inset: 0; z-index: 1900; overflow-y: auto; background: var(--bg); color: var(--ink); }
-#landing h1, #landing h2, #landing h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+#landing h1, #landing h2, #landing h3 { font-weight: 600; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
 .lnav { position: absolute; top: 0; left: 0; right: 0; z-index: 3; display: flex; align-items: center; gap: 30px; padding: 24px clamp(20px, 5vw, 76px); color: #fff; }
 .lnav a { color: #fff; text-decoration: none; font-size: 15px; } .lnav a:hover { text-decoration: underline; }
-.lnav .mark { font-family: var(--serif); font-size: 27px; margin-right: auto; }
+.lnav .mark { font-weight: 600; font-size: 27px; margin-right: auto; }
 .lnav button { font: inherit; font-size: 15px; font-weight: 600; color: var(--eau); background: #fff; border: 0; padding: 11px 18px; cursor: pointer; }
 .hero { position: relative; min-height: max(600px, 100svh); display: flex; flex-direction: column; justify-content: flex-end; padding: 120px clamp(20px, 5vw, 76px) 58px; background: var(--eau) center / cover no-repeat; color: #fff; }
-.hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,28,25,.74) 0%, rgba(8,28,25,.42) 45%, rgba(8,28,25,0) 80%), linear-gradient(0deg, rgba(8,28,25,.55), rgba(8,28,25,0) 45%, rgba(8,28,25,.4)); }
+.hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,18,38,.74) 0%, rgba(9,18,38,.42) 45%, rgba(9,18,38,0) 80%), linear-gradient(0deg, rgba(9,18,38,.55), rgba(9,18,38,0) 45%, rgba(9,18,38,.4)); }
 .hero > * { position: relative; }
 .hero h1 { font-size: clamp(42px, 6.3vw, 94px); line-height: 1.02; max-width: 11.5em; }
-.hero > p { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.5; max-width: 35em; margin: 22px 0 30px; color: #f1ede3; }
+.hero > p { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.5; max-width: 35em; margin: 22px 0 30px; color: #eef2fb; }
 .lform { display: flex; max-width: 690px; background: #fff; position: relative; z-index: 4; }
 #lsearch { flex: 1; min-width: 0; }
 #lsearch .searchrow input { border: 0; background: none; padding: 20px 22px; font-size: 18px; color: var(--ink); border-radius: 0; }
 #lsearch .searchrow input:focus { outline: 3px solid var(--sable); outline-offset: -3px; }
 #lsearch #suggest { top: 100%; color: var(--ink); border-radius: 0; font-size: 16px; } #lsearch #suggest li { padding: 11px 16px; }
-#lgo { border: 0; background: var(--accent); color: #fff; font: inherit; font-size: 17px; font-weight: 600; padding: 0 30px; cursor: pointer; } #lgo:hover { background: #0a463c; }
+#lgo { border: 0; background: var(--accent); color: #fff; font: inherit; font-size: 17px; font-weight: 600; padding: 0 30px; cursor: pointer; } #lgo:hover { background: #1a35ad; }
 #lmsg { min-height: 24px; margin: 10px 0 0; font-size: 15px; }
 .hero .cap { position: absolute; right: clamp(20px, 5vw, 76px); bottom: 22px; font-size: 12.5px; margin: 0; max-width: 24em; text-align: right; line-height: 1.4; text-shadow: 0 1px 5px rgba(0,0,0,.8); }
 .lsec { padding: clamp(66px, 8vw, 122px) clamp(20px, 5vw, 76px); }
@@ -347,77 +348,123 @@ body.idle .maptools { justify-content: flex-end; }
 .place { grid-column: span 5; position: relative; height: clamp(270px, 27vw, 420px); border: 0; padding: 0; cursor: pointer; overflow: hidden; background: var(--eau); color: #fff; text-align: left; font: inherit; }
 .place:nth-child(4n+1), .place:nth-child(4n) { grid-column: span 7; }
 .place img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.place::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,28,25,.88), rgba(8,28,25,.1) 62%); } .place:hover::after { background: linear-gradient(0deg, rgba(8,28,25,.94), rgba(8,28,25,.32)); }
+.place::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(9,18,38,.88), rgba(9,18,38,.1) 62%); } .place:hover::after { background: linear-gradient(0deg, rgba(9,18,38,.94), rgba(9,18,38,.32)); }
 .place span { position: absolute; left: 24px; right: 24px; bottom: 21px; z-index: 1; font-size: 16px; line-height: 1.4; }
-.place b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(27px, 2.5vw, 38px); line-height: 1.12; margin-bottom: 4px; }
-.lsec.tools { background: var(--eau); color: #fff; } .lsec.tools > p { color: #d5dfd9; }
+.place b { display: block; font-weight: 600; font-size: clamp(27px, 2.5vw, 38px); line-height: 1.12; margin-bottom: 4px; }
+.lsec.tools { background: var(--eau); color: #fff; } .lsec.tools > p { color: #c9d3ea; }
 .ltools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(26px, 4vw, 66px); margin-top: 48px; }
 .ltool { text-align: left; background: none; border: 0; border-top: 1px solid rgba(255,255,255,.4); padding: 24px 0 0; color: #fff; cursor: pointer; font: inherit; }
 .ltool svg { width: 32px; height: 32px; color: var(--sable); }
-.ltool b { display: block; font-family: var(--serif); font-weight: 400; font-size: 32px; margin: 16px 0 6px; } .ltool:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
-.ltool em { display: block; font-style: normal; font-size: 18px; line-height: 1.45; } .ltool span { display: block; font-size: 16px; line-height: 1.55; color: #c5d2cb; margin-top: 10px; }
+.ltool b { display: block; font-weight: 600; font-size: 32px; margin: 16px 0 6px; } .ltool:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.ltool em { display: block; font-style: normal; font-size: 18px; line-height: 1.45; } .ltool span { display: block; font-size: 16px; line-height: 1.55; color: #b7c3de; margin-top: 10px; }
 .lsplit { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(30px, 6vw, 110px); align-items: start; }
 .lsplit h2 { font-size: clamp(33px, 3.9vw, 58px); line-height: 1.08; }
 .lsplit p { font-size: 18px; line-height: 1.65; color: var(--ink-2); margin: 0 0 16px; } .lsplit a { color: var(--accent); }
-.lfoot { background: var(--sable); padding: 46px clamp(20px, 5vw, 76px); display: flex; gap: 28px; flex-wrap: wrap; align-items: end; justify-content: space-between; font-size: 15.5px; line-height: 1.6; } .lfoot b { font-family: var(--serif); font-weight: 400; font-size: 29px; display: block; }
+.lfoot { background: var(--sable); padding: 46px clamp(20px, 5vw, 76px); display: flex; gap: 28px; flex-wrap: wrap; align-items: end; justify-content: space-between; font-size: 15.5px; line-height: 1.6; } .lfoot b { font-weight: 600; font-size: 29px; display: block; }
 #landing :focus-visible { outline: 3px solid var(--sable); outline-offset: 3px; } #landing .lsplit :focus-visible, #landing .lfoot :focus-visible { outline-color: var(--accent); }
 
 /* Outil : panneau */
 #app { grid-template-columns: 500px 1fr; }
 #side { border-right: 0; box-shadow: 1px 0 0 var(--line); z-index: 2; }
 header.top { padding: 18px 24px 14px; gap: 11px; border-bottom: 0; }
-.brand h1 { font-family: var(--serif); font-weight: 500; font-size: 26px; }
+.brand h1 { font-weight: 600; font-size: 26px; }
 .searchrow input { border-radius: 3px; padding: 11px 13px; font-size: 15px; background: var(--bg); }
 .btn, .toolcard, .ex, .kpi, .card, .tool, details, .note, .here, .live, .mapopts, .legend, .lens, .seg, .trio > div:not(.x), #learnnav button { border-radius: 3px; }
 .btn { font-size: 14px; }
 #suggest { border-radius: 3px; }
 .toolbar { gap: 0; padding: 0 24px; background: var(--eau); }
-.toolbar button, .toolbar button.on { border: 0; border-radius: 0; background: none; color: #c5d2cb; font-size: 15px; font-weight: 500; padding: 15px 6px 13px; border-bottom: 3px solid transparent; }
+.toolbar button, .toolbar button.on { border: 0; border-radius: 0; background: none; color: #b7c3de; font-size: 15px; font-weight: 500; padding: 15px 6px 13px; border-bottom: 3px solid transparent; }
 .toolbar button:hover { color: #fff; } .toolbar button.on { color: #fff; font-weight: 600; border-bottom-color: var(--sable); }
 .tabs { padding: 0 16px; } .tabs button { font-size: 13.5px; padding: 13px 8px; }
 #content { padding: 26px 24px 40px; }
-.prose h2 { font-family: var(--serif); font-weight: 400; font-size: 31px; line-height: 1.14; letter-spacing: -.01em; margin-bottom: 6px; } .prose h2 .muted { font-family: var(--sans); font-size: 14px; letter-spacing: 0; }
-.prose h3 { font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.25; letter-spacing: 0; text-transform: none; color: var(--ink); margin: 32px 0 9px; }
+.prose h2 { font-weight: 600; font-size: 31px; line-height: 1.14; letter-spacing: -.01em; margin-bottom: 6px; } .prose h2 .muted { font-family: var(--sans); font-size: 14px; letter-spacing: 0; }
+.prose h3 { font-weight: 600; font-size: 20px; line-height: 1.25; letter-spacing: 0; text-transform: none; color: var(--ink); margin: 32px 0 9px; }
 .prose p, .prose li { font-size: 14.5px; line-height: 1.55; } .prose .lead { font-size: 15.5px; } .prose .muted { font-size: 13px; }
-#learnbody { background: var(--bg); } #learnbody h2 { font-size: clamp(33px, 4vw, 50px); margin-bottom: 14px; } #learnbody h3 { font-size: 25px; margin-top: 44px; } #learn > header > b { font-family: var(--serif); font-weight: 500; font-size: 22px; }
+#learnbody { background: var(--bg); } #learnbody h2 { font-size: clamp(33px, 4vw, 50px); margin-bottom: 14px; } #learnbody h3 { font-size: 25px; margin-top: 44px; } #learn > header > b { font-weight: 600; font-size: 22px; }
 .kpis { gap: 0; margin: 20px 0 0; border-top: 1px solid var(--line); }
-.kpi { border: 0; border-bottom: 1px solid var(--line); padding: 13px 12px 13px 0; } .kpi b { font-family: var(--serif); font-weight: 400; font-size: 31px; line-height: 1.15; } .kpi span { font-size: 13px; }
+.kpi { border: 0; border-bottom: 1px solid var(--line); padding: 13px 12px 13px 0; } .kpi b { font-weight: 600; font-size: 31px; line-height: 1.15; } .kpi span { font-size: 13px; }
 .kpi.alert { padding-left: 12px; }
 /* Ce que disent les sources : une ligne par information, une barre pour la part */
 .rk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 14px; align-items: baseline; width: 100%; text-align: left; border: 0; background: none; padding: 11px 8px 12px; margin: 0 -8px; width: calc(100% + 16px); cursor: pointer; font: inherit; color: inherit; border-radius: 3px; }
 .rk:hover { background: var(--line-2); } .rk.on { background: var(--accent-soft); }
-.rk .l { font-size: 15px; font-weight: 600; } .rk .v { font-family: var(--serif); font-size: 25px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.rk .bar { grid-column: 1 / -1; height: 7px; background: #e9e5db; margin: 6px 0 5px; } .rk .bar i { display: block; height: 100%; min-width: 3px; }
+.rk .l { font-size: 15px; font-weight: 600; } .rk .v { font-weight: 600; font-size: 25px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.rk .bar { grid-column: 1 / -1; height: 7px; background: #e6ebf5; margin: 6px 0 5px; } .rk .bar i { display: block; height: 100%; min-width: 3px; }
 .rk .d { grid-column: 1 / -1; font-size: 13px; color: var(--ink-3); }
 .rkn { font-size: 13px !important; color: var(--ink-3); margin: 3px 0 !important; } .rkn.ko { color: var(--warn-ink); }
 .legend .rkh { display: none; }
 /* Carte */
 .plan-clair { filter: grayscale(.55) contrast(.84) brightness(1.1); }
-.lens { padding: 6px 7px 6px 14px; font-size: 13px; box-shadow: 0 3px 14px rgba(16,48,43,.16); border-color: transparent; } .lens select { font-size: 15px; padding: 8px 10px; max-width: 360px; border-radius: 2px; background: var(--line-2); cursor: pointer; }
-.seg { border-color: transparent; box-shadow: 0 3px 14px rgba(16,48,43,.16); } .seg button { font-size: 13.5px; padding: 11px 14px; } .seg button.on { background: var(--eau); color: #fff; } .optrow .seg, .chips.seg { border-color: var(--line); } .optrow .seg button { padding: 7px 10px; font-size: 12.5px; }
+.lens { padding: 6px 7px 6px 14px; font-size: 13px; box-shadow: 0 3px 14px rgba(18,32,64,.16); border-color: transparent; } .lens select { font-size: 15px; padding: 8px 10px; max-width: 360px; border-radius: 2px; background: var(--line-2); cursor: pointer; }
+.seg { border-color: transparent; box-shadow: 0 3px 14px rgba(18,32,64,.16); } .seg button { font-size: 13.5px; padding: 11px 14px; } .seg button.on { background: var(--eau); color: #fff; } .optrow .seg, .chips.seg { border-color: var(--line); } .optrow .seg button { padding: 7px 10px; font-size: 12.5px; }
 .mapopts { top: 64px; }
-.legend { padding: 15px 17px; font-size: 13.5px; max-width: 330px; border-color: transparent; box-shadow: 0 3px 18px rgba(16,48,43,.18); }
-.legend h4 { font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.25; letter-spacing: 0; text-transform: none; color: var(--ink); margin-bottom: 9px; } .legend h4 + p { font-size: 12.5px; }
+.legend { padding: 15px 17px; font-size: 13.5px; max-width: 330px; border-color: transparent; box-shadow: 0 3px 18px rgba(18,32,64,.18); }
+.legend h4 { font-weight: 600; font-size: 17px; line-height: 1.25; letter-spacing: 0; text-transform: none; color: var(--ink); margin-bottom: 9px; } .legend h4 + p { font-size: 12.5px; }
 .legend .row { gap: 10px; margin: 5px 0; } .legend .row i:not(.line):not(.pt) { width: 20px; height: 14px; border-radius: 2px; } .legend button.min { font-size: 12.5px; text-decoration: underline; } .legend details.howto summary, .legend details.howto p { font-size: 12.5px; }
 .focusbar { top: 72px; left: 12px; transform: none; border-radius: 3px; background: var(--eau); padding: 9px 9px 9px 16px; font-size: 14px; } .focusbar button { border-radius: 2px; padding: 5px 10px; font-size: 13px; }
-.leaflet-popup-content-wrapper, .maplibregl-popup-content { border-radius: 3px; } .fiche h5 { font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.2; } .fiche .sec .sh b { font-size: 13.5px; letter-spacing: 0; text-transform: none; color: var(--ink); } .fiche .sec { border-top: 1px solid var(--line); padding-top: 9px; } .fiche li { font-size: 13px; }
+.leaflet-popup-content-wrapper, .maplibregl-popup-content { border-radius: 3px; } .fiche h5 { font-weight: 600; font-size: 20px; line-height: 1.2; } .fiche .sec .sh b { font-size: 13.5px; letter-spacing: 0; text-transform: none; color: var(--ink); } .fiche .sec { border-top: 1px solid var(--line); padding-top: 9px; } .fiche li { font-size: 13px; }
 .flow li { border-top-width: 1px; } .ti { border-radius: 3px !important; }
 @media (max-width: 1400px) { .focusbar { top: 122px; } }
 @media (max-width: 900px) {
   .lnav { gap: 16px; padding: 16px 20px; } .lnav a:not(.mark) { display: none; }
-  .hero { padding: 100px 20px 82px; } .hero::before { background: linear-gradient(0deg, rgba(8,28,25,.92), rgba(8,28,25,.35) 90%); }
+  .hero { padding: 100px 20px 82px; } .hero::before { background: linear-gradient(0deg, rgba(9,18,38,.92), rgba(9,18,38,.35) 90%); }
   .hero .cap { left: 20px; right: 20px; text-align: left; bottom: 18px; }
   .lform { flex-direction: column; } #lgo { padding: 16px; } .places { gap: 10px; } .place, .place:nth-child(4n+1), .place:nth-child(4n) { grid-column: 1 / -1; height: 230px; }
   .ltools, .lsplit { grid-template-columns: minmax(0, 1fr); }
   header.top { padding: 2px 16px 10px; } .focusbar { top: 104px; left: 8px; } .brand h1 { font-size: 22px; } .toolbar { padding: 0 8px; } .toolbar button { font-size: 14px; min-height: 46px; padding: 12px 4px 10px; } #content { padding: 20px 16px 36px; }
   .lens { padding: 4px; font-size: 0; } .lens select { max-width: 44vw; font-size: 14px; } .legend { max-width: 78vw; } .seg button { padding: 9px 10px; } .prose h2 { font-size: 27px; }
 }
+/* ===== Page carte : barre pleine largeur, panneau clair, carte dégagée ===== */
+.lg-h { fill: var(--accent); } .lg-e { fill: #58a6f5; } #landing .lnav .lg-h { fill: #fff; } #landing .lnav .lg-e { fill: #8cc4ff; }
+.lnav .mark { display: flex; align-items: center; gap: 10px; font-size: 24px; letter-spacing: -.02em; }
+#landing h1, #landing h2 { letter-spacing: -.03em; } .hero h1 { font-size: clamp(40px, 5.6vw, 84px); line-height: 1.04; }
+.ph { position: absolute !important; inset: 0; overflow: hidden; background: linear-gradient(120deg, #1d3340, #29485a 40%, #a89b7c 52%, #47553f 62%, #3a4a37); } .ph svg { width: 100%; height: 100%; display: block; }
+.hero::before { z-index: 1; } .hero > *:not(.ph):not(.cap) { z-index: 2; } .hero .cap { z-index: 2; } .hero .lform { z-index: 4; }
+.lform { border-radius: 14px; box-shadow: 0 14px 44px rgba(9,18,38,.35); padding: 6px; } #lgo { border-radius: 10px; } .lnav button { border-radius: 10px; } #lsearch .searchrow input:focus { outline: 0; } .lform:focus-within { outline: 3px solid #8cc4ff; } #lsearch #suggest { top: calc(100% + 12px); border-radius: 12px; }
+.place { border-radius: 16px; } .place b, .ltool b { letter-spacing: -.02em; } .ltool b { font-size: 26px; } .lfoot { background: #fff; border-top: 1px solid var(--line); }
+.btn, .toolcard, .ex, .card, .tool, details, .note, .here, .live, #learnnav button { border-radius: 10px; }
+.btn { font-weight: 600; } .btn.primary { background: var(--accent); }
+.searchrow input { border-radius: 10px; background: var(--line-2); border-color: transparent; } #suggest { border-radius: 12px; top: calc(100% + 6px); }
+.brand { align-items: center; } .brand h1 { font-weight: 700; font-size: 21px; letter-spacing: -.02em; } .brand h1 a { display: flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; }
+.tabs { background: var(--panel); } .tabs button.on { color: var(--accent); }
+#content { background: var(--bg); } .prose h2 { font-weight: 700; font-size: 27px; letter-spacing: -.02em; } .prose h2 .muted { font-weight: 400; } .prose h3 { font-weight: 650; font-size: 17px; letter-spacing: -.01em; }
+.sum { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 16px 0 14px; }
+.sumhead { display: flex; align-items: center; gap: 14px; } .sumhead b { font-size: 42px; line-height: 1; font-weight: 700; letter-spacing: -.03em; } .sumhead span { font-size: 14.5px; line-height: 1.35; color: var(--ink-2); max-width: 17em; }
+.sumbar { display: flex; gap: 2px; height: 12px; border-radius: 6px; overflow: hidden; margin: 16px 0 14px; } .sumbar i { min-width: 3px; }
+.sumfoot { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; color: var(--ink-3); } .sumfoot b { color: var(--ink); }
+.hint { font-size: 13.5px !important; color: var(--ink-3); margin: 0 0 10px; }
+.note.ko { background: var(--warn-bg); color: var(--warn-ink); border-color: #f3dca6; margin: 0 0 14px; }
+.fam { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 10px; margin: 0 0 12px; } .fam h3 { margin: 0 0 4px !important; }
+.rk { border-radius: 10px; } .rk .l { font-size: 14.5px; font-weight: 500; } .rk .v { font-size: 20px; font-weight: 700; letter-spacing: -.01em; } .rk .bar { height: 8px; border-radius: 4px; overflow: hidden; } .rk .bar i { border-radius: 4px; }
+.fam.none { background: none; padding: 14px 18px; } .fam.none h3 { font-size: 14.5px; color: var(--ink-2); } .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0 0; } .tags span { font-size: 13px; background: var(--panel); border: 1px solid var(--line); color: var(--ink-2); border-radius: 8px; padding: 4px 9px; }
+.lens, .seg, .legend, .mapopts, .focusbar, .leaflet-popup-content-wrapper, .maplibregl-popup-content { border-radius: 12px; } .lens select { border-radius: 8px; background: none; font-weight: 600; } .seg button.on { background: var(--accent); } .focusbar button { border-radius: 8px; }
+.legend h4 { font-weight: 650; font-size: 15.5px; } .legend .row i:not(.line):not(.pt) { width: 18px; height: 18px; border-radius: 5px; }
+.plan-clair { filter: grayscale(.7) contrast(.78) brightness(1.12); }
+#learn > header > b { font-weight: 700; }
+@media (min-width: 901px) {
+  #app { grid-template: 68px auto auto minmax(0, 1fr) auto / 450px minmax(0, 1fr) auto; }
+  #side { display: contents; } .sheetbar { display: none; }
+  header.top { grid-area: 1 / 1 / 2 / 3; flex-direction: row; align-items: center; gap: 16px; padding: 0 20px; background: var(--panel); border-bottom: 1px solid var(--line); z-index: 5; min-width: 0; }
+  .brand { flex: none; margin-right: 10px; } .searchrow { flex: 1 1 200px; max-width: 420px; min-width: 150px; } .actions { flex: none; flex-wrap: nowrap; margin: 0; }
+  .toolbar { grid-area: 1 / 3 / 2 / 4; align-items: center; background: var(--panel); border-bottom: 1px solid var(--line); padding: 0 20px 0 0; gap: 4px; z-index: 5; }
+  .toolbar button, .toolbar button.on { border: 0; border-radius: 10px; color: var(--ink-2); padding: 10px 13px; font-size: 14.5px; font-weight: 600; white-space: nowrap; } .toolbar button:hover { color: var(--ink); background: var(--line-2); } .toolbar button.on { background: var(--accent-soft); color: var(--accent); }
+  .sbar { grid-area: 2 / 1; padding: 11px 20px 9px; background: var(--panel); font-size: 13px; } .sbar .status { margin: 0; } .sbar #zonehint { font-size: 13px; }
+  .tabs { grid-area: 3 / 1; border-bottom: 1px solid var(--line); padding: 0 12px; } .tabs button { padding: 11px 7px 12px; font-size: 13.5px; }
+  #content { grid-area: 4 / 1; min-height: 0; overflow-y: auto; padding: 22px 20px 36px; } .credit { grid-area: 5 / 1; background: var(--panel); }
+  .sbar, .tabs, #content, .credit { border-right: 1px solid var(--line); }
+  #mapwrap { grid-area: 2 / 2 / 6 / 4; }
+}
+@media (min-width: 901px) and (max-width: 1240px) { #app { grid-template-columns: 400px minmax(0, 1fr) auto; } .tabs { padding: 0 8px; } .tabs button { padding: 11px 5px 12px; font-size: 12.5px; } header.top { gap: 8px; padding: 0 12px; } .brand { margin-right: 0; } .actions .btn { padding: 8px 10px; font-size: 13px; } .toolbar button, .toolbar button.on { padding: 9px 8px; font-size: 13px; } .toolbar { padding-right: 10px; } }
+@media (max-width: 900px) {
+  .sbar { padding: 0 16px 10px; font-size: 13px; } .toolbar { background: var(--panel); border-top: 1px solid var(--line); gap: 4px; padding: 6px 12px 0; }
+  .toolbar button, .toolbar button.on { flex: 1; border: 0; border-radius: 10px; color: var(--ink-2); min-height: 42px; padding: 9px 4px; } .toolbar button:hover { color: var(--ink); } .toolbar button.on { background: var(--accent-soft); color: var(--accent); }
+  .lform { flex-direction: column; } .sumhead b { font-size: 36px; } .hero h1 { font-size: 40px; } .place { border-radius: 14px; }
+}
 </style>
 </head>
 <body>
 <div id="landing" hidden>
-  <nav class="lnav" aria-label="Accueil"><a class="mark" href="#" data-close-landing>RésiTerre</a><a href="#" data-learn="comprendre">Comprendre les risques</a><a href="#" data-learn="anticipation">Anticiper une crise</a><a href="#" data-learn="methode">Méthode</a><button data-close-landing id="lopen">Ouvrir la carte</button></nav>
-  <header class="hero" id="hero">
+  <nav class="lnav" aria-label="Accueil"><a class="mark" href="#" data-close-landing><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path class="lg-h" d="M16 2.500 29 13V18.500C24.700 15.500 20.300 15.500 16 18.500S7.300 21.500 3 18.500V13Z"/><path class="lg-e" d="M3 22.500C7.300 25.500 11.700 25.500 16 22.500S24.700 19.500 29 22.500V27A2.500 2.500 0 0 1 26.500 29.500H5.500A2.500 2.500 0 0 1 3 27Z"/></svg>RésiTerre</a><a href="#" data-learn="comprendre">Comprendre les risques</a><a href="#" data-learn="anticipation">Anticiper une crise</a><a href="#" data-learn="methode">Méthode</a><button data-close-landing id="lopen">Ouvrir la carte</button></nav>
+  <header class="hero" id="hero"><div class="ph" id="herophoto"></div>
     <h1>À quels risques ce quartier est-il exposé ?</h1>
     <p>Cherchez une adresse ou une commune. RésiTerre croise les données officielles sur les risques majeurs, bâtiment par bâtiment.</p>
     <div class="lform"><div id="lsearch"></div><button id="lgo">Analyser</button></div>
@@ -429,11 +476,31 @@ header.top { padding: 18px 24px 14px; gap: 11px; border-bottom: 0; }
   <section class="lsec lsplit"><h2>Ce que l'outil dit, et ce qu'il ne dit pas</h2><div><p>RésiTerre décrit surtout l'exposition : ce qui se trouve là où un aléa peut survenir. Il ne calcule ni un niveau de risque, ni les dommages attendus.</p><p>Chaque information garde les termes et le lien de sa source, et l'outil signale quand une donnée manque ou quand un service n'a pas répondu.</p><p><a href="#" data-learn="methode">Lire la méthode et ses limites</a></p></div></section>
   <footer class="lfoot"><div><b>Mahel Chéour</b>Géographe des risques et SIG. Conception et développement de RésiTerre.</div><div><span class="mail">mahelchr@gmail.com</span></div></footer>
 </div>
+<script>
+// Photographies aériennes composées avec les tuiles de l'IGN : d'abord une version légère, puis la version fine par-dessus
+window.PHOTO = function (el, cx, cy, w, h, px) {
+  const O = 20037508.342789244, fine = Math.max(10, Math.min(18, Math.round(Math.log2(2 * O / 256 / (w / px))))), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice'); svg.setAttribute('aria-hidden', 'true'); el.append(svg);
+  const layer = (z) => {
+    const t = 2 * O / 2 ** z, x0 = cx - w / 2, y1 = cy + h / 2, g = document.createElementNS(svg.namespaceURI, 'g'), all = [];
+    for (let c = Math.floor((x0 + O) / t); c <= Math.floor((x0 + w + O) / t); c++) for (let r = Math.floor((O - y1) / t); r <= Math.floor((O - y1 + h) / t); r++) {
+      const im = document.createElementNS(svg.namespaceURI, 'image');
+      all.push(new Promise((ok) => { im.onload = im.onerror = ok; }));
+      for (const [k, v] of Object.entries({ x: c * t - O - x0, y: y1 - (O - r * t), width: t * 1.004, height: t * 1.004, preserveAspectRatio: 'none', href: `https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/jpeg&TILEMATRIX=${z}&TILEROW=${r}&TILECOL=${c}` })) im.setAttribute(k, v);
+      g.append(im);
+    }
+    svg.append(g); return Promise.all(all);
+  };
+  layer(fine - 2).then(() => layer(fine));
+};
+if (!/^#\d/.test(location.hash)) document.getElementById('landing').hidden = false;
+if (!/^#\d/.test(location.hash)) PHOTO(document.getElementById('herophoto'), -136400, 5554675, 12000, 6750, innerWidth > 900 ? 1700 : 1000);
+</script>
 <div id="app">
   <aside id="side">
     <button class="sheetbar" id="sheetbar" aria-label="Agrandir ou réduire le panneau"><i></i></button>
     <header class="top">
-      <div class="brand"><h1><a href="#" id="home" title="Revenir à l'accueil"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f5b4f"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 14C10 7 17 6 26 10"/><path d="M6 20C11 12 18 12 26 16"/><path d="M6 26C12 18 19 18 26 22" stroke="#8fd6c4"/></g></svg>RésiTerre</a></h1><span>Diagnostic d'exposition aux risques majeurs<br>par <a href="#" id="about-link">Mahel Chéour</a></span></div>
+      <div class="brand"><h1><a href="#" id="home" title="Revenir à l'accueil"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path class="lg-h" d="M16 2.500 29 13V18.500C24.700 15.500 20.300 15.500 16 18.500S7.300 21.500 3 18.500V13Z"/><path class="lg-e" d="M3 22.500C7.300 25.500 11.700 25.500 16 22.500S24.700 19.500 29 22.500V27A2.500 2.500 0 0 1 26.500 29.500H5.500A2.500 2.500 0 0 1 3 27Z"/></svg>RésiTerre</a></h1></div>
       <div class="searchrow">
         <input id="q" type="search" placeholder="Commune ou adresse, par exemple Arles" autocomplete="off" aria-label="Rechercher une commune ou une adresse">
         <ul id="suggest" hidden role="listbox"></ul>
@@ -441,17 +508,15 @@ header.top { padding: 18px 24px 14px; gap: 11px; border-bottom: 0; }
       <div class="actions">
         <button class="btn primary" id="run">Analyser cette zone</button>
         <button class="btn" id="report" disabled title="Disponible après l'analyse d'une zone">Créer le rapport</button>
-        <span class="muted" id="zonehint"></span>
       </div>
-      <div class="progress" id="progress" hidden><i></i></div>
-      <div class="status" id="status" aria-live="polite"></div>
     </header>
+    <div class="sbar" id="sbar"><div class="progress" id="progress" hidden><i></i></div><div class="status" id="status" aria-live="polite"></div><span class="muted" id="zonehint"></span></div>
     <nav class="toolbar" id="toolbar" hidden aria-label="Outils">
       <button data-tool="diag">Diagnostic</button><button data-tool="inond">Inondation</button><button data-tool="feu">Feu de forêt</button>
     </nav>
     <nav class="tabs" id="tabs" role="tablist" hidden></nav>
     <div id="content" class="prose"></div>
-    <footer class="credit">Conçu et développé par <b>Mahel Chéour</b>, géographe des risques et SIG · <span class="mail">mahelchr@gmail.com</span></footer>
+    <footer class="credit">Conçu et développé par <a href="#" id="about-link">Mahel Chéour</a>, géographe des risques et SIG · <span class="mail">mahelchr@gmail.com</span></footer>
   </aside>
   <section id="learn" hidden aria-label="Espace Apprendre">
     <header><b>Apprendre</b><nav id="learnnav"><button data-l="comprendre">Comprendre les risques</button><button data-l="anticipation">Anticiper une crise</button><button data-l="methode">Méthode et limites</button></nav><button class="btn sm" id="learnx">Revenir à l'outil</button></header>
@@ -1540,7 +1605,7 @@ const LENSES = [
   { id: 'count', lbl: 'Cumul des informations relevées', src: COUNTED.flatMap((x) => x.src),
     note: `Combien des ${COUNTED.length} informations croisées concernent chaque bâtiment : plans de prévention naturels ou miniers (PM1), plans technologiques (PM3), surface inondable d'un TRI, zone inondée Vigicrues, argiles, cavités, mouvements de terrain, débroussaillement, SIS, sites BASOL, canalisation, installation nucléaire.`,
     read: 'Le cumul repère les bâtiments où plusieurs documents se superposent, et donc où la lecture de la fiche s\'impose. Il ne hiérarchise pas les dangers : une seule information, comme une zone d\'interdiction stricte d\'un PPR inondation, peut peser davantage que trois constats plus modestes réunis.',
-    classes: () => [0, 1, 2, 3, 4, 5].map((k, j) => ({ k, lbl: k === 0 ? 'Aucune information' : k === 5 ? 'Cinq ou plus' : k === 1 ? 'Une information' : `${['', '', 'Deux', 'Trois', 'Quatre'][k]} informations`, col: ['#d9d6cc', '#f3cf8e', '#e8a254', '#cf6f35', '#9c3d24', '#5a1a1c'][j] })),
+    classes: () => [0, 1, 2, 3, 4, 5].map((k, j) => ({ k, lbl: k === 0 ? 'Aucune information' : k === 5 ? 'Cinq ou plus' : k === 1 ? 'Une information' : `${['', '', 'Deux', 'Trois', 'Quatre'][k]} informations`, col: ['#d3d9e4', '#fcd980', '#f9a65a', '#ea6469', '#b1337f', '#5a1b73'][j] })),
     of: (b) => Math.min(5, b.n) },
   { id: 'acces', lbl: 'Accès en cas d\'inondation (scénario choisi)', src: ['route'],
     note: 'Situation de chaque bâtiment pour le scénario choisi dans l\'outil Inondation : dans l\'eau, hors d\'eau mais desservi par une voie inondée, ou hors d\'eau dans un secteur isolé, dont toutes les routes vers l\'extérieur sont inondées.',
@@ -2122,7 +2187,7 @@ const VL = {
   inb: L.layerGroup(),
   points: L.layerGroup(),
   icpe: L.layerGroup(),
-  zone: L.rectangle([[0, 0], [0, 0]], { color: '#0f5b4f', weight: 1.5, fill: false, dashArray: '6 4', interactive: false }),
+  zone: L.rectangle([[0, 0], [0, 0]], { color: '#2446d8', weight: 1.5, fill: false, dashArray: '6 4', interactive: false }),
   net: gj({ interactive: false, style: (f) => ({ color: f.properties.col, weight: f.properties.b ? 6 : 4, opacity: 0.9, lineCap: 'round' }) }),
   path: gj({ interactive: false, style: () => ({ color: '#1b7f3b', weight: 5, dashArray: '2 8', lineCap: 'round' }) }),
 };
@@ -2671,7 +2736,7 @@ async function drawLegend(ctx, x0, y0, w) {
       if (n.nodeType !== 1) continue;
       const tag = n.tagName;
       if (tag === 'H4') { y += y > y0 ? 4 : 0; text(n.textContent, '600 14px Georgia, serif', '#17211e', 18); y += 3; }
-      else if (tag === 'SUMMARY') text(n.textContent, '600 11.5px sans-serif', '#0f5b4f', 16);
+      else if (tag === 'SUMMARY') text(n.textContent, '600 11.5px sans-serif', '#2446d8', 16);
       else if (tag === 'P') { text(n.textContent, '11.5px sans-serif', n.classList.contains('muted') ? '#66726b' : '#435049', 15); y += 4; }
       else if (tag === 'B') text(n.textContent, '600 12px sans-serif', '#18211f', 16);
       else if (tag === 'IMG') {
@@ -2947,7 +3012,6 @@ let PLUS = 'couches';
 function tabPlus() {
   return `<div class="seg chips" role="group"><button data-plus="couches" class="${PLUS === 'couches' ? 'on' : ''}">Couches de la carte</button><button data-plus="sources" class="${PLUS === 'sources' ? 'on' : ''}">Sources et téléchargements</button></div>${PLUS === 'couches' ? tabCouches() : tabSources()}`;
 }
-const WMSR = (x, y, w, h, pw) => `https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=${x - w / 2},${y - h / 2},${x + w / 2},${y + h / 2}&WIDTH=${pw}&HEIGHT=${Math.round(pw * h / w)}&FORMAT=image/jpeg`;
 const EXAMPLES = [
   { p: [-127739, 5564805, 3000], n: 'La Teste-de-Buch', d: 'submersion, feu de forêt', c: [44.6386, -1.1475], z: 16 },
   { p: [514700, 5415800, 2400], n: 'Arles', d: 'crues du Rhône', c: [43.6766, 4.6278], z: 16 },
@@ -2963,12 +3027,13 @@ const TOOL_ICO = {
   feu: ico('<path d="M12 3C13 7 18 9 18 14.500A6 6 0 0 1 6 14.500C6 12 7.500 10.500 8.500 9 9 11 10 11.500 10.800 11.500 11.500 9 10.500 6 12 3Z"/>'),
 };
 // Accueil : la recherche est le même champ que dans le panneau, déplacé d'un endroit à l'autre
-const HERO_IMG = WMSR(-136400, 5554675, 12000, 6750, 1920);
 function openLanding() {
   const L0 = $('#landing');
   if (!$('#places').childElementCount) {
-    $('#hero').style.backgroundImage = `url("${HERO_IMG}")`;
-    $('#places').innerHTML = EXAMPLES.map((e, i) => `<button class="place" data-place="${i}"><img src="${WMSR(e.p[0], e.p[1], e.p[2], e.p[2] * 0.6, 1000)}" alt="" loading="lazy"><span><b>${esc(e.n)}</b>${esc(e.d.charAt(0).toUpperCase() + e.d.slice(1))}</span></button>`).join('');
+    if (!$('#herophoto').childElementCount) PHOTO($('#herophoto'), -136400, 5554675, 12000, 6750, innerWidth > 900 ? 1700 : 1000);
+    $('#places').innerHTML = EXAMPLES.map((e, i) => `<button class="place" data-place="${i}"><i class="ph"></i><span><b>${esc(e.n)}</b>${esc(e.d.charAt(0).toUpperCase() + e.d.slice(1))}</span></button>`).join('');
+    const io = new IntersectionObserver((en) => en.forEach((x) => { if (!x.isIntersecting) return; io.unobserve(x.target); const p = EXAMPLES[+x.target.dataset.place].p; PHOTO(x.target.querySelector('.ph'), p[0], p[1], p[2], p[2] * 0.6, 900); }), { root: L0, rootMargin: '700px' });
+    document.querySelectorAll('#places .place').forEach((b) => io.observe(b));
     $('#ltools').innerHTML = Object.entries(TOOLS).map(([k, t]) => `<button class="ltool" data-ltool="${k}">${TOOL_ICO[k]}<b>${esc(t.lbl)}</b><em>${nb(esc(t.q))}</em><span>${esc(t.short)}</span></button>`).join('');
     $('#places').addEventListener('click', (ev) => { const b = ev.target.closest('[data-place]'); if (!b) return; const e = EXAMPLES[+b.dataset.place]; closeLanding(); setDim('2d'); map.setView(e.c, e.z); $('#q').value = e.n; setTimeout(analyse, 50); });
     $('#ltools').addEventListener('click', (ev) => { const b = ev.target.closest('[data-ltool]'); if (!b) return; closeLanding(); setTool(b.dataset.ltool); });
@@ -3041,17 +3106,19 @@ const IND_LENS = { pm1: 'reg', zreg1: 'reg', pm3: 'reg3', zreg3: 'reg3', zregx: 
 const IND_COL = { pm1: '#c98316', pm3: '#7a3fa0', tri: '#2171b5', zich: '#2f78bf', arg: '#d7702f', cav: '#6b4423', mvt: '#8a3b2a', old: '#c2452d', sis: '#8e3fa8', basol: '#c2452d', canal: '#c44e8a', ppi: '#b8860b' };
 function essentials(B) {
   const fams = []; for (const x of IND) { if (x.fam) fams.push({ t: x.fam, xs: [] }); if (!x.sub) fams[fams.length - 1].xs.push(x); }
-  return fams.map((f) => {
-    const pos = [], zero = [], na = [], ko = [];
+  const zero = [], na = [], ko = [];
+  const cards = fams.map((f) => {
+    const pos = [];
     for (const x of f.xs) {
       if (x.src.every((k) => S.err[k])) { ko.push(x); continue; }
       const bs = B.filter(x.test);
       if (bs.length) pos.push([x, bs]); else (x.na && x.na() ? na : zero).push(x);
     }
-    const names = (l) => l.map((x) => esc(SHORT[x.id])).join(', ');
-    return `<h3>${esc(f.t)}</h3>${pos.map(([x, bs]) => { const p = bs.length / B.length * 100, et = S.E.filter((e) => e.bids.some((i) => x.test(S.B[i]))).length; return `<button class="rk" data-ind="${x.id}"><span class="l">${esc(x.lbl)}</span><span class="v">${fmt(bs.length)}</span><span class="bar"><i style="width:${p.toFixed(1)}%;background:${IND_COL[x.id]}"></i></span><span class="d">${p < 1 ? 'Moins de 1' : fmt(p)} % des bâtiments, ${plural(bs.reduce((s, b) => s + b.log, 0), 'logement')}${et ? ', ' + plural(et, 'établissement') : ''}</span></button>`; }).join('')}
-      ${zero.length ? `<p class="rkn">Rien de relevé : ${names(zero)}</p>` : ''}${na.length ? `<p class="rkn">Pas de carte publiée ici : ${names(na)}</p>` : ''}${ko.length ? `<p class="rkn ko">Source sans réponse, relancez l'analyse : ${names(ko)}</p>` : ''}`;
+    return pos.length ? `<section class="fam"><h3>${esc(f.t)}</h3>${pos.map(([x, bs]) => { const p = bs.length / B.length * 100, et = S.E.filter((e) => e.bids.some((i) => x.test(S.B[i]))).length; return `<button class="rk" data-ind="${x.id}"><span class="l">${esc(x.lbl)}</span><span class="v">${fmt(bs.length)}</span><span class="bar"><i style="width:${p.toFixed(1)}%;background:${IND_COL[x.id]}"></i></span><span class="d">${p < 1 ? 'Moins de 1' : fmt(p)} % des bâtiments, ${plural(bs.reduce((s, b) => s + b.log, 0), 'logement')}${et ? ', ' + plural(et, 'établissement') : ''}</span></button>`; }).join('')}</section>` : '';
   }).join('');
+  const tags = (l) => `<div class="tags">${l.map((x) => `<span>${esc(SHORT[x.id].charAt(0).toUpperCase() + SHORT[x.id].slice(1))}</span>`).join('')}</div>`;
+  return `${ko.length ? `<div class="note ko"><b>Source sans réponse</b> : ces informations manquent, relancez l'analyse.${tags(ko)}</div>` : ''}<p class="hint">Cliquez sur une ligne pour voir ses bâtiments sur la carte.</p>${cards}
+    ${zero.length ? `<section class="fam none"><h3>Vérifié, rien de relevé ici</h3>${tags(zero)}</section>` : ''}${na.length ? `<section class="fam none"><h3>Pas de carte publiée ici</h3><p class="rkn">L'aléa peut exister sans être cartographié par cette source.</p>${tags(na)}</section>` : ''}`;
 }
 function synthBody() {
   const B = S.B, D = S.data, g = D.gaspar;
@@ -3081,7 +3148,9 @@ function synthBody() {
   const popZone = withPop ? Math.round(D.insee.filter((f) => { const c = centroid(f.geometry); return c && inBox(c, S.bb); }).reduce((s, f) => s + (+f.properties.ind || 0), 0)) : null;
   return `<h2>${S.com ? esc(S.com.nom) : 'Zone analysée'}${S.comms.length > 1 ? ` <span class="muted">et ${S.comms.filter((c) => c.code !== (S.com || {}).code).map((c) => esc(c.nom)).join(', ')}</span>` : ''}</h2>
     <p class="muted">${fmt(km2Of(S.bb), 1)} km² · analyse du ${S.when.toLocaleDateString('fr-FR')} à ${S.when.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</p>
-    <div class="kpis"><div class="kpi"><b>${fmt(B.length)}</b><span>bâtiments croisés</span></div><div class="kpi"><b>${fmt(B.reduce((s, b) => s + b.log, 0))}</b><span>logements (BD TOPO)</span></div>${popZone != null ? `<div class="kpi"><b>${fmt(popZone)}</b><span>habitants (carreaux INSEE)</span></div>` : ''}<div class="kpi"><b>${fmt(anyInfo.length)}</b><span>bâtiments avec au moins une information</span></div></div>
+    <div class="sum"><div class="sumhead"><b>${fmt(anyInfo.length)}</b><span>bâtiments sur ${fmt(B.length)} sont concernés par au moins une information</span></div>
+      <div class="sumbar" aria-hidden="true">${LENS.count.classes().map((c) => [c, B.filter((b) => LENS.count.of(b) === c.k).length]).filter(([, n]) => n).reverse().map(([c, n]) => `<i style="flex:${n};background:${c.col}" title="${esc(c.lbl)} : ${fmt(n)}"></i>`).join('')}</div>
+      <div class="sumfoot"><span><b>${fmt(B.reduce((s, b) => s + b.log, 0))}</b> logements</span>${popZone != null ? `<span title="Carreaux INSEE de 200 m de la zone"><b>${fmt(popZone)}</b> habitants</span>` : ''}<span><b>${fmt(S.E.length)}</b> établissement${S.E.length > 1 ? 's' : ''}</span></div></div>
     ${essentials(B)}
     <details class="full"><summary>Tableau complet<small>types d'inondation, logements, habitants, établissements</small></summary>    <div class="tblwrap"><table><tr><th>Information</th><th class="n">Bâtiments</th><th class="n">Logements</th>${withPop ? '<th class="n" title="Habitants des carreaux INSEE de 200 m contenant au moins un de ces bâtiments">Hab.*</th>' : ''}<th class="n">Établ.</th></tr>${IND.filter((x) => !x.hide || !x.hide()).map((x) => (x.fam ? `<tr class="fam"><th colspan="${withPop ? 5 : 4}">${esc(x.fam)}</th></tr>` : '') + row(x)).join('')}</table></div>
     <p class="muted" style="margin-top:6px">Un clic sur une ligne met ses bâtiments en évidence sur la carte. Établ. désigne les établissements d'enseignement et de santé, les campings et les services de gestion de crise (secours, police, gendarmerie, mairie, préfecture).${withPop ? ' * Habitants des carreaux INSEE de 200 m qui contiennent au moins un bâtiment concerné, chaque carreau étant compté une fois : un ordre de grandeur, voisins compris.' : ''}</p></details>
@@ -3828,7 +3897,7 @@ const MOBILE = window.matchMedia('(max-width: 900px)');
 let SHEET = 'half';
 function sheetPx(st = SHEET) {
   const vh = window.innerHeight;
-  if (st === 'peek') { const h = $('header.top'); return Math.min(vh * 0.45, (h ? h.offsetHeight : 150) + 30 + ($('#toolbar').hidden ? 0 : 48)); }
+  if (st === 'peek') { const h = $('header.top'); return Math.min(vh * 0.45, (h ? h.offsetHeight : 150) + $('#sbar').offsetHeight + 30 + ($('#toolbar').hidden ? 0 : 48)); }
   if (st === 'full') return vh - 60;
   return Math.round(vh * 0.5);
 }
@@ -3863,17 +3932,17 @@ const sheetAtLeast = (st) => { const o = ['peek', 'half', 'full']; if (o.indexOf
 })();
 
 /* ---------- Rapports (document imprimable, avec les liens vers chaque source) ---------- */
-const REPORT_CSS = `body{font-family:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#18211f;max-width:860px;margin:0 auto;padding:28px 24px 60px;font-size:13.5px;line-height:1.5;background:#fff}
-h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.2}h1{font-size:34px;font-weight:400;margin:14px 0 6px}h2{font-size:23px;margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid #10302b}h3{font-size:17px;margin:20px 0 6px}
-a{color:#0f5b4f}table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}th{text-align:left;font-weight:600;color:#5d6963;border-bottom:1px solid #cfd6d2;padding:5px 4px}td{border-bottom:1px solid #e6eae7;padding:5px 4px;vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+const REPORT_CSS = `body{font-family:Figtree,system-ui,-apple-system,'Segoe UI',sans-serif;color:#18211f;max-width:860px;margin:0 auto;padding:28px 24px 60px;font-size:13.5px;line-height:1.5;background:#fff}
+h1,h2,h3{font-weight:600;letter-spacing:-.01em;line-height:1.2}h1{font-size:32px;margin:14px 0 6px}h2{font-size:23px;margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid #0e1b33}h3{font-size:17px;margin:20px 0 6px}
+a{color:#2446d8}table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}th{text-align:left;font-weight:600;color:#5d6963;border-bottom:1px solid #cfd6d2;padding:5px 4px}td{border-bottom:1px solid #e6eae7;padding:5px 4px;vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .muted{color:#5d6963;font-size:12px}.note{background:#eef1ee;border-radius:8px;padding:9px 12px;margin:10px 0;font-size:12.5px}.warn{background:#fbf0dc;color:#6d4810}
-.bar{display:flex;gap:8px;margin:14px 0 4px}.bar button{font:inherit;padding:7px 12px;border-radius:8px;border:1px solid #0f5b4f;background:#0f5b4f;color:#fff;cursor:pointer}.bar button+button{background:#fff;color:#0f5b4f}
+.bar{display:flex;gap:8px;margin:14px 0 4px}.bar button{font:inherit;padding:7px 12px;border-radius:8px;border:1px solid #2446d8;background:#2446d8;color:#fff;cursor:pointer}.bar button+button{background:#fff;color:#2446d8}
 ul{padding-left:20px}li{margin:2px 0}.cols{columns:2;column-gap:28px}.foot{margin-top:36px;padding-top:10px;border-top:1px solid #cfd6d2;color:#5d6963;font-size:12px}
 section.crise{break-before:page}section.crise:first-of-type{break-before:auto}
 @media print{.bar{display:none}body{padding:0;font-size:11.5px}h2{break-after:avoid}tr,li{break-inside:avoid}a{text-decoration:none}}
 @media(max-width:600px){.cols{columns:1}}`;
 function reportShell(title, body, file) {
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="author" content="Mahel Chéour"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Spectral:wght@400;500&display=swap"><style>${REPORT_CSS}</style></head><body>
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="author" content="Mahel Chéour"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap"><style>${REPORT_CSS}</style></head><body>
   <div class="bar"><button onclick="window.print()">Imprimer ou enregistrer en PDF</button><button onclick="(function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+document.documentElement.outerHTML],{type:'text/html'}));a.download='${esc(file)}.html';document.body.appendChild(a);a.click();a.remove();})()">Télécharger</button></div>
   ${body}
   <div class="foot">Rapport produit avec RésiTerre, outil de diagnostic d'exposition aux risques majeurs conçu et développé par Mahel Chéour (mahelchr@gmail.com). Données publiques interrogées le ${S.when ? S.when.toLocaleDateString('fr-FR') : today()} ; chaque information renvoie à sa source. Ce document ne remplace pas l'état des risques réglementaire ni le règlement des plans de prévention.</div></body></html>`;
@@ -4063,14 +4132,14 @@ function exportCSV() {
 function exportGeo() { save(`resiterre_${slug()}.geojson`, JSON.stringify({ type: 'FeatureCollection', name: 'RésiTerre par Mahel Chéour', features: S.B.map((b) => ({ type: 'Feature', geometry: stripZ(b.geom), properties: rowOf(b) })) }), 'application/geo+json'); }
 
 /* ---------- Recherche de lieu ---------- */
-let st, sugg = [], sel = -1;
+let st, sugg = [], suggQ = '', sel = -1;
 function pickPlace(f) {
   const [lo, la] = f.geometry.coordinates, z = f.properties.type === 'municipality' ? 15 : 17;
   $('#suggest').hidden = true; $('#q').value = f.properties.label;
-  const fromLanding = !$('#landing').hidden; closeLanding();
-  setDim('2d'); map.setView([la, lo], z); setSheet('peek'); $('#q').blur();
-  if (fromLanding) { setTimeout(analyse, 50); return; }
-  status('Lieu trouvé. Ajustez le cadrage si besoin, puis lancez Analyser cette zone.');
+  clearTimeout(st); sugg = []; suggQ = '';
+  closeLanding(); closeLearn();
+  setDim('2d'); map.setView([la, lo], z, { animate: false }); setSheet('peek'); $('#q').blur();
+  setTimeout(analyse, 50);
 }
 function drawSuggest() {
   $('#suggest').innerHTML = sugg.map((f, i) => `<li data-i="${i}" role="option" class="${i === sel ? 'on' : ''}">${esc(f.properties.label)}<small>${f.properties.type === 'municipality' ? 'commune' : 'adresse'}</small></li>`).join('');
@@ -4082,27 +4151,33 @@ $('#q').addEventListener('input', () => {
   const q = $('#q').value.trim();
   if (q.length < 3) { sugg = []; drawSuggest(); return; }
   st = setTimeout(async () => {
-    try { sugg = ((await getJSON(`https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(q)}&limit=6`, null, 15000)) || {}).features || []; sel = -1; drawSuggest(); }
+    try {
+      const l = ((await getJSON(`https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(q)}&limit=6`, null, 15000)) || {}).features || [];
+      if ($('#q').value.trim() !== q || document.activeElement !== $('#q')) return; // la saisie a changé, ou la recherche est déjà lancée
+      sugg = l; suggQ = q; sel = -1; drawSuggest();
+    }
     catch (e) { status('Recherche de lieu indisponible : ' + e.message); }
   }, 250);
 });
 $('#q').addEventListener('keydown', (e) => {
   if (e.key === 'ArrowDown' && sugg.length) { sel = (sel + 1) % sugg.length; drawSuggest(); e.preventDefault(); }
   else if (e.key === 'ArrowUp' && sugg.length) { sel = (sel - 1 + sugg.length) % sugg.length; drawSuggest(); e.preventDefault(); }
-  else if (e.key === 'Enter' && sugg.length) { pickPlace(sugg[Math.max(0, sel)]); e.preventDefault(); }
+  else if (e.key === 'Enter') { goPlace(); e.preventDefault(); }
   else if (e.key === 'Escape') { $('#suggest').hidden = true; }
 });
 document.addEventListener('click', (e) => { if (!e.target.closest('.searchrow')) $('#suggest').hidden = true; });
-$('#lgo').addEventListener('click', async () => {
-  const q = $('#q').value.trim();
-  if (q.length < 3) { $('#lmsg').textContent = 'Écrivez au moins trois lettres d\'une commune ou d\'une adresse.'; $('#q').focus(); return; }
-  if (sugg.length) { pickPlace(sugg[Math.max(0, sel)]); return; }
-  $('#lmsg').textContent = 'Recherche du lieu…';
+// Entrée ou bouton Analyser : va au lieu choisi, sinon au premier trouvé, et lance l'analyse
+async function goPlace() {
+  const q = $('#q').value.trim(), say = (t) => ($('#landing').hidden ? status(t) : ($('#lmsg').textContent = t));
+  if (q.length < 3) { say('Écrivez au moins trois lettres d\'une commune ou d\'une adresse.'); $('#q').focus(); return; }
+  if (sugg.length && suggQ === q) { pickPlace(sugg[Math.max(0, sel)]); return; }
+  clearTimeout(st); say('Recherche du lieu…');
   try {
     const f = ((await getJSON(`https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(q)}&limit=1`, null, 15000)) || {}).features || [];
-    if (f.length) pickPlace(f[0]); else $('#lmsg').textContent = 'Aucun lieu trouvé. Vérifiez l\'orthographe ou ajoutez le code postal.';
-  } catch (e) { $('#lmsg').textContent = 'La recherche de lieu ne répond pas. Réessayez, ou ouvrez la carte pour cadrer la zone.'; }
-});
+    if (f.length) pickPlace(f[0]); else say('Aucun lieu trouvé. Vérifiez l\'orthographe ou ajoutez le code postal.');
+  } catch (e) { say('La recherche de lieu ne répond pas. Réessayez, ou déplacez la carte pour cadrer la zone.'); }
+}
+$('#lgo').addEventListener('click', goPlace);
 $('#about-link').addEventListener('click', (e) => { e.preventDefault(); openLearn('methode', 'about'); });
 
 /* ---------- Démarrage : rien n'est lancé tant que l'utilisateur ne le demande pas ---------- */
