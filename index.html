@@ -7,26 +7,24 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f5b4f'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.500' stroke-linecap='round'%3E%3Cpath d='M6 14C10 7 17 6 26 10'/%3E%3Cpath d='M6 20C11 12 18 12 26 16'/%3E%3Cpath d='M6 26C12 18 19 18 26 22'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="author" content="Mahel Chéour">
 <meta name="description" content="RésiTerre, outil de diagnostic d'exposition aux risques majeurs conçu et développé par Mahel Chéour. Croise, bâtiment par bâtiment, les données publiques officielles sur les aléas et la réglementation.">
+<meta property="og:image" content="https://data.geopf.fr/wms-r/wms?SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetMap&amp;LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&amp;STYLES=&amp;CRS=EPSG:3857&amp;BBOX=-142400,5551300,-130400,5558050&amp;WIDTH=1200&amp;HEIGHT=675&amp;FORMAT=image/jpeg">
 <meta property="og:title" content="RésiTerre, par Mahel Chéour">
 <meta property="og:description" content="Croiser les données officielles sur les risques majeurs, bâtiment par bâtiment, sans rien extrapoler.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Spectral:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
 <style>
 :root {
-  --bg: #f5f6f3; --panel: #ffffff; --ink: #18211f; --ink-2: #435049; --ink-3: #66726b;
-  --line: #dde2de; --line-2: #eef1ee; --accent: #0f5b4f; --accent-soft: #e1eeea; --on-accent: #ffffff;
-  --warn-bg: #fbf0dc; --warn-ink: #6d4810; --info-bg: #e7eef8; --info-ink: #21456f;
+  --eau: #10302b; --sable: #efe7d6; --terre: #8a4f34;
+  --bg: #fbfaf7; --panel: #ffffff; --ink: #17211e; --ink-2: #3d4a45; --ink-3: #5f6b66;
+  --line: #ddd9cf; --line-2: #f3f0e8; --accent: #0f5b4f; --accent-soft: #e3eeea; --on-accent: #ffffff;
+  --warn-bg: #fbf0dc; --warn-ink: #6d4810; --info-bg: #e9eff2; --info-ink: #24495f;
   --sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --serif: 'Spectral', Georgia, 'Times New Roman', serif;
+  --mono: var(--sans);
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #111715; --panel: #18201d; --ink: #e8eeea; --ink-2: #b9c4be; --ink-3: #8f9b94;
-    --line: #2b3632; --line-2: #222b28; --accent: #5cc0a8; --accent-soft: #1d3530; --on-accent: #0d1a17;
-    --warn-bg: #3a2e18; --warn-ink: #f2d29a; --info-bg: #1c2a3b; --info-ink: #b9d3f2; color-scheme: dark; }
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -321,9 +319,116 @@ body.idle .maptools { justify-content: flex-end; }
   #learnnav { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; }
   #learnnav button { white-space: nowrap; }
 }
+
+/* ===== Direction artistique : eau profonde, sable, forêt ===== */
+#landing { position: fixed; inset: 0; z-index: 1900; overflow-y: auto; background: var(--bg); color: var(--ink); }
+#landing h1, #landing h2, #landing h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+.lnav { position: absolute; top: 0; left: 0; right: 0; z-index: 3; display: flex; align-items: center; gap: 30px; padding: 24px clamp(20px, 5vw, 76px); color: #fff; }
+.lnav a { color: #fff; text-decoration: none; font-size: 15px; } .lnav a:hover { text-decoration: underline; }
+.lnav .mark { font-family: var(--serif); font-size: 27px; margin-right: auto; }
+.lnav button { font: inherit; font-size: 15px; font-weight: 600; color: var(--eau); background: #fff; border: 0; padding: 11px 18px; cursor: pointer; }
+.hero { position: relative; min-height: max(600px, 100svh); display: flex; flex-direction: column; justify-content: flex-end; padding: 120px clamp(20px, 5vw, 76px) 58px; background: var(--eau) center / cover no-repeat; color: #fff; }
+.hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,28,25,.86) 0%, rgba(8,28,25,.6) 42%, rgba(8,28,25,.05) 78%), linear-gradient(0deg, rgba(8,28,25,.55), rgba(8,28,25,0) 45%, rgba(8,28,25,.4)); }
+.hero > * { position: relative; }
+.hero h1 { font-size: clamp(42px, 6.3vw, 94px); line-height: 1.02; max-width: 11.5em; }
+.hero > p { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.5; max-width: 35em; margin: 22px 0 30px; color: #f1ede3; }
+.lform { display: flex; max-width: 690px; background: #fff; position: relative; z-index: 4; }
+#lsearch { flex: 1; min-width: 0; }
+#lsearch .searchrow input { border: 0; background: none; padding: 20px 22px; font-size: 18px; color: var(--ink); border-radius: 0; }
+#lsearch .searchrow input:focus { outline: 3px solid var(--sable); outline-offset: -3px; }
+#lsearch #suggest { top: 100%; color: var(--ink); border-radius: 0; font-size: 16px; } #lsearch #suggest li { padding: 11px 16px; }
+#lgo { border: 0; background: var(--accent); color: #fff; font: inherit; font-size: 17px; font-weight: 600; padding: 0 30px; cursor: pointer; } #lgo:hover { background: #0a463c; }
+#lmsg { min-height: 24px; margin: 10px 0 0; font-size: 15px; }
+.hero .cap { position: absolute; right: clamp(20px, 5vw, 76px); bottom: 22px; font-size: 12.5px; margin: 0; max-width: 24em; text-align: right; line-height: 1.4; text-shadow: 0 1px 5px rgba(0,0,0,.8); }
+.lsec { padding: clamp(66px, 8vw, 122px) clamp(20px, 5vw, 76px); }
+.lsec > h2 { font-size: clamp(33px, 3.9vw, 58px); line-height: 1.08; max-width: 15em; }
+.lsec > p { font-size: 18px; line-height: 1.6; max-width: 38em; color: var(--ink-2); margin: 16px 0 0; }
+.places { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; margin-top: 42px; }
+.place { grid-column: span 5; position: relative; height: clamp(270px, 27vw, 420px); border: 0; padding: 0; cursor: pointer; overflow: hidden; background: var(--eau); color: #fff; text-align: left; font: inherit; }
+.place:nth-child(4n+1), .place:nth-child(4n) { grid-column: span 7; }
+.place img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.place::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,28,25,.88), rgba(8,28,25,.1) 62%); } .place:hover::after { background: linear-gradient(0deg, rgba(8,28,25,.94), rgba(8,28,25,.32)); }
+.place span { position: absolute; left: 24px; right: 24px; bottom: 21px; z-index: 1; font-size: 16px; line-height: 1.4; }
+.place b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(27px, 2.5vw, 38px); line-height: 1.12; margin-bottom: 4px; }
+.lsec.tools { background: var(--eau); color: #fff; } .lsec.tools > p { color: #d5dfd9; }
+.ltools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(26px, 4vw, 66px); margin-top: 48px; }
+.ltool { text-align: left; background: none; border: 0; border-top: 1px solid rgba(255,255,255,.4); padding: 24px 0 0; color: #fff; cursor: pointer; font: inherit; }
+.ltool svg { width: 32px; height: 32px; color: var(--sable); }
+.ltool b { display: block; font-family: var(--serif); font-weight: 400; font-size: 32px; margin: 16px 0 6px; } .ltool:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.ltool em { display: block; font-style: normal; font-size: 18px; line-height: 1.45; } .ltool span { display: block; font-size: 16px; line-height: 1.55; color: #c5d2cb; margin-top: 10px; }
+.lsplit { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(30px, 6vw, 110px); align-items: start; }
+.lsplit h2 { font-size: clamp(33px, 3.9vw, 58px); line-height: 1.08; }
+.lsplit p { font-size: 18px; line-height: 1.65; color: var(--ink-2); margin: 0 0 16px; } .lsplit a { color: var(--accent); }
+.lfoot { background: var(--sable); padding: 46px clamp(20px, 5vw, 76px); display: flex; gap: 28px; flex-wrap: wrap; align-items: end; justify-content: space-between; font-size: 15.5px; line-height: 1.6; } .lfoot b { font-family: var(--serif); font-weight: 400; font-size: 29px; display: block; }
+#landing :focus-visible { outline: 3px solid var(--sable); outline-offset: 3px; } #landing .lsplit :focus-visible, #landing .lfoot :focus-visible { outline-color: var(--accent); }
+
+/* Outil : panneau */
+#app { grid-template-columns: 500px 1fr; }
+#side { border-right: 0; box-shadow: 1px 0 0 var(--line); z-index: 2; }
+header.top { padding: 18px 24px 14px; gap: 11px; border-bottom: 0; }
+.brand h1 { font-family: var(--serif); font-weight: 500; font-size: 26px; }
+.searchrow input { border-radius: 3px; padding: 11px 13px; font-size: 15px; background: var(--bg); }
+.btn, .toolcard, .ex, .kpi, .card, .tool, details, .note, .here, .live, .mapopts, .legend, .lens, .seg, .trio > div:not(.x), #learnnav button { border-radius: 3px; }
+.btn { font-size: 14px; }
+#suggest { border-radius: 3px; }
+.toolbar { gap: 0; padding: 0 24px; background: var(--eau); }
+.toolbar button, .toolbar button.on { border: 0; border-radius: 0; background: none; color: #c5d2cb; font-size: 15px; font-weight: 500; padding: 15px 6px 13px; border-bottom: 3px solid transparent; }
+.toolbar button:hover { color: #fff; } .toolbar button.on { color: #fff; font-weight: 600; border-bottom-color: var(--sable); }
+.tabs { padding: 0 16px; } .tabs button { font-size: 13.5px; padding: 13px 8px; }
+#content { padding: 26px 24px 40px; }
+.prose h2 { font-family: var(--serif); font-weight: 400; font-size: 31px; line-height: 1.14; letter-spacing: -.01em; margin-bottom: 6px; } .prose h2 .muted { font-family: var(--sans); font-size: 14px; letter-spacing: 0; }
+.prose h3 { font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.25; letter-spacing: 0; text-transform: none; color: var(--ink); margin: 32px 0 9px; }
+.prose p, .prose li { font-size: 14.5px; line-height: 1.55; } .prose .lead { font-size: 15.5px; } .prose .muted { font-size: 13px; }
+#learnbody { background: var(--bg); } #learnbody h2 { font-size: clamp(33px, 4vw, 50px); margin-bottom: 14px; } #learnbody h3 { font-size: 25px; margin-top: 44px; } #learn > header > b { font-family: var(--serif); font-weight: 500; font-size: 22px; }
+.kpis { gap: 0; margin: 20px 0 0; border-top: 1px solid var(--line); }
+.kpi { border: 0; border-bottom: 1px solid var(--line); padding: 13px 12px 13px 0; } .kpi b { font-family: var(--serif); font-weight: 400; font-size: 31px; line-height: 1.15; } .kpi span { font-size: 13px; }
+.kpi.alert { padding-left: 12px; }
+/* Ce que disent les sources : une ligne par information, une barre pour la part */
+.rk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 14px; align-items: baseline; width: 100%; text-align: left; border: 0; background: none; padding: 11px 8px 12px; margin: 0 -8px; width: calc(100% + 16px); cursor: pointer; font: inherit; color: inherit; border-radius: 3px; }
+.rk:hover { background: var(--line-2); } .rk.on { background: var(--accent-soft); }
+.rk .l { font-size: 15px; font-weight: 600; } .rk .v { font-family: var(--serif); font-size: 25px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.rk .bar { grid-column: 1 / -1; height: 7px; background: #e9e5db; margin: 6px 0 5px; } .rk .bar i { display: block; height: 100%; min-width: 3px; }
+.rk .d { grid-column: 1 / -1; font-size: 13px; color: var(--ink-3); }
+.rkn { font-size: 13px !important; color: var(--ink-3); margin: 3px 0 !important; } .rkn.ko { color: var(--warn-ink); }
+.legend .rkh { display: none; }
+/* Carte */
+.plan-clair { filter: grayscale(.92) contrast(.82) brightness(1.1); }
+.lens { padding: 6px 7px 6px 14px; font-size: 13px; box-shadow: 0 3px 14px rgba(16,48,43,.16); border-color: transparent; } .lens select { font-size: 15px; padding: 8px 10px; max-width: 360px; border-radius: 2px; background: var(--line-2); cursor: pointer; }
+.seg { border-color: transparent; box-shadow: 0 3px 14px rgba(16,48,43,.16); } .seg button { font-size: 13.5px; padding: 11px 14px; } .seg button.on { background: var(--eau); color: #fff; } .optrow .seg, .chips.seg { border-color: var(--line); } .optrow .seg button { padding: 7px 10px; font-size: 12.5px; }
+.mapopts { top: 64px; }
+.legend { padding: 15px 17px; font-size: 13.5px; max-width: 330px; border-color: transparent; box-shadow: 0 3px 18px rgba(16,48,43,.18); }
+.legend h4 { font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.25; letter-spacing: 0; text-transform: none; color: var(--ink); margin-bottom: 9px; } .legend h4 + p { font-size: 12.5px; }
+.legend .row { gap: 10px; margin: 5px 0; } .legend .row i:not(.line):not(.pt) { width: 20px; height: 14px; border-radius: 2px; } .legend button.min { font-size: 12.5px; text-decoration: underline; } .legend details.howto summary, .legend details.howto p { font-size: 12.5px; }
+.focusbar { top: 72px; left: 12px; transform: none; border-radius: 3px; background: var(--eau); padding: 9px 9px 9px 16px; font-size: 14px; } .focusbar button { border-radius: 2px; padding: 5px 10px; font-size: 13px; }
+.leaflet-popup-content-wrapper, .maplibregl-popup-content { border-radius: 3px; } .fiche h5 { font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.2; } .fiche .sec .sh b { font-size: 13.5px; letter-spacing: 0; text-transform: none; color: var(--ink); } .fiche .sec { border-top: 1px solid var(--line); padding-top: 9px; } .fiche li { font-size: 13px; }
+.flow li { border-top-width: 1px; } .ti { border-radius: 3px !important; }
+@media (max-width: 1400px) { .focusbar { top: 122px; } }
+@media (max-width: 900px) {
+  .lnav { gap: 16px; padding: 16px 20px; } .lnav a:not(.mark) { display: none; }
+  .hero { padding: 100px 20px 82px; } .hero::before { background: linear-gradient(0deg, rgba(8,28,25,.92), rgba(8,28,25,.35) 90%); }
+  .hero .cap { left: 20px; right: 20px; text-align: left; bottom: 18px; }
+  .lform { flex-direction: column; } #lgo { padding: 16px; } .places { gap: 10px; } .place, .place:nth-child(4n+1), .place:nth-child(4n) { grid-column: 1 / -1; height: 230px; }
+  .ltools, .lsplit { grid-template-columns: minmax(0, 1fr); }
+  header.top { padding: 2px 16px 10px; } .focusbar { top: 104px; left: 8px; } .brand h1 { font-size: 22px; } .toolbar { padding: 0 8px; } .toolbar button { font-size: 14px; min-height: 46px; padding: 12px 4px 10px; } #content { padding: 20px 16px 36px; }
+  .lens { padding: 4px; font-size: 0; } .lens select { max-width: 44vw; font-size: 14px; } .legend { max-width: 78vw; } .seg button { padding: 9px 10px; } .prose h2 { font-size: 27px; }
+}
 </style>
 </head>
 <body>
+<div id="landing" hidden>
+  <nav class="lnav" aria-label="Accueil"><a class="mark" href="#" data-close-landing>RésiTerre</a><a href="#" data-learn="comprendre">Comprendre les risques</a><a href="#" data-learn="anticipation">Anticiper une crise</a><a href="#" data-learn="methode">Méthode</a><button data-close-landing id="lopen">Ouvrir la carte</button></nav>
+  <header class="hero" id="hero">
+    <h1>À quels risques ce quartier est-il exposé ?</h1>
+    <p>Cherchez une adresse ou une commune. RésiTerre croise les données officielles sur les risques majeurs, bâtiment par bâtiment.</p>
+    <div class="lform"><div id="lsearch"></div><button id="lgo">Analyser</button></div>
+    <p id="lmsg" aria-live="polite"></p>
+    <p class="cap">Dune du Pilat, banc d'Arguin et forêt de La Teste-de-Buch. Photographie aérienne : IGN</p>
+  </header>
+  <section class="lsec"><h2>Six territoires pour commencer</h2><p>Chacun illustre des risques différents. Choisissez-en un : l'analyse se lance aussitôt.</p><div class="places" id="places"></div></section>
+  <section class="lsec tools"><h2>Trois outils, une seule analyse</h2><p>La zone n'est interrogée qu'une fois. Vous passez ensuite d'une question à l'autre.</p><div class="ltools" id="ltools"></div></section>
+  <section class="lsec lsplit"><h2>Ce que l'outil dit, et ce qu'il ne dit pas</h2><div><p>RésiTerre décrit surtout l'exposition : ce qui se trouve là où un aléa peut survenir. Il ne calcule ni un niveau de risque, ni les dommages attendus.</p><p>Chaque information garde les termes et le lien de sa source, et l'outil signale quand une donnée manque ou quand un service n'a pas répondu.</p><p><a href="#" data-learn="methode">Lire la méthode et ses limites</a></p></div></section>
+  <footer class="lfoot"><div><b>Mahel Chéour</b>Géographe des risques et SIG. Conception et développement de RésiTerre.</div><div><span class="mail">mahelchr@gmail.com</span></div></footer>
+</div>
 <div id="app">
   <aside id="side">
     <button class="sheetbar" id="sheetbar" aria-label="Agrandir ou réduire le panneau"><i></i></button>
@@ -356,16 +461,17 @@ body.idle .maptools { justify-content: flex-end; }
     <div id="map"></div>
     <div id="map3d" hidden></div>
     <div class="maptools">
-      <label class="lens">Couleur des bâtiments
+      <label class="lens">Afficher
         <select id="lens" aria-label="Information représentée sur les bâtiments"></select>
       </label>
       <div class="right">
+        <div class="seg"><button id="eqbtn" aria-pressed="false" title="Écoles, santé, secours, campings">Établissements</button></div>
         <div class="seg" id="dims"><button data-d="2d" class="on">2D</button><button data-d="3d">3D</button></div>
         <div class="seg"><button id="optsbtn" aria-expanded="false" aria-controls="mapopts" title="Fond de carte, réglages de la 3D, téléchargement">+ Réglages</button></div>
       </div>
     </div>
     <div class="mapopts" id="mapopts" hidden>
-      <div class="optrow"><span>Fond</span><div class="seg" id="basemaps"><button data-b="plan" class="on">Plan</button><button data-b="ortho">Photo aérienne</button></div></div>
+      <div class="optrow"><span>Fond</span><div class="seg" id="basemaps"><button data-b="clair" class="on">Plan clair</button><button data-b="plan">Plan couleur</button><button data-b="ortho">Photo aérienne</button></div></div>
       <div id="twin" hidden>
         <div class="optrow"><span>Relief</span><div class="seg"><button data-t="relief" data-v="plat">Plat</button><button data-t="relief" data-v="sol">Relief réel</button></div></div>
         <div class="optrow"><span>Relief exagéré</span><div class="seg"><button data-t="exag" data-v="1">×1</button><button data-t="exag" data-v="2">×2</button><button data-t="exag" data-v="3">×3</button></div></div>
@@ -1433,7 +1539,7 @@ const LENSES = [
   { id: 'count', lbl: 'Cumul des informations relevées', src: COUNTED.flatMap((x) => x.src),
     note: `Combien des ${COUNTED.length} informations croisées concernent chaque bâtiment : plans de prévention naturels ou miniers (PM1), plans technologiques (PM3), surface inondable d'un TRI, zone inondée Vigicrues, argiles, cavités, mouvements de terrain, débroussaillement, SIS, sites BASOL, canalisation, installation nucléaire.`,
     read: 'Le cumul repère les bâtiments où plusieurs documents se superposent, et donc où la lecture de la fiche s\'impose. Il ne hiérarchise pas les dangers : une seule information, comme une zone d\'interdiction stricte d\'un PPR inondation, peut peser davantage que trois constats plus modestes réunis.',
-    classes: () => [0, 1, 2, 3, 4, 5].map((k, j) => ({ k, lbl: k === 0 ? 'Aucune information' : k === 5 ? 'Cinq ou plus' : k === 1 ? 'Une information' : `${['', '', 'Deux', 'Trois', 'Quatre'][k]} informations`, col: ['#e3e7e5', '#c6d4ec', '#93aedb', '#5f80c4', '#35539f', '#1d2f6b'][j] })),
+    classes: () => [0, 1, 2, 3, 4, 5].map((k, j) => ({ k, lbl: k === 0 ? 'Aucune information' : k === 5 ? 'Cinq ou plus' : k === 1 ? 'Une information' : `${['', '', 'Deux', 'Trois', 'Quatre'][k]} informations`, col: ['#d9d6cc', '#f3cf8e', '#e8a254', '#cf6f35', '#9c3d24', '#5a1a1c'][j] })),
     of: (b) => Math.min(5, b.n) },
   { id: 'acces', lbl: 'Accès en cas d\'inondation (scénario choisi)', src: ['route'],
     note: 'Situation de chaque bâtiment pour le scénario choisi dans l\'outil Inondation : dans l\'eau, hors d\'eau mais desservi par une voie inondée, ou hors d\'eau dans un secteur isolé, dont toutes les routes vers l\'extérieur sont inondées.',
@@ -1958,9 +2064,10 @@ L.control.zoom({ position: 'bottomright', zoomInTitle: 'Zoomer', zoomOutTitle: '
 L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map);
 map.attributionControl.setPrefix('RésiTerre par Mahel Chéour · Leaflet');
 const wmts = (layer, f) => `https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${layer}&STYLE=normal&TILEMATRIXSET=PM&FORMAT=${f}&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`;
-const BASES = { plan: wmts('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2', 'image/png'), ortho: wmts('ORTHOIMAGERY.ORTHOPHOTOS', 'image/jpeg') };
-let baseKey = 'plan';
-let base2d = L.tileLayer(BASES.plan, { maxZoom: 19, crossOrigin: true, attribution: '© IGN' }).addTo(map);
+const PLAN = wmts('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2', 'image/png');
+const BASES = { clair: PLAN, plan: wmts('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2', 'image/png'), ortho: wmts('ORTHOIMAGERY.ORTHOPHOTOS', 'image/jpeg') };
+let baseKey = 'clair';
+let base2d = L.tileLayer(BASES.clair, { className: 'plan-clair', maxZoom: 19, crossOrigin: true, attribution: '© IGN' }).addTo(map);
 
 // Cartes officielles de Géorisques (affichage seul), avec leur légende officielle
 const GRS = 'https://www.georisques.gouv.fr/services';
@@ -2000,7 +2107,7 @@ const VL = {
   pm3: gj({ style: () => ({ color: PM.pm3.col, weight: 2.5, fill: false, dashArray: '2 5' }), onEachFeature: (f, l) => l.bindPopup(() => pprPopup(f.properties)) }),
   zreg: gj({ style: (f) => ({ color: ZREG_COL[f.properties._typereg] || '#7d70b5', weight: 0.8, fillColor: ZREG_COL[f.properties._typereg] || '#9b8fc7', fillOpacity: 0.28 }), onEachFeature: (f, l) => l.bindPopup(() => zonePopup(f.properties)) }),
   zloc: gj({ style: () => ({ color: '#6f7d8c', weight: 0.8, dashArray: '2 3', fillColor: '#aab4bf', fillOpacity: 0.15 }), onEachFeature: (f, l) => l.bindPopup(() => zonePopup(f.properties)) }),
-  tri: gj({ interactive: false, style: (f) => ({ stroke: false, fillColor: SCEN_COL[f.properties._s], fillOpacity: 0.3 }) }),
+  tri: gj({ interactive: false, style: (f) => ({ stroke: false, fillColor: SCEN_COL[f.properties._s], fillOpacity: 0.26 }) }),
   zich: gj({ interactive: false, style: (f) => (isZin(f.properties) ? { color: '#2f78bf', weight: 0.3, fillColor: '#2f78bf', fillOpacity: 0.12 } : { color: '#7f8fa6', weight: 1, dashArray: '3 3', fillColor: '#9fb0c8', fillOpacity: 0.08 }) }),
   argile: gj({ interactive: false, style: (f) => ({ stroke: false, fillColor: ({ 1: '#f6e27a', 2: '#f39c3c', 3: '#d7301f' })[f.properties.id] || '#f6e27a', fillOpacity: 0.3 }) }),
   foret: gj({ interactive: false, style: () => ({ color: '#4f7b3a', weight: 0.4, fillColor: '#6f9a55', fillOpacity: 0.2 }) }),
@@ -2048,7 +2155,7 @@ function reorder() { if (map.hasLayer(VL.bati)) VL.bati.bringToFront(); ['ouv'].
 
 function batiStyle(i) {
   const b = S.B[i], faded = S.focus && !S.focus.has(i), col = colorFor(b);
-  return { color: faded ? '#aab1ad' : col === GREY ? '#9aa39e' : col, weight: faded ? 0.3 : 0.6, fillColor: faded ? '#e2e5e3' : col, fillOpacity: faded ? 0.25 : col === GREY ? 0.55 : 0.9 };
+  return { color: faded ? '#aab1ad' : col === GREY ? '#9aa39e' : col, weight: faded ? 0.3 : 0.6, fillColor: faded ? '#e2e5e3' : col, fillOpacity: faded ? 0.3 : col === GREY ? 0.6 : 0.92 };
 }
 function restyle() { lensClasses(); VL.bati.setStyle((f) => batiStyle(f.properties.i)); drawNet(); update3d(); water3d(); legend(); }
 function drawNet() { VL.net.clearLayers().addData(netFeatures()); if (map.hasLayer(VL.net)) VL.net.bringToFront(); }
@@ -2060,6 +2167,7 @@ function drawNet() { VL.net.clearLayers().addData(netFeatures()); if (map.hasLay
    aérienne ou le plan s'y posent.
    L'eau d'un scénario est dessinée à la hauteur publiée par sa source. */
 let map3d = null;
+const BASE_PAINT = () => (baseKey === 'clair' ? { 'raster-saturation': -0.9, 'raster-contrast': -0.15, 'raster-brightness-min': 0.12 } : {});
 const TWIN = { relief: 'sol', bati: 'couleur', eau: true, exag: 1 };
 const DEM_LAYER = { mnt: 'ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES' };
 maplibregl.addProtocol('ignalt', async (params, ac) => {
@@ -2083,7 +2191,7 @@ function init3d() {
   map3d = new maplibregl.Map({
     container: 'map3d', center: [c.lng, c.lat], zoom: map.getZoom() - 0.5, pitch: 62, bearing: -20, maxPitch: 85,
     attributionControl: { compact: true, customAttribution: 'RésiTerre par Mahel Chéour · relief IGN RGE ALTI' }, preserveDrawingBuffer: true,
-    style: { version: 8, sources: { base: { type: 'raster', tiles: [BASES[baseKey]], tileSize: 256, attribution: '© IGN' } }, layers: [{ id: 'base', type: 'raster', source: 'base' }] },
+    style: { version: 8, sources: { base: { type: 'raster', tiles: [BASES[baseKey]], tileSize: 256, attribution: '© IGN' } }, layers: [{ id: 'base', type: 'raster', source: 'base', paint: BASE_PAINT() }] },
   });
   map3d.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
   map3d.once('style.load', () => {
@@ -2187,21 +2295,18 @@ document.querySelectorAll('#dims button').forEach((b) => b.addEventListener('cli
 document.querySelectorAll('#basemaps button').forEach((b) => b.addEventListener('click', () => {
   document.querySelectorAll('#basemaps button').forEach((x) => x.classList.toggle('on', x === b));
   baseKey = b.dataset.b;
-  map.removeLayer(base2d); base2d = L.tileLayer(BASES[baseKey], { maxZoom: 19, crossOrigin: true, attribution: '© IGN' }).addTo(map); base2d.bringToBack();
-  if (map3d && map3d.getSource('base')) { map3d.removeLayer('base'); map3d.removeSource('base'); map3d.addSource('base', { type: 'raster', tiles: [BASES[baseKey]], tileSize: 256 }); map3d.addLayer({ id: 'base', type: 'raster', source: 'base' }, map3d.getLayer('hill') ? 'hill' : undefined); }
+  map.removeLayer(base2d); base2d = L.tileLayer(BASES[baseKey], { className: baseKey === 'clair' ? 'plan-clair' : '', maxZoom: 19, crossOrigin: true, attribution: '© IGN' }).addTo(map); base2d.bringToBack();
+  if (map3d && map3d.getSource('base')) { map3d.removeLayer('base'); map3d.removeSource('base'); map3d.addSource('base', { type: 'raster', tiles: [BASES[baseKey]], tileSize: 256 }); map3d.addLayer({ id: 'base', type: 'raster', source: 'base', paint: BASE_PAINT() }, map3d.getLayer('hill') ? 'hill' : undefined); }
 }));
 $('#optsbtn').addEventListener('click', () => { const o = $('#mapopts'); o.hidden = !o.hidden; $('#optsbtn').setAttribute('aria-expanded', !o.hidden); $('#optsbtn').textContent = o.hidden ? '+ Réglages' : '− Réglages'; });
 document.querySelectorAll('#twin [data-t]').forEach((b) => b.addEventListener('click', () => {
   const t = b.dataset.t; TWIN[t] = t === 'eau' ? b.dataset.v === 'true' : t === 'exag' ? +b.dataset.v : b.dataset.v;
   applyTwin();
 }));
-$('#lens').innerHTML = LENSES.map((l) => `<option value="${l.id}">${esc(l.lbl)}</option>`).join('');
-// Dans le diagnostic, les voies ne s'affichent qu'avec une lecture qui les explique
-function setLens(id) {
-  S.lens = id; $('#lens').value = id;
-  if (S.tool === 'diag') { if (id === 'acces' || id === 'issue') VL.net.addTo(map); else map.removeLayer(VL.net); }
-  restyle();
-}
+const LENS_GROUPS = [['Vue d\'ensemble', ['count', 'vuln']], ['Plans de prévention', ['plans', 'reg', 'reg3']], ['Inondation', ['acces', 'tri', 'trityp', 'triht', 'zich', 'eau']], ['Sols et sous-sol', ['arg', 'cav', 'mvt']], ['Feu de forêt', ['feu', 'veg', 'issue']], ['Industrie et pollution', ['tech', 'pol']], ['Territoire', ['pop', 'niv', 'alt', 'plu']]];
+const lensOptions = (ls) => LENS_GROUPS.map(([g, ids]) => { const l = ids.map((k) => ls.find((x) => x.id === k)).filter(Boolean); return l.length ? `<optgroup label="${esc(g)}">${l.map((x) => `<option value="${x.id}">${esc(x.lbl)}</option>`).join('')}</optgroup>` : ''; }).join('');
+$('#lens').innerHTML = lensOptions(LENSES);
+function setLens(id) { S.lens = id; $('#lens').value = id; applyLayers(); restyle(); }
 $('#lens').addEventListener('change', (e) => setLens(e.target.value));
 
 /* ---------- Légende : lecture des bâtiments + couches visibles ---------- */
@@ -2210,20 +2315,19 @@ map.on('popupopen', () => { popupOpen = true; $('#legend').classList.add('small'
 map.on('popupclose', () => { popupOpen = false; $('#legend').classList.toggle('small', legendSmall); });
 function legendHTML() {
   const l = LENS[S.lens];
-  let h = `<h4>Bâtiments : ${esc(l.lbl)}</h4>`;
+  let h = `<h4>${esc(l.lbl)}</h4>`;
   if (!S.B.length) h += `<p>${esc(l.note)}</p><p class="muted">Les bâtiments prennent leur couleur après l'analyse de la zone.</p>`;
   else if (!lensOk(l)) h += '<p>La source de cette lecture n\'a pas répondu pendant l\'analyse ; les bâtiments restent en gris clair.</p>';
   else {
-    h += `<p>${esc(l.note)}</p>`;
     const counts = new Map();
     for (const b of S.B) { const k = String(l.of(b)); counts.set(k, (counts.get(k) || 0) + 1); }
-    h += [...(CLS || lensClasses()).values()].filter((c) => !l.hz || counts.get(String(c.k))).map((c) => `<div class="row"><i style="background:${c.col}"></i><span>${esc(c.lbl)} <span class="muted">(${fmt(counts.get(String(c.k)) || 0)})</span></span></div>`).join('');
+    h += [...(CLS || lensClasses()).values()].filter((c) => counts.get(String(c.k))).map((c) => `<div class="row"><i style="background:${c.col}"></i><span>${esc(c.lbl)} <span class="muted">(${fmt(counts.get(String(c.k)) || 0)})</span></span></div>`).join('');
     const ko = [...new Set(l.src)].filter((k) => S.err[k]);
     if (ko.length) h += `<p style="margin-top:6px"><b>Lecture incomplète.</b> Sans réponse pendant l'analyse : ${ko.map((k) => esc(SRC[k].lbl.toLowerCase())).join(', ')}.</p>`;
     const e = l.empty && l.empty();
     if (e) h += `<p style="margin-top:6px">${esc(e)}</p>`;
   }
-  if (l.read) h += `<details class="howto"${legendRead ? ' open' : ''}><summary>Comment lire cette carte</summary><p>${esc(l.read)}</p><p class="muted">Sources : ${[...new Set(l.src)].map((k) => `<a href="#" data-srcref="${k}">${esc(SRC[k].prod)}</a>`).join(', ')}</p></details>`;
+  if (l.read) h += `<details class="howto"${legendRead ? ' open' : ''}><summary>Comment lire cette carte</summary><p>${esc(l.note)}</p><p>${esc(l.read)}</p><p class="muted">Sources : ${[...new Set(l.src)].map((k) => `<a href="#" data-srcref="${k}">${esc(SRC[k].prod)}</a>`).join(', ')}</p></details>`;
   if (S.dim === '2d') {
     const vis = VEC.filter((v) => v.leg && map.hasLayer(VL[v.id]) && v.id !== 'bati' && VL[v.id].getLayers && VL[v.id].getLayers().length);
     if (vis.length) h += `<details class="howto"${legendLayers ? ' open' : ''} id="leglayers"><summary>Autres couches affichées (${vis.length})</summary>` + vis.map((v) => `<div style="margin-bottom:4px"><b style="font-weight:600">${esc(v.lbl)}</b>${v.leg()}</div>`).join('') + '</details>';
@@ -2503,7 +2607,8 @@ async function drawMap2d(ctx, W, H) {
     if (!ims[i]) { miss++; return; }
     const [x, y, w, h] = pos(t);
     if (x > W || y > H || x + w < 0 || y + h < 0) return;
-    ctx.globalAlpha = opacityOf(t, $('#map')); ctx.drawImage(ims[i], x, y, w, h);
+    ctx.globalAlpha = opacityOf(t, $('#map')); if (t.closest('.plan-clair')) ctx.filter = 'grayscale(.92) contrast(.82) brightness(1.1)';
+    ctx.drawImage(ims[i], x, y, w, h); ctx.filter = 'none';
   });
   ctx.globalAlpha = 1;
   for (const c of map.getPane('overlayPane').querySelectorAll('canvas')) { const [x, y, w, h] = pos(c); ctx.drawImage(c, x, y, w, h); }
@@ -2558,7 +2663,7 @@ async function drawLegend(ctx, x0, y0, w) {
     for (const n of el.childNodes) {
       if (n.nodeType !== 1) continue;
       const tag = n.tagName;
-      if (tag === 'H4') { y += y > y0 ? 4 : 0; text(n.textContent.toUpperCase(), '600 10.5px sans-serif', '#66726b', 15); y += 3; }
+      if (tag === 'H4') { y += y > y0 ? 4 : 0; text(n.textContent, '600 14px Georgia, serif', '#17211e', 18); y += 3; }
       else if (tag === 'SUMMARY') text(n.textContent, '600 11.5px sans-serif', '#0f5b4f', 16);
       else if (tag === 'P') { text(n.textContent, '11.5px sans-serif', n.classList.contains('muted') ? '#66726b' : '#435049', 15); y += 4; }
       else if (tag === 'B') text(n.textContent, '600 12px sans-serif', '#18211f', 16);
@@ -2789,11 +2894,18 @@ const TOOLS = {
     tabs: [['feu', 'Voies et massifs'], ['comp-feu', 'Comprendre']],
     lens: 'issue', lenses: ['issue', 'feu', 'veg', 'vuln', 'pop'], ex: 5 },
 };
-const TOOL_LAYERS = {
-  diag: null,
-  inond: ['bati', 'equip', 'pm', 'zreg', 'zloc', 'tri', 'zich', 'ouv', 'net', 'path', 'zone'],
-  feu: ['bati', 'equip', 'old', 'foret', 'net', 'zone'],
-};
+// La carte ne montre que les couches qui expliquent la lecture choisie ; les autres s'ajoutent dans l'onglet Données
+const LENS_LAYERS = { count: [], vuln: ['equip'], plans: ['pm', 'pm3'], reg: ['pm', 'zreg'], reg3: ['pm3', 'zreg'], acces: ['tri', 'ouv', 'net', 'equip'], tri: ['tri', 'ouv'], trityp: ['tri'], triht: ['tri', 'ouv'], zich: ['zich'], eau: ['eau'], arg: [], cav: ['points'], mvt: ['points'], feu: ['old'], veg: ['foret'], issue: ['foret', 'net', 'equip'], tech: ['pm3', 'canal', 'inb', 'icpe'], pol: ['ssp'], plu: [], pop: [], niv: [], alt: [] };
+let EQ = false;
+function applyLayers() {
+  const on = new Set(['bati', 'zone', 'path', ...(LENS_LAYERS[S.lens] || [])]);
+  if (EQ) on.add('equip');
+  if (S.lens === 'acces' && S.scen && S.scen.kind === 'zich') { on.delete('tri'); on.add('zich'); }
+  VEC.forEach((v) => { if (on.has(v.id) !== map.hasLayer(VL[v.id])) { if (on.has(v.id)) VL[v.id].addTo(map); else map.removeLayer(VL[v.id]); } });
+  reorder();
+  $('#eqbtn').classList.toggle('on', map.hasLayer(VL.equip)); $('#eqbtn').setAttribute('aria-pressed', map.hasLayer(VL.equip));
+}
+$('#eqbtn').addEventListener('click', () => { EQ = !map.hasLayer(VL.equip); if (EQ) VL.equip.addTo(map); else map.removeLayer(VL.equip); $('#eqbtn').classList.toggle('on', EQ); $('#eqbtn').setAttribute('aria-pressed', EQ); legend(); });
 function setTool(t, tab) {
   S.tool = t;
   $('#toolbar').hidden = !t; $('#tabs').hidden = !t;
@@ -2807,20 +2919,15 @@ function setTool(t, tab) {
       S.tab = b.dataset.tab; render(); $('#content').scrollTop = 0;
     }));
     const ls = T.lenses ? LENSES.filter((l) => T.lenses.includes(l.id)) : LENSES;
-    $('#lens').innerHTML = ls.map((l) => `<option value="${l.id}">${esc(l.lbl)}</option>`).join('');
+    $('#lens').innerHTML = lensOptions(ls);
     if (!ls.some((l) => l.id === S.lens)) S.lens = T.lens;
-    // chaque outil n'affiche que les couches utiles à sa question
-    const on = TOOL_LAYERS[t];
-    VEC.forEach((v) => { const want = on ? on.includes(v.id) : v.on; if (want && !map.hasLayer(VL[v.id])) VL[v.id].addTo(map); else if (!want && map.hasLayer(VL[v.id])) map.removeLayer(VL[v.id]); });
-    if (t === 'diag' && (S.lens === 'acces' || S.lens === 'issue')) VL.net.addTo(map);
-    reorder();
     $('#lens').value = S.lens;
-    restyle();
+    applyLayers(); restyle();
   }
   render(); $('#content').scrollTop = 0;
 }
 document.querySelectorAll('#toolbar button').forEach((b) => b.addEventListener('click', () => { setTool(b.dataset.tool); sheetAtLeast('half'); }));
-$('#home').addEventListener('click', (e) => { e.preventDefault(); closeLearn(); setTool(null); });
+$('#home').addEventListener('click', (e) => { e.preventDefault(); closeLearn(); openLanding(); });
 function render() {
   const T = { synthese: tabSynthese, anticiper: tabAnticiper, etab: tabEtab, priorites: tabPriorites, bati: tabBati, commune: tabCommune, plus: tabPlus, feu: tabFeu,
     comprendre: tabComprendre, 'comp-inond': () => tabLearnRisk('inond'), 'comp-feu': () => tabLearnRisk('feu') };
@@ -2833,13 +2940,14 @@ let PLUS = 'couches';
 function tabPlus() {
   return `<div class="seg chips" role="group"><button data-plus="couches" class="${PLUS === 'couches' ? 'on' : ''}">Couches de la carte</button><button data-plus="sources" class="${PLUS === 'sources' ? 'on' : ''}">Sources et téléchargements</button></div>${PLUS === 'couches' ? tabCouches() : tabSources()}`;
 }
+const WMSR = (x, y, w, h, pw) => `https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=${x - w / 2},${y - h / 2},${x + w / 2},${y + h / 2}&WIDTH=${pw}&HEIGHT=${Math.round(pw * h / w)}&FORMAT=image/jpeg`;
 const EXAMPLES = [
-  { n: 'La Teste-de-Buch', d: 'submersion, feu de forêt', c: [44.6386, -1.1475], z: 16 },
-  { n: 'Arles', d: 'crues du Rhône', c: [43.6766, 4.6278], z: 16 },
-  { n: 'Caen', d: 'cavités, mouvements de terrain', c: [49.1846, -0.3632], z: 16 },
-  { n: 'Lyon 7e', d: 'industrie, sols pollués', c: [45.7298, 4.8364], z: 16 },
-  { n: 'Nice', d: 'séisme, inondation', c: [43.7009, 7.2683], z: 16 },
-  { n: 'Biscarrosse', d: 'forêt des Landes', c: [44.392, -1.165], z: 15 },
+  { p: [-127739, 5564805, 3000], n: 'La Teste-de-Buch', d: 'submersion, feu de forêt', c: [44.6386, -1.1475], z: 16 },
+  { p: [514700, 5415800, 2400], n: 'Arles', d: 'crues du Rhône', c: [43.6766, 4.6278], z: 16 },
+  { p: [-40431, 6306100, 2400], n: 'Caen', d: 'cavités, mouvements de terrain', c: [49.1846, -0.3632], z: 16 },
+  { p: [538300, 5734300, 3800], n: 'Lyon 7e', d: 'industrie, sols pollués', c: [45.7298, 4.8364], z: 16 },
+  { p: [809500, 5418000, 2600], n: 'Nice', d: 'séisme, inondation', c: [43.7009, 7.2683], z: 16 },
+  { p: [-129687, 5526307, 4200], n: 'Biscarrosse', d: 'forêt des Landes', c: [44.392, -1.165], z: 15 },
 ];
 const ico = (d) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const TOOL_ICO = {
@@ -2847,6 +2955,27 @@ const TOOL_ICO = {
   inond: ico('<path d="M5 12V8L12 3 19 8V12"/><path d="M2 16C4 14 6 14 8 16S12 18 14 16 18 14 22 16"/><path d="M2 20.500C4 18.500 6 18.500 8 20.500S12 22.500 14 20.500 18 18.500 22 20.500"/>'),
   feu: ico('<path d="M12 3C13 7 18 9 18 14.500A6 6 0 0 1 6 14.500C6 12 7.500 10.500 8.500 9 9 11 10 11.500 10.800 11.500 11.500 9 10.500 6 12 3Z"/>'),
 };
+// Accueil : la recherche est le même champ que dans le panneau, déplacé d'un endroit à l'autre
+const HERO_IMG = WMSR(-136400, 5554675, 12000, 6750, 1920);
+function openLanding() {
+  const L0 = $('#landing');
+  if (!$('#places').childElementCount) {
+    $('#hero').style.backgroundImage = `url("${HERO_IMG}")`;
+    $('#places').innerHTML = EXAMPLES.map((e, i) => `<button class="place" data-place="${i}"><img src="${WMSR(e.p[0], e.p[1], e.p[2], e.p[2] * 0.6, 1000)}" alt="" loading="lazy"><span><b>${esc(e.n)}</b>${esc(e.d.charAt(0).toUpperCase() + e.d.slice(1))}</span></button>`).join('');
+    $('#ltools').innerHTML = Object.entries(TOOLS).map(([k, t]) => `<button class="ltool" data-ltool="${k}">${TOOL_ICO[k]}<b>${esc(t.lbl)}</b><em>${nb(esc(t.q))}</em><span>${esc(t.short)}</span></button>`).join('');
+    $('#places').addEventListener('click', (ev) => { const b = ev.target.closest('[data-place]'); if (!b) return; const e = EXAMPLES[+b.dataset.place]; closeLanding(); setDim('2d'); map.setView(e.c, e.z); $('#q').value = e.n; setTimeout(analyse, 50); });
+    $('#ltools').addEventListener('click', (ev) => { const b = ev.target.closest('[data-ltool]'); if (!b) return; closeLanding(); setTool(b.dataset.ltool); });
+  }
+  $('#lopen').textContent = S.B.length ? 'Revenir à la carte' : 'Ouvrir la carte';
+  $('#lsearch').append(document.querySelector('.searchrow')); $('#lmsg').textContent = '';
+  L0.hidden = false; L0.scrollTop = 0; $('#app').inert = true;
+}
+function closeLanding() {
+  if ($('#landing').hidden) return;
+  document.querySelector('header.top .actions').before(document.querySelector('.searchrow'));
+  $('#landing').hidden = true; $('#app').inert = false;
+}
+document.querySelectorAll('[data-close-landing]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); closeLanding(); }));
 function home() {
   const done = S.B.length > 0;
   return `<h2>À quels risques ce quartier est-il exposé ?</h2>
@@ -2900,6 +3029,23 @@ function tabSynthese() {
 function runningView() {
   return `<h2>Analyse en cours</h2><p class="lead">${S.com ? esc(S.com.nom) + ' · ' : ''}Les sources répondent l'une après l'autre. <b>Arrêter</b> interrompt l'analyse ; <b>Analyser cette zone</b> la relance sur la vue affichée.</p><ul class="srclist">${SOURCES.map((s) => `<li class="${srcState(s.id)}"><span class="state">${stateTxt(s.id)}</span> ${esc(s.lbl)}</li>`).join('')}</ul>`;
 }
+// Une ligne par information : le nombre de bâtiments, et sa part dans la zone. Un clic la montre sur la carte.
+const IND_LENS = { pm1: 'reg', zreg1: 'reg', pm3: 'reg3', zreg3: 'reg3', zregx: 'plans', tri: 'tri', trimoy: 'tri', tri01: 'trityp', tri02: 'trityp', tri03: 'trityp', zich: 'zich', zichx: 'zich', arg: 'arg', cav: 'cav', mvt: 'mvt', old: 'feu', veg: 'veg', sis: 'pol', basol: 'pol', casias: 'pol', canal: 'tech', ppi: 'tech' };
+const IND_COL = { pm1: '#c98316', pm3: '#7a3fa0', tri: '#2171b5', zich: '#2f78bf', arg: '#d7702f', cav: '#6b4423', mvt: '#8a3b2a', old: '#c2452d', sis: '#8e3fa8', basol: '#c2452d', canal: '#c44e8a', ppi: '#b8860b' };
+function essentials(B) {
+  const fams = []; for (const x of IND) { if (x.fam) fams.push({ t: x.fam, xs: [] }); if (!x.sub) fams[fams.length - 1].xs.push(x); }
+  return fams.map((f) => {
+    const pos = [], zero = [], na = [], ko = [];
+    for (const x of f.xs) {
+      if (x.src.every((k) => S.err[k])) { ko.push(x); continue; }
+      const bs = B.filter(x.test);
+      if (bs.length) pos.push([x, bs]); else (x.na && x.na() ? na : zero).push(x);
+    }
+    const names = (l) => l.map((x) => esc(SHORT[x.id])).join(', ');
+    return `<h3>${esc(f.t)}</h3>${pos.map(([x, bs]) => { const p = bs.length / B.length * 100, et = S.E.filter((e) => e.bids.some((i) => x.test(S.B[i]))).length; return `<button class="rk" data-ind="${x.id}"><span class="l">${esc(x.lbl)}</span><span class="v">${fmt(bs.length)}</span><span class="bar"><i style="width:${p.toFixed(1)}%;background:${IND_COL[x.id]}"></i></span><span class="d">${p < 1 ? 'Moins de 1' : fmt(p)} % des bâtiments, ${plural(bs.reduce((s, b) => s + b.log, 0), 'logement')}${et ? ', ' + plural(et, 'établissement') : ''}</span></button>`; }).join('')}
+      ${zero.length ? `<p class="rkn">Rien de relevé : ${names(zero)}</p>` : ''}${na.length ? `<p class="rkn">Pas de carte publiée ici : ${names(na)}</p>` : ''}${ko.length ? `<p class="rkn ko">Source sans réponse, relancez l'analyse : ${names(ko)}</p>` : ''}`;
+  }).join('');
+}
 function synthBody() {
   const B = S.B, D = S.data, g = D.gaspar;
   const anyInfo = B.filter((b) => b.n > 0);
@@ -2929,9 +3075,9 @@ function synthBody() {
   return `<h2>${S.com ? esc(S.com.nom) : 'Zone analysée'}${S.comms.length > 1 ? ` <span class="muted">et ${S.comms.filter((c) => c.code !== (S.com || {}).code).map((c) => esc(c.nom)).join(', ')}</span>` : ''}</h2>
     <p class="muted">${fmt(km2Of(S.bb), 1)} km² · analyse du ${S.when.toLocaleDateString('fr-FR')} à ${S.when.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</p>
     <div class="kpis"><div class="kpi"><b>${fmt(B.length)}</b><span>bâtiments croisés</span></div><div class="kpi"><b>${fmt(B.reduce((s, b) => s + b.log, 0))}</b><span>logements (BD TOPO)</span></div>${popZone != null ? `<div class="kpi"><b>${fmt(popZone)}</b><span>habitants (carreaux INSEE de la zone)</span></div>` : ''}<div class="kpi"><b>${fmt(anyInfo.length)}</b><span>bâtiments concernés par au moins une information</span></div></div>
-    <h3>Ce que disent les sources</h3>
-    <div class="tblwrap"><table><tr><th>Information</th><th class="n">Bâtiments</th><th class="n">Logements</th>${withPop ? '<th class="n" title="Habitants des carreaux INSEE de 200 m contenant au moins un de ces bâtiments">Hab.*</th>' : ''}<th class="n">Établ.</th></tr>${IND.filter((x) => !x.hide || !x.hide()).map((x) => (x.fam ? `<tr class="fam"><th colspan="${withPop ? 5 : 4}">${esc(x.fam)}</th></tr>` : '') + row(x)).join('')}</table></div>
-    <p class="muted" style="margin-top:6px">Un clic sur une ligne met ses bâtiments en évidence sur la carte. Établ. désigne les établissements d'enseignement et de santé, les campings et les services de gestion de crise (secours, police, gendarmerie, mairie, préfecture).${withPop ? ' * Habitants des carreaux INSEE de 200 m qui contiennent au moins un bâtiment concerné, chaque carreau étant compté une fois : un ordre de grandeur, voisins compris.' : ''}</p>
+    ${essentials(B)}
+    <details class="full"><summary>Tableau complet<small>types d'inondation, logements, habitants, établissements</small></summary>    <div class="tblwrap"><table><tr><th>Information</th><th class="n">Bâtiments</th><th class="n">Logements</th>${withPop ? '<th class="n" title="Habitants des carreaux INSEE de 200 m contenant au moins un de ces bâtiments">Hab.*</th>' : ''}<th class="n">Établ.</th></tr>${IND.filter((x) => !x.hide || !x.hide()).map((x) => (x.fam ? `<tr class="fam"><th colspan="${withPop ? 5 : 4}">${esc(x.fam)}</th></tr>` : '') + row(x)).join('')}</table></div>
+    <p class="muted" style="margin-top:6px">Un clic sur une ligne met ses bâtiments en évidence sur la carte. Établ. désigne les établissements d'enseignement et de santé, les campings et les services de gestion de crise (secours, police, gendarmerie, mairie, préfecture).${withPop ? ' * Habitants des carreaux INSEE de 200 m qui contiennent au moins un bâtiment concerné, chaque carreau étant compté une fois : un ordre de grandeur, voisins compris.' : ''}</p></details>
     ${notes.map((n) => `<div class="note">${n}</div>`).join('')}
     ${cx.length ? `<h3>Lectures croisées</h3><p class="muted">Ce que révèle la superposition des sources, sans autre calcul que le comptage.</p><ul class="cross">${cx.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}
     ${comFacts.length ? `<h3>À l'échelle de la commune</h3><ul>${comFacts.map((x) => `<li>${x}</li>`).join('')}</ul><p><button class="btn sm" data-goto="commune">Détail de la commune</button></p>` : ''}
@@ -3348,12 +3494,12 @@ function setFocus(list, lbl) {
     else map.fitBounds(L.latLngBounds(pts.map((c) => [c[1], c[0]])).pad(0.2), { maxZoom: 17 });
   }
 }
-$('#focusx').addEventListener('click', () => { S.focus = null; $('#focusbar').hidden = true; restyle(); });
+$('#focusx').addEventListener('click', () => { document.querySelectorAll('.rk.on').forEach((b) => b.classList.remove('on')); S.focus = null; $('#focusbar').hidden = true; restyle(); });
 function flyTo(lon, lat) { setSheet('peek'); if (S.dim === '3d' && map3d) map3d.flyTo({ center: [lon, lat], zoom: 17.5 }); else map.setView([lat, lon], 18); }
 function bind() {
   // limité au panneau : les boutons de la carte portent aussi des attributs data-*
   const on = (sel, ev, fn) => $('#content').querySelectorAll(sel).forEach((el) => el.addEventListener(ev, () => fn(el)));
-  on('[data-ind]', 'click', (el) => { const x = IND.find((k) => k.id === el.dataset.ind); const l = S.B.filter(x.test); if (l.length) setFocus(l, x.lbl); });
+  on('[data-ind]', 'click', (el) => { const x = IND.find((k) => k.id === el.dataset.ind); const l = S.B.filter(x.test); if (!l.length) return; setLens(IND_LENS[x.id] || S.lens); setFocus(l, x.lbl); $('#content').querySelectorAll('.rk').forEach((b) => b.classList.toggle('on', b === el)); });
   on('[data-b]', 'click', (el) => { const b = S.B[+el.dataset.b]; flyTo(b.c[0], b.c[1]); openFiche(b, S.dim === '3d' ? { lng: b.c[0], lat: b.c[1] } : L.latLng(b.c[1], b.c[0])); });
   on('[data-ll]', 'click', (el) => { const [la, lo] = el.dataset.ll.split(',').map(Number); flyTo(lo, la); });
   on('[data-ex]', 'click', (el) => { const e = EXAMPLES[+el.dataset.ex]; setDim('2d'); map.setView(e.c, e.z); $('#q').value = e.n; setTimeout(analyse, 50); });
@@ -3481,7 +3627,7 @@ async function liveRefresh() {
 }
 function setScen(sc) {
   if (!sc) return;
-  S.scen = sc;
+  S.scen = sc; if (S.lens === 'acces') applyLayers();
   VL.path.clearLayers(); if (map3d && map3d.getSource('path3')) map3d.getSource('path3').setData(fc([]));
   restyle(); render();
 }
@@ -3707,7 +3853,7 @@ const sheetAtLeast = (st) => { const o = ['peek', 'half', 'full']; if (o.indexOf
 
 /* ---------- Rapports (document imprimable, avec les liens vers chaque source) ---------- */
 const REPORT_CSS = `body{font-family:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#18211f;max-width:860px;margin:0 auto;padding:28px 24px 60px;font-size:13.5px;line-height:1.5;background:#fff}
-h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px;padding-bottom:4px;border-bottom:2px solid #0f5b4f}h3{font-size:14px;margin:18px 0 6px}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.2}h1{font-size:34px;font-weight:400;margin:14px 0 6px}h2{font-size:23px;margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid #10302b}h3{font-size:17px;margin:20px 0 6px}
 a{color:#0f5b4f}table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}th{text-align:left;font-weight:600;color:#5d6963;border-bottom:1px solid #cfd6d2;padding:5px 4px}td{border-bottom:1px solid #e6eae7;padding:5px 4px;vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .muted{color:#5d6963;font-size:12px}.note{background:#eef1ee;border-radius:8px;padding:9px 12px;margin:10px 0;font-size:12.5px}.warn{background:#fbf0dc;color:#6d4810}
 .bar{display:flex;gap:8px;margin:14px 0 4px}.bar button{font:inherit;padding:7px 12px;border-radius:8px;border:1px solid #0f5b4f;background:#0f5b4f;color:#fff;cursor:pointer}.bar button+button{background:#fff;color:#0f5b4f}
@@ -3716,7 +3862,7 @@ section.crise{break-before:page}section.crise:first-of-type{break-before:auto}
 @media print{.bar{display:none}body{padding:0;font-size:11.5px}h2{break-after:avoid}tr,li{break-inside:avoid}a{text-decoration:none}}
 @media(max-width:600px){.cols{columns:1}}`;
 function reportShell(title, body, file) {
-  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="author" content="Mahel Chéour"><style>${REPORT_CSS}</style></head><body>
+  return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><meta name="author" content="Mahel Chéour"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Spectral:wght@400;500&display=swap"><style>${REPORT_CSS}</style></head><body>
   <div class="bar"><button onclick="window.print()">Imprimer ou enregistrer en PDF</button><button onclick="(function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+document.documentElement.outerHTML],{type:'text/html'}));a.download='${esc(file)}.html';document.body.appendChild(a);a.click();a.remove();})()">Télécharger</button></div>
   ${body}
   <div class="foot">Rapport produit avec RésiTerre, outil de diagnostic d'exposition aux risques majeurs conçu et développé par Mahel Chéour (mahelchr@gmail.com). Données publiques interrogées le ${S.when ? S.when.toLocaleDateString('fr-FR') : today()} ; chaque information renvoie à sa source. Ce document ne remplace pas l'état des risques réglementaire ni le règlement des plans de prévention.</div></body></html>`;
@@ -3910,7 +4056,9 @@ let st, sugg = [], sel = -1;
 function pickPlace(f) {
   const [lo, la] = f.geometry.coordinates, z = f.properties.type === 'municipality' ? 15 : 17;
   $('#suggest').hidden = true; $('#q').value = f.properties.label;
+  const fromLanding = !$('#landing').hidden; closeLanding();
   setDim('2d'); map.setView([la, lo], z); setSheet('peek'); $('#q').blur();
+  if (fromLanding) { setTimeout(analyse, 50); return; }
   status('Lieu trouvé. Ajustez le cadrage si besoin, puis lancez Analyser cette zone.');
 }
 function drawSuggest() {
@@ -3934,6 +4082,16 @@ $('#q').addEventListener('keydown', (e) => {
   else if (e.key === 'Escape') { $('#suggest').hidden = true; }
 });
 document.addEventListener('click', (e) => { if (!e.target.closest('.searchrow')) $('#suggest').hidden = true; });
+$('#lgo').addEventListener('click', async () => {
+  const q = $('#q').value.trim();
+  if (q.length < 3) { $('#lmsg').textContent = 'Écrivez au moins trois lettres d\'une commune ou d\'une adresse.'; $('#q').focus(); return; }
+  if (sugg.length) { pickPlace(sugg[Math.max(0, sel)]); return; }
+  $('#lmsg').textContent = 'Recherche du lieu…';
+  try {
+    const f = ((await getJSON(`https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(q)}&limit=1`, null, 15000)) || {}).features || [];
+    if (f.length) pickPlace(f[0]); else $('#lmsg').textContent = 'Aucun lieu trouvé. Vérifiez l\'orthographe ou ajoutez le code postal.';
+  } catch (e) { $('#lmsg').textContent = 'La recherche de lieu ne répond pas. Réessayez, ou ouvrez la carte pour cadrer la zone.'; }
+});
 $('#about-link').addEventListener('click', (e) => { e.preventDefault(); openLearn('methode', 'about'); });
 
 /* ---------- Démarrage : rien n'est lancé tant que l'utilisateur ne le demande pas ---------- */
@@ -3941,6 +4099,7 @@ $('#about-link').addEventListener('click', (e) => { e.preventDefault(); openLear
   const m = location.hash.match(/^#(\d+(?:\.\d+)?)\/(-?\d+\.\d+)\/(-?\d+\.\d+)$/);
   if (m) map.setView([+m[2], +m[3]], +m[1]);
   lensClasses(); render(); legend(); zoneHint();
+  if (!m) openLanding();
   status(m ? 'Vue partagée : lancez Analyser cette zone pour voir les résultats.' : 'Cherchez un lieu, cadrez un quartier, puis lancez Analyser cette zone.');
 })();
 </script>
