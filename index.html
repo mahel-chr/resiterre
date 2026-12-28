@@ -2901,7 +2901,7 @@ async function analyse() {
       const seen = new Map(); res.flat().forEach((c) => c && !seen.has(c.code) && seen.set(c.code, c));
       if (!seen.size) { // service de découpage muet : l'adresse la plus proche donne la commune
         const f = ((await getJSON(`https://data.geopf.fr/geocodage/reverse?lon=${cen[0]}&lat=${cen[1]}&limit=1`, sig, 9000).catch((e) => { if (e instanceof Cancelled) throw e; return null; })) || {}).features || [];
-        const p = f[0] && f[0].properties; if (p && p.citycode) seen.set(p.citycode, { nom: p.city || p.name, code: p.citycode, codesPostaux: p.postcode ? [p.postcode] : [] });
+        const p = f[0] && f[0].properties; if (p && p.citycode) seen.set(p.citycode, { nom: p.city || p.name || p.label, code: p.citycode, codesPostaux: p.postcode ? [p.postcode] : [] });
       }
       if (sig.aborted) throw new Cancelled();
       S.comms = [...seen.values()];
@@ -3259,7 +3259,7 @@ function tabCommune() {
   const mccB = S.B.filter((b) => Object.values(b.tri).some((s) => s.has('MCC')) && !Object.values(b.tri).some((s) => s.has('MOY') || s.has('FOR')));
   const errLine = (k) => (S.err[k] ? `<div class="note warn">${esc(SRC[k].lbl)} : la source n'a pas répondu (${esc(S.err[k])}).</div>` : '');
   return `<h2>${esc(c.nom)} <span class="muted">${esc(c.code)}</span></h2>
-    <p class="muted">${c.departement ? esc(c.departement.nom) + ' · ' : ''}${c.region ? esc(c.region.nom) + ' · ' : ''}${fmt(c.population)} habitants (population municipale, INSEE)</p>
+    <p class="muted">${c.departement ? esc(c.departement.nom) + ' · ' : ''}${c.region ? esc(c.region.nom) + ' · ' : ''}${c.population ? fmt(c.population) + ' habitants (population municipale, INSEE)' : 'population non reçue'}</p>
     <div class="links">${link(grCommuneReport(c), 'Rapport Géorisques de la commune')}${lk('climadiag')}${link(gpuMapLink(c.lon, c.lat), 'Géoportail de l\'urbanisme')}</div>
     ${errLine('gaspar')}
     <h3>Risques recensés par l'État</h3>
@@ -4000,7 +4000,7 @@ function communeSection() {
   const byType = {}; cat.forEach((a) => { byType[a.libelle_risque_jo] = (byType[a.libelle_risque_jo] || 0) + 1; });
   const sev = (D.icpe || []).filter((x) => /seuil/i.test(x.statutSeveso || ''));
   return `<h2>La commune de ${esc(c.nom)}</h2>
-    <p>Code INSEE ${esc(c.code)} · ${c.departement ? esc(c.departement.nom) : ''} · ${fmt(c.population)} habitants (population municipale, INSEE) · ${link(grCommuneReport(c), 'rapport Géorisques de la commune')}</p>
+    <p>Code INSEE ${esc(c.code)} ·${c.departement ? ' ' + esc(c.departement.nom) + ' ·' : ''}${c.population ? ' ' + fmt(c.population) + ' habitants (population municipale, INSEE) ·' : ''} ${link(grCommuneReport(c), 'rapport Géorisques de la commune')}</p>
     <h3>Risques recensés par l'État</h3>${g.risques && g.risques.length ? `<p>${g.risques.filter((r) => r.num_risque.length <= 2).map((r) => esc(r.libelle_risque_long)).join(', ')}.</p>` : g.risques ? '<p class="muted">Aucun risque recensé dans la base GASPAR.</p>' : '<p class="muted">Base GASPAR sans réponse pendant l\'analyse.</p>'}
     <h3>Plans de prévention et zone étudiée</h3>
     ${(() => { const cov = planCoverage(); const tot = S.B.length;
