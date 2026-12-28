@@ -2709,7 +2709,7 @@ async function analyse() {
     const few = left.length && left.length <= 3 && done >= total - 3;
     status(`Sources interrogées : ${done} sur ${total}${few ? `. En attente : ${left.join(', ')}` : ''}…`);
     skipBtn.hidden = !few;
-    if (S.tool) render();
+    render();
   };
   progress(0, total); status('Recherche de la commune…'); render();
   try {
